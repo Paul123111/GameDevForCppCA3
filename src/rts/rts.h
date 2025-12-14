@@ -1,0 +1,22 @@
+#ifndef CMAKESFMLPROJECT_RTS_H
+#define CMAKESFMLPROJECT_RTS_H
+#include <memory>
+#include "../engine/scene.h"
+
+extern std::shared_ptr<Scene> rtsGameScene;
+extern std::shared_ptr<Scene> rtsMenuScene;
+
+class RtsGameScene : public Scene {
+private:
+    std::shared_ptr<Entity> player;
+    void respawn();
+public:
+    void update(const double& dt) override;
+    void render() override;
+    void load() override;
+    void pollInput(const sf::Event &event) override;
+    // virtual void unload() override;
+};
+
+
+#endif //CMAKESFMLPROJECT_RTS_H

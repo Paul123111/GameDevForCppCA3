@@ -13,7 +13,8 @@ class Scene {
 public:
     Scene() = default;
     virtual ~Scene() = default;
-    virtual void update(double dt);
+    virtual void update(const double& dt);
+    virtual void pollInput(const sf::Event& event) {}
     virtual void render();
     virtual void load() = 0;
     virtual void unload();
