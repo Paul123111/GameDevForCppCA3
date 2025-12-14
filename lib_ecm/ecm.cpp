@@ -1,6 +1,6 @@
 #include "ecm.h"
 
-#include "../src/eng/system_renderer.h"
+#include "../engine/system_renderer.h"
 
 using namespace std;
 using namespace sf;

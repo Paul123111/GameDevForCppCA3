@@ -6,19 +6,19 @@
 class Engine {
 public:
     Engine() = delete;
-    static void start(unsigned int width, unsigned int height,
-        const std::string& gameName, Scene* scn);
-    static void changeScene(Scene* scn);
-    static sf::RenderWindow* getWindow();
-    static sf::Vector2u* getWindowSize();
+    static void Start(unsigned int width, unsigned int height,
+        const std::string& gameName, std::shared_ptr<Scene>& scn);
+    static void ChangeScene(const std::shared_ptr<Scene>& scn);
+    static sf::RenderWindow* GetWindow() { return _window; }
+    static sf::Vector2u GetWindowSize() { return _window->getSize(); }
 
 private:
-    static Scene* _activeScene;
+    static std::shared_ptr<Scene> _activeScene;
     static std::string _gameName;
     static void Update(sf::RenderWindow& window);
     static void Render();
 
-    sf::RenderWindow *_window;
+    static sf::RenderWindow *_window;
 };
 
 

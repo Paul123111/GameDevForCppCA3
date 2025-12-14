@@ -1,5 +1,11 @@
 #include "engine.h"
+
+#include <iostream>
+
 #include "system_renderer.h"
+
+std::shared_ptr<Scene> Engine::_activeScene = nullptr;
+std::string Engine::_gameName;
 
 void Engine::Update(sf::RenderWindow& window) {
     // Reset clock, recalculate deltatime
@@ -23,13 +29,13 @@ void Engine::Render() {
 }
 
 void Engine::Start(unsigned int width, unsigned int height,
-                   const std::string& gameName, Scene* scn) {
+                   const std::string& gameName, std::shared_ptr<Scene>& scn) {
     sf::RenderWindow _window(sf::VideoMode(width, height), gameName);
     //window.setVerticalSyncEnabled(true);
     _gameName = gameName;
     Renderer::initialise(_window);
     //Physics::initialise();
-    //ChangeScene(scn);
+    ChangeScene(scn);
     while (_window.isOpen()) {
         sf::Event event;
         while (_window.pollEvent(event)) {
@@ -47,10 +53,28 @@ void Engine::Start(unsigned int width, unsigned int height,
         _window.display();
     }
     if (_activeScene != nullptr) {
-        _activeScene->UnLoad();
+        _activeScene->unload();
         _activeScene = nullptr;
     }
     _window.close();
     // Physics::shutdown();
     Renderer::shutdown();
+}
+
+void Engine::ChangeScene(const std::shared_ptr<Scene>& s) {
+    std::cout << "Eng: changing scene: " << s << std::endl;
+    auto old = _activeScene;
+    _activeScene = s;
+
+    if (old != nullptr) {
+        old->unload(); // todo: Unload Async
+    }
+
+    // if (!s->isLoaded()) {
+    std::cout << "Eng: Entering Loading Screen\n";
+        //loadingTime = 0;
+        //_activeScene->LoadAsync();
+    _activeScene->load();
+        // loading = true;
+    // }
 }

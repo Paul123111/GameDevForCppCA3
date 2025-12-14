@@ -16,6 +16,7 @@ public:
     virtual void update(double dt);
     virtual void render();
     virtual void load() = 0;
+    virtual void unload();
     std::vector<std::shared_ptr<Entity>> &getEnts();
 
 protected:

@@ -1,5 +1,5 @@
 #include "cmp_sprite.h"
-#include "system_renderer.h"
+#include "../engine/system_renderer.h"
 
 void ShapeComponent::update(const float &dt) {
     _shape->setPosition(_parent->getPosition());
