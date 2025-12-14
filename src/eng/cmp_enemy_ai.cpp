@@ -24,7 +24,7 @@ void EnemyAIComponent::update(const float &dt) {
 
     switch(_state) {
         case ROAMING:
-            if (ls::getTileAt(pos) == ls::WAYPOINT || ls::getTileAt(newpos) == ls::WALL) { //wall in front or at waypoint
+            if (ls::getTileAt(pos).getType() == Tile::WAYPOINT || ls::getTileAt(newpos).getType() == Tile::WALL) { //wall in front or at waypoint
                 _state = ROTATING;
             } else {
                 move(_direction*mva);
@@ -36,7 +36,7 @@ void EnemyAIComponent::update(const float &dt) {
                 // Don't reverse
                 newdir == baddir ||
                 // and Don't pick a direction that will lead to a wall
-                ls::getTile(Vector2ul(pos / 25.f + Vector2f(newdir))) == ls::WALL
+                ls::getTile(Vector2ul(pos / 25.f + Vector2f(newdir))).getType() == Tile::WALL
                 ) {
                 newdir = directions[(rand() % 4)];
             }
@@ -46,7 +46,7 @@ void EnemyAIComponent::update(const float &dt) {
 
         case ROTATED:
             //have we left the waypoint?
-            if (ls::getTileAt(pos) != ls::WAYPOINT) {
+            if (ls::getTileAt(pos).getType() != Tile::WAYPOINT) {
                 _state = ROAMING; // yes
             }
             move(_direction*mva); // no
