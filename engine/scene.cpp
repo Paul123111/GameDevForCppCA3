@@ -4,7 +4,7 @@ void Scene::render() {
     _ents.render();
 }
 
-void Scene::update(double dt) {
+void Scene::update(const double& dt) {
     _ents.update(dt);
 }
 

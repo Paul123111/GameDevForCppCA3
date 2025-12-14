@@ -17,6 +17,7 @@ void Engine::Update(sf::RenderWindow& window) {
         {
             window.close();
         }
+        _activeScene->pollInput(event);
     }
 
     _activeScene->update(dt);

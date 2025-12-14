@@ -3,6 +3,8 @@
 
 #include "scene.h"
 
+// note: parts of engine code taken from Drop-Pod sample game
+
 class Engine {
 public:
     Engine() = delete;

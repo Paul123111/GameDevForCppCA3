@@ -20,7 +20,7 @@ std::shared_ptr<Scene> menuScene = std::make_shared<MenuScene>();
 // MenuScene
 //------------------------
 
-void MenuScene::update(double dt) {
+void MenuScene::update(const double& dt) {
     if (sf::Keyboard::isKeyPressed(sf::Keyboard::Space)) {
         Engine::ChangeScene(gameScene);
     }
@@ -48,7 +48,7 @@ void MenuScene::load() {
 float GameScene::score = 0;
 float GameScene::highScore = 0;
 
-void GameScene::update(double dt) {
+void GameScene::update(const double& dt) {
     if (sf::Keyboard::isKeyPressed(sf::Keyboard::Tab)) {
         Engine::ChangeScene(menuScene);
     }

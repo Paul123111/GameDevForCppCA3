@@ -15,7 +15,7 @@ private:
 
 public:
     MenuScene() = default;
-    void update(double dt) override;
+    void update(const double& dt) override;
     void render() override;
     void load() override;
 };
@@ -35,7 +35,7 @@ private:
 
 public:
     GameScene() = default;
-    void update(double dt) override;
+    void update(const double& dt) override;
     void render() override;
     void load() override;
     static void increaseScore(float points);

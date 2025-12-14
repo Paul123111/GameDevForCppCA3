@@ -66,7 +66,11 @@ add_executable(CMakeSFMLProject src/main.cpp
         src/eng/cmp_enemy_ai.h
         src/eng/cmp_pickup.cpp
         src/eng/cmp_pickup.h
-        src/eng/cmp_pickup.h)
+        src/eng/cmp_pickup.h
+        src/rts/rts.cpp
+        src/rts/rts.h
+        src/components/selection_box.cpp
+        src/components/selection_box.h)
 target_link_libraries(CMakeSFMLProject PRIVATE sfml-graphics lib_tile_level_loader lib_ecm lib_engine)
 target_compile_features(CMakeSFMLProject PRIVATE cxx_std_17)
 if (WIN32 AND BUILD_SHARED_LIBS)
