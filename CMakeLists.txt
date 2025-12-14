@@ -1,0 +1,78 @@
+cmake_minimum_required(VERSION 3.21)
+project(CMakeSFMLProject LANGUAGES CXX)
+
+include(FetchContent)
+FetchContent_Declare(SFML
+    GIT_REPOSITORY https://github.com/SFML/SFML.git
+    GIT_TAG 2.6.x)
+FetchContent_MakeAvailable(SFML)
+# Maths lib
+add_library(lib_maths INTERFACE
+        lib_maths/maths.h)
+target_sources(lib_maths INTERFACE "${CMAKE_SOURCE_DIR}/lib_maths/maths.h")
+target_include_directories(lib_maths INTERFACE "${CMAKE_SOURCE_DIR}/lib_maths" SYSTEM INTERFACE ${SFML_INCS})
+
+## Tile loader lib
+file(GLOB_RECURSE SOURCE_FILES lib_tile_level_loader/*.cpp lib_tile_level_loader/*.h)
+add_library(lib_tile_level_loader STATIC ${SOURCE_FILES}
+        lib_tile_level_loader/levelSystem.cpp
+        lib_tile_level_loader/levelSystem.h)
+target_include_directories(lib_tile_level_loader INTERFACE "${CMAKE_SOURCE_DIR}/lib_tile_level_loader/" )
+target_link_libraries(lib_tile_level_loader sfml-graphics lib_maths)
+
+# ecm lib
+file(GLOB_RECURSE SOURCE_FILES lib_ecm/*.cpp lib_ecm/*.h)
+add_library(lib_ecm STATIC ${SOURCE_FILES}
+        lib_ecm/ecm.cpp
+        lib_ecm/ecm.h)
+target_include_directories(lib_ecm INTERFACE "${CMAKE_SOURCE_DIR}/lib_ecm" )
+target_link_libraries(lib_ecm PRIVATE lib_maths sfml-graphics)
+
+add_executable(CMakeSFMLProject src/main.cpp
+        src/eng/entity.cpp
+        src/eng/entity.h
+        src/pacman/player.cpp
+        src/pacman/player.h
+        src/pacman/player.h
+        src/pacman/player.cpp
+        src/pacman/ghost.cpp
+        src/pacman/ghost.h
+        src/eng/system_renderer.cpp
+        src/eng/system_renderer.h
+        src/eng/system_renderer.cpp
+        src/pacman/pacman.cpp
+        src/eng/scene.h
+        src/pacman/pacman.h
+        src/pacman/pacman.h
+        src/eng/scene.cpp
+        src/eng/scene.cpp
+        src/eng/scene.cpp
+        src/eng/cmp_sprite.cpp
+        src/eng/cmp_sprite.h
+        src/eng/cmp_actor_movement.cpp
+        src/eng/cmp_actor_movement.h
+        src/eng/cmp_actor_movement.h
+        src/eng/cmp_player_movement.cpp
+        src/eng/cmp_player_movement.h
+        src/eng/cmp_enemy_ai.cpp
+        src/eng/cmp_enemy_ai.h
+        src/eng/cmp_enemy_ai.h
+        src/eng/cmp_pickup.cpp
+        src/eng/cmp_pickup.h
+        src/eng/cmp_pickup.h)
+target_link_libraries(CMakeSFMLProject PRIVATE sfml-graphics lib_tile_level_loader lib_ecm)
+target_compile_features(CMakeSFMLProject PRIVATE cxx_std_17)
+if (WIN32 AND BUILD_SHARED_LIBS)
+    add_custom_command(TARGET CMakeSFMLProject POST_BUILD
+        COMMAND ${CMAKE_COMMAND} -E copy $<TARGET_RUNTIME_DLLS:CMakeSFMLProject> $<TARGET_FILE_DIR:CMakeSFMLProject> COMMAND_EXPAND_LISTS)
+endif()
+
+## add resources dir
+add_custom_target(copy_resources ALL COMMAND ${CMAKE_COMMAND}
+        -E copy_directory
+        "${PROJECT_SOURCE_DIR}/res"
+        ${PROJECT_BINARY_DIR}/res
+)
+add_dependencies(CMakeSFMLProject copy_resources)
+
+install(TARGETS CMakeSFMLProject)
