@@ -10,34 +10,61 @@
 
 #define ls LevelSystem
 
+class Tile {
+public:
+    enum TILE_TYPE { EMPTY, START, END, WALL, ENEMY, WAYPOINT };
+    //Tile(unsigned char name, const sf::Texture& texturePath, const sf::Color& color, const sf::IntRect& rect);
+    Tile(unsigned char name, const sf::Color& color, const TILE_TYPE& type);
+    unsigned char getName() const { return _name; }
+    const sf::Texture& getTexture() const { return _tileTexture; }
+    const sf::Color& getColor() const { return _color; }
+    const sf::IntRect& getRect() const { return _tileTextureRect; }
+    const TILE_TYPE& getType() const { return _type; }
+private:
+    unsigned char _name;
+    sf::Texture _tileTexture;
+    sf::IntRect _tileTextureRect;
+    sf::Color _color;
+    TILE_TYPE _type;
+};
+
+class TilePos {
+private:
+    std::weak_ptr<Tile> tile;
+    sf::Vector2f pos;
+public:
+
+};
+
 class LevelSystem {
 public:
-    enum TILE { EMPTY, START, END, WALL, ENEMY, WAYPOINT };
+    //enum TILE { EMPTY, START, END, WALL, ENEMY, WAYPOINT };
 
+    static void addTiles(const std::vector<std::shared_ptr<Tile>>& tiles);
     static void loadLevelFile(const std::string&, float tileSize=100.f);
     static void Render(sf::RenderWindow &window);
-    static sf::Color getColor(TILE t);
-    static void setColor(TILE t, sf::Color c);
+    static sf::Color getColor(const Tile& t);
+    // static void setColor(Tile t, sf::Color c);
     // Get Tile at grid coordinate
-    static TILE getTile(sf::Vector2ul);
+    static Tile getTile(sf::Vector2ul);
     // Get Screenspace coordinate of tile
     static sf::Vector2f getTilePosition(sf::Vector2ul);
     // get the tile at screenspace pos
-    static TILE getTileAt(sf::Vector2f);
+    static Tile getTileAt(sf::Vector2f);
     static size_t getWidth();
     static size_t getHeight();
     // finds the coords of the center of the first tile of a specific tile type
     // mainly for finding start tile for player spawn
-    static sf::Vector2f getCenterPosOfTileType(TILE tile);
-    static std::vector<sf::Vector2ul> findTiles(TILE tile);
+    static sf::Vector2f getCenterPosOfTileType(Tile::TILE_TYPE type);
+    static std::vector<sf::Vector2ul> findTiles(Tile::TILE_TYPE type);
 
 protected:
-    static std::unique_ptr<TILE[]> _tiles; //Internal array of tiles
+    static std::vector<std::shared_ptr<Tile>> _tiles; //Internal array of tiles
     static size_t _width; // how many tiles wide is level
     static size_t _height; // how many tiles high is level
     static sf::Vector2f _offset; // Screenspace offset of level, when rendered
     static float _tileSize; // Screenspace size of each tile, when rendered
-    static std::map<TILE, sf::Color> _colors; // colour to render each tile type
+    static std::map<Tile, sf::Color> _colors; // colour to render each tile type
 
     // array of sfml sprites of each tile
     static std::vector<std::unique_ptr<sf::RectangleShape>> _sprites;

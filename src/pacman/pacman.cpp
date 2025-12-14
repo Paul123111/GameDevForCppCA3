@@ -79,6 +79,14 @@ void GameScene::render() {
 }
 
 void GameScene::load() {
+    std::shared_ptr<Tile> wall = std::make_shared<Tile>('w', sf::Color::Blue, Tile::WALL);
+    std::shared_ptr<Tile> empty = std::make_shared<Tile>(' ', sf::Color::Transparent, Tile::EMPTY);
+    std::shared_ptr<Tile> waypoint = std::make_shared<Tile>('+', sf::Color::Transparent, Tile::WAYPOINT);
+    std::shared_ptr<Tile> enemy = std::make_shared<Tile>('n', sf::Color::Transparent, Tile::ENEMY);
+    std::shared_ptr<Tile> start = std::make_shared<Tile>('s', sf::Color::Transparent, Tile::START);
+
+    ls::addTiles({wall, empty, start, waypoint, enemy});
+
     ls::loadLevelFile("res/levels/pacman.txt", 25.f);
 
     font.loadFromFile("res/fonts/font.ttf");
@@ -139,7 +147,7 @@ void GameScene::respawn() {
     }
 
     //white nibbles
-    auto nibbleLoc = LevelSystem::findTiles(LevelSystem::EMPTY);
+    auto nibbleLoc = LevelSystem::findTiles(Tile::EMPTY);
     for (const auto& nl : nibbleLoc) {
         auto cherry = makeNibble(nl, false);
         //add to _ents and nibbles list
@@ -148,7 +156,7 @@ void GameScene::respawn() {
     }
 
     //blue nibbles
-    nibbleLoc = LevelSystem::findTiles(LevelSystem::WAYPOINT);
+    nibbleLoc = LevelSystem::findTiles(Tile::WAYPOINT);
     for (const auto& nl : nibbleLoc) {
         auto cherry = makeNibble(nl, true);
         //add to _ents and nibbles list
@@ -156,11 +164,11 @@ void GameScene::respawn() {
         _ents.list.push_back(cherry);
     }
 
-    player->setPosition(ls::getTilePosition(ls::findTiles(ls::START)[0])+sf::Vector2f(12.5f, 12.5f));
-    std::cout << ls::findTiles(ls::START)[0] << std::endl;
+    player->setPosition(ls::getTilePosition(ls::findTiles(Tile::START)[0])+sf::Vector2f(12.5f, 12.5f));
+    std::cout << ls::findTiles(Tile::START)[0] << std::endl;
     player->GetCompatibleComponent<ActorMovementComponent>()[0]->setSpeed(150.f);
 
-    auto ghost_spawns = ls::findTiles(ls::ENEMY);
+    auto ghost_spawns = ls::findTiles(Tile::ENEMY);
     for (auto& g : ghosts) {
         g->setPosition(
              ls::getTilePosition(ghost_spawns[rand() % ghost_spawns.size()])
