@@ -1,5 +1,6 @@
 #include "ecm.h"
-#include "../eng/scene.h"
+#include "../engine/scene.h"
+#include "../engine/engine.h"
 #include "levelSystem.h"
 #include "pacman.h"
 #include <memory>
@@ -8,13 +9,12 @@
 #include "../eng/cmp_enemy_ai.h"
 #include "../eng/cmp_pickup.h"
 #include "../eng/cmp_sprite.h"
-#include "../eng/system_renderer.h"
+#include "../engine/system_renderer.h"
 #define GHOSTS_COUNT 4
 
 class EnemyAIComponent;
-std::shared_ptr<Scene> gameScene;
-std::shared_ptr<Scene> menuScene;
-std::shared_ptr<Scene> activeScene;
+std::shared_ptr<Scene> gameScene = std::make_shared<GameScene>();
+std::shared_ptr<Scene> menuScene = std::make_shared<MenuScene>();
 
 //------------------------
 // MenuScene
@@ -22,7 +22,7 @@ std::shared_ptr<Scene> activeScene;
 
 void MenuScene::update(double dt) {
     if (sf::Keyboard::isKeyPressed(sf::Keyboard::Space)) {
-        activeScene = gameScene;
+        Engine::ChangeScene(gameScene);
     }
     Scene::update(dt);
     text.setString("Almost Pacman!");
@@ -50,7 +50,7 @@ float GameScene::highScore = 0;
 
 void GameScene::update(double dt) {
     if (sf::Keyboard::isKeyPressed(sf::Keyboard::Tab)) {
-        activeScene = menuScene;
+        Engine::ChangeScene(menuScene);
     }
 
     Scene::update(dt);
@@ -61,14 +61,6 @@ void GameScene::update(double dt) {
             respawn();
         }
     }
-
-    // for (auto& n : nibbles) {
-    //     if (n->is_fordeletion()) {
-    //         _ents.list.erase(std::remove(_ents.list.begin(), _ents.list.end(), n), _ents.list.end());
-    //         nibbles.erase(std::remove(nibbles.begin(), nibbles.end(), n), nibbles.end());
-    //         n.reset();
-    //     }
-    // }
 }
 
 void GameScene::render() {

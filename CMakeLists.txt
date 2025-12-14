@@ -51,16 +51,9 @@ add_executable(CMakeSFMLProject src/main.cpp
         src/pacman/player.cpp
         src/pacman/ghost.cpp
         src/pacman/ghost.h
-        src/eng/system_renderer.cpp
-        src/eng/system_renderer.h
-        src/eng/system_renderer.cpp
         src/pacman/pacman.cpp
-        src/eng/scene.h
         src/pacman/pacman.h
         src/pacman/pacman.h
-        src/eng/scene.cpp
-        src/eng/scene.cpp
-        src/eng/scene.cpp
         src/eng/cmp_sprite.cpp
         src/eng/cmp_sprite.h
         src/eng/cmp_actor_movement.cpp
@@ -74,7 +67,7 @@ add_executable(CMakeSFMLProject src/main.cpp
         src/eng/cmp_pickup.cpp
         src/eng/cmp_pickup.h
         src/eng/cmp_pickup.h)
-target_link_libraries(CMakeSFMLProject PRIVATE sfml-graphics lib_tile_level_loader lib_ecm)
+target_link_libraries(CMakeSFMLProject PRIVATE sfml-graphics lib_tile_level_loader lib_ecm lib_engine)
 target_compile_features(CMakeSFMLProject PRIVATE cxx_std_17)
 if (WIN32 AND BUILD_SHARED_LIBS)
     add_custom_command(TARGET CMakeSFMLProject POST_BUILD

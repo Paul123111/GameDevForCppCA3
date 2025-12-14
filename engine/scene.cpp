@@ -11,3 +11,7 @@ void Scene::update(double dt) {
 std::vector<std::shared_ptr<Entity> > &Scene::getEnts() {
     return _ents.list;
 }
+
+void Scene::unload() {
+    _ents.list.clear();
+}
