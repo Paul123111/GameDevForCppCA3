@@ -28,6 +28,20 @@ add_library(lib_ecm STATIC ${SOURCE_FILES}
 target_include_directories(lib_ecm INTERFACE "${CMAKE_SOURCE_DIR}/lib_ecm" )
 target_link_libraries(lib_ecm PRIVATE lib_maths sfml-graphics)
 
+# engine lib
+file(GLOB_RECURSE SOURCE_FILES lib_ecm/*.cpp lib_ecm/*.h)
+add_library(lib_engine STATIC ${SOURCE_FILES}
+        engine/engine.cpp
+        engine/engine.h
+        engine/engine.cpp
+        engine/engine.h
+        engine/scene.cpp
+        engine/scene.h
+        engine/system_renderer.cpp
+        engine/system_renderer.h)
+target_include_directories(lib_engine INTERFACE "${CMAKE_SOURCE_DIR}/lib_engine" )
+target_link_libraries(lib_engine PRIVATE lib_maths lib_ecm sfml-graphics)
+
 add_executable(CMakeSFMLProject src/main.cpp
         src/eng/entity.cpp
         src/eng/entity.h
