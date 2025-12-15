@@ -1,6 +1,11 @@
 #include "graph.h"
 
 #include <complex>
+#define ABOVE 0b0001
+#define BELOW 0b0010
+#define RIGHT 0b0100
+#define LEFT 0b1000
+
 
 TileGraph::TileGraph(const int width, const int height) : _width(width), _height(height) {
     _nodes = new uint8_t[width * height]{};
@@ -15,35 +20,31 @@ bool TileGraph::nodeExists(const int &x, const int &y) const {
     return i >= 0 && i < _width * _height;
 }
 
+// TODO add break to switch case
 void TileGraph::connectNodes(const int &x, const int &y, const int& direction) {
     int index = x + (y * _width);
-
-    // 0b0001 - connection above
-    // 0b0010 - connection below
-    // 0b0100 - connection right
-    // 0b1000 - connection left
-
     switch (direction) {
         case 0: { // connect to node above
             if (index-_width < 0) return;
-            _nodes[index] = _nodes[index] | 0b0001;
-            _nodes[index-_width] = _nodes[index-_width] | 0b0010;
+            _nodes[index] = _nodes[index] | ABOVE;
+            _nodes[index-_width] = _nodes[index-_width] | BELOW;
         }
         case 1: { // connect to node to the right
             if (index+1 > _width * _height) return;
-            _nodes[index] = _nodes[index] | 0b0100;
-            _nodes[index+1] = _nodes[index+1] | 0b1000;
+            _nodes[index] = _nodes[index] | RIGHT;
+            _nodes[index+1] = _nodes[index+1] | LEFT;
         }
         case 2: { // connect to node below
             if (index+_width > _width * _height) return;
-            _nodes[index] = _nodes[index] | 0b0010;
-            _nodes[index+_width] = _nodes[index+_width] | 0b0001;
+            _nodes[index] = _nodes[index] | BELOW;
+            _nodes[index+_width] = _nodes[index+_width] | ABOVE;
         }
         case 3: { // connect to node to the left
             if (index-1 < 0) return;
-            _nodes[index] = _nodes[index] | 0b1000;
-            _nodes[index-1] = _nodes[index-1] | 0b0100;
+            _nodes[index] = _nodes[index] | LEFT;
+            _nodes[index-1] = _nodes[index-1] | RIGHT;
         }
+        default: break;
     }
 }
 
@@ -51,14 +52,14 @@ bool* TileGraph::connectedNodes(const int &x, const int &y) const {
     int node = getNode(x, y);
     auto connectedNodes = new bool[4];
 
-    // 0b0001 - connection above
-    connectedNodes[0] = (node & 0b0001) != 0;
-    // 0b0010 - connection below
-    connectedNodes[1] = (node & 0b0010) != 0;
-    // 0b0100 - connection right
-    connectedNodes[2] = (node & 0b0100) != 0;
-    // 0b1000 - connection left
-    connectedNodes[3] = (node & 0b1000) != 0;
+    // ABOVE - connection above
+    connectedNodes[0] = (node & ABOVE) != 0 && (getNode(x, y-1) & BELOW) != 0;
+    // BELOW - connection below
+    connectedNodes[1] = (node & BELOW) != 0 && (getNode(x, y+1) & ABOVE) != 0;
+    // RIGHT - connection right
+    connectedNodes[2] = (node & RIGHT) != 0 && (getNode(x+1, y) & LEFT) != 0;
+    // LEFT - connection left
+    connectedNodes[3] = (node & LEFT) != 0 && (getNode(x-1, y) & RIGHT) != 0;
 
     return connectedNodes;
 }
@@ -73,20 +74,16 @@ float TileGraph::EuclidianDistance(const int &x1, const int &y1, const int &x2, 
 void TileGraph::connectWithCondition(const std::function<bool(int)>& func) {
     for (int i = 0; i < _width * _height; i++) {
         if (i-_width >= 0 && func(i-_width)) { // connect to node above
-            _nodes[i] = _nodes[i] | 0b0001;
-            _nodes[i-_width] = _nodes[i-_width] | 0b0010;
+            _nodes[i] = _nodes[i] | ABOVE;
         }
         if (i+1 < _width * _height && func(i+1)) { // connect to node to the right
-            _nodes[i] = _nodes[i] | 0b0100;
-            _nodes[i+1] = _nodes[i+1] | 0b1000;
+            _nodes[i] = _nodes[i] | RIGHT;
         }
         if (i+_width < _width * _height && func(i+_width)) { // connect to node below
-            _nodes[i] = _nodes[i] | 0b0010;
-            _nodes[i+_width] = _nodes[i+_width] | 0b0001;
+            _nodes[i] = _nodes[i] | BELOW;
         }
         if (i-1 >= 0 && func(i-1)) { // connect to node to the left
-            _nodes[i] = _nodes[i] | 0b1000;
-            _nodes[i-1] = _nodes[i-1] | 0b0100;
+            _nodes[i] = _nodes[i] | LEFT;
         }
     }
 }

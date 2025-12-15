@@ -14,10 +14,12 @@ private:
     std::shared_ptr<Entity> _selectionBox;
     bool _clickLock = false;
     int _cameraSpeed = 100;
-    TileGraph _nodes ;
+    TileGraph _nodes;
 
     void respawn();
     void selectUnits();
+    void graphVisual();
+    void nodeLine(int x, int y, sf::Vector2f dir);
     void camera(const double& dt);
 public:
     void update(const double& dt) override;

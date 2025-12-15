@@ -20,11 +20,6 @@
 // connectNodes takes a node coordinate and
 // two bools - can find out which node is connected through this
 
-// 0b0001 - connection above
-// 0b0010 - connection below
-// 0b0100 - connection right
-// 0b1000 - connection left
-
 // directions: (like a clock starting at 12, going clockwise 3 hours/step)
 // 0 - up
 // 1 - right
@@ -37,6 +32,9 @@ private:
     int _width;
     int _height;
 public:
+    // enum class CONNECT {ABOVE=0b0001, BELOW=0b0010, RIGHT=0b0100, LEFT=0b1000};
+    // enum class DIRECTION {UP=0, RIGHT=1, DOWN=2, LEFT=3};
+
     TileGraph() = default;
     TileGraph(int width, int height);
     // void createNode(int x, int y);
