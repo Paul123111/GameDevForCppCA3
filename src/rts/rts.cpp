@@ -37,6 +37,7 @@ void RtsGameScene::load() {
         return ls::getAllTiles()[index]->getType() != Tile::WALL;
     };
     _nodes.connectWithCondition(func);
+    graphVisual();
 
     for (int i = 0; i < 6; i++) {
         auto pl = std::make_shared<Entity>();
@@ -150,3 +151,48 @@ void RtsGameScene::camera(const double& dt) {
     Engine::MoveCamera(direction * (float) _cameraSpeed * (float) dt);
 }
 
+/////////////////////////////////////////////////////////////
+// these two functions are for testing purposes only!
+/////////////////////////////////////////////////////////////
+void RtsGameScene::nodeLine(int x, int y, sf::Vector2f dir) {
+    auto line = std::make_shared<Entity>();
+    auto s = line->addComponent<ShapeComponent>();
+    s->setShape<sf::RectangleShape>(dir);
+    s->getShape().setOutlineColor(sf::Color(0, 0, 120, 255));
+    s->getShape().setOutlineThickness(2);
+    line->setPosition({x*25.f+12.5f, y*25.f+12.f});
+    _ents.list.push_back(line);
+}
+
+void RtsGameScene::graphVisual() {
+    // using two separate nested for loops to have line appear under
+    for (int x = 0; x < ls::getWidth(); x++) {
+        for (int y = 0; y < ls::getHeight(); y++) {
+            bool* matrix = _nodes.connectedNodes(x, y);
+            if (matrix[0]) { // above
+                nodeLine(x, y, {0.f, -25.f});
+            }
+            if (matrix[1]) { // below
+                nodeLine(x, y, {0.f, 25.f});
+            }
+            if (matrix[2]) { // right
+                nodeLine(x, y, {25.f, 0.f});
+            }
+            if (matrix[3]) { // left
+                nodeLine(x, y, {-25.f, 0.f});
+            }
+        }
+    }
+
+    for (int x = 0; x < ls::getWidth(); x++) {
+        for (int y = 0; y < ls::getHeight(); y++) {
+            auto dot = std::make_shared<Entity>();
+            auto s = dot->addComponent<ShapeComponent>();
+            s->setShape<sf::CircleShape>(4.f);
+            s->getShape().setFillColor(sf::Color::Red);
+            s->getShape().setOrigin(4.f, 4.f);
+            dot->setPosition({x*25.f+12.5f, y*25.f+12.5f});
+            _ents.list.push_back(dot);
+        }
+    }
+}
