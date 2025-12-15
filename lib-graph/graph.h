@@ -32,9 +32,6 @@ private:
     int _width;
     int _height;
 public:
-    // enum class CONNECT {ABOVE=0b0001, BELOW=0b0010, RIGHT=0b0100, LEFT=0b1000};
-    // enum class DIRECTION {UP=0, RIGHT=1, DOWN=2, LEFT=3};
-
     TileGraph() = default;
     TileGraph(int width, int height);
     // void createNode(int x, int y);
@@ -44,6 +41,9 @@ public:
     bool* connectedNodes(const int& x, const int& y) const;
     static float EuclidianDistance(const int& x1, const int& y1, const int& x2, const int& y2);
     void connectWithCondition(const std::function<bool(int)>& func);
+    int* getAdjacentIndexes(const int& x, const int& y) const;
+    int getWidth() const { return _width; }
+    std::vector<int> getNeighbours(const int& x, const int& y) const;
 };
 
 #endif //CMAKESFMLPROJECT_GRAPH_H

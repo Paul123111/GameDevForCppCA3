@@ -88,3 +88,28 @@ void TileGraph::connectWithCondition(const std::function<bool(int)>& func) {
     }
 }
 
+int* TileGraph::getAdjacentIndexes(const int &x, const int &y) const {
+    int* adj = new int[4];
+    // ABOVE - connection above
+    adj[0] = x + (y-1 * _width);
+    // BELOW - connection below
+    adj[1] = x + (y+1 * _width);
+    // RIGHT - connection right
+    adj[2] = x+1 + (y * _width);
+    // LEFT - connection left
+    adj[3] = x-1 + (y * _width);
+    return adj;
+}
+
+std::vector<int> TileGraph::getNeighbours(const int& x, const int& y) const {
+    std::vector<int> neighbours;
+    bool* matrix = connectedNodes(x, y);
+    int* adj = getAdjacentIndexes(x, y);
+    for (int i = 0; i < 4; i++) {
+        if (matrix[i]) {
+            neighbours.push_back(adj[i]);
+        }
+    }
+    return neighbours;
+}
+

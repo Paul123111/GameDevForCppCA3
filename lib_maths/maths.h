@@ -4,7 +4,6 @@
 #include <SFML/System.hpp>
 #include <cmath>
 #include <iostream>
-#include <vector>
 
 namespace sf {
     // Create a definition for a sf::vector using size_t types
@@ -45,6 +44,9 @@ namespace sf {
         os << '(' << v.x << ',' << v.y << ')';
         return os;
     }
+    inline bool operator< (const Vector2ul& v1, const Vector2ul& v2) { return length(v1) < length(v2); }
+
+
 };
 
 #endif //CMAKESFMLPROJECT_MATHS_H

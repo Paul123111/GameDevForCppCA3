@@ -1,0 +1,9 @@
+#ifndef CMAKESFMLPROJECT_CMP_PLAYER_UNIT_H
+#define CMAKESFMLPROJECT_CMP_PLAYER_UNIT_H
+
+
+// class PlayerUnitComponent() : {
+// };
+
+
+#endif //CMAKESFMLPROJECT_CMP_PLAYER_UNIT_H

@@ -3,6 +3,7 @@
 #include "levelSystem.h"
 #include "../../engine/engine.h"
 #include "../../engine/system_renderer.h"
+#include "../components/cmp_unit.h"
 #include "../components/selection_box.h"
 #include "../eng/cmp_player_movement.h"
 #include "../eng/cmp_sprite.h"
@@ -49,7 +50,7 @@ void RtsGameScene::load() {
         s->getShape().setOutlineColor(sf::Color::Transparent);
         s->getShape().setOutlineThickness(3);
 
-        pl->addComponent<PlayerMovementComponent>();
+        pl->addComponent<UnitComponent>();
 
         _ents.list.push_back(pl);
         _playerUnits.push_back(pl);
@@ -85,7 +86,7 @@ void RtsGameScene::respawn() {
     _clickLock = false;
     for (auto unit : _playerUnits) {
         unit->setPosition(ls::getTilePosition(ls::findTiles(Tile::EMPTY)[std::rand() % 100])+sf::Vector2f(12.5f, 12.5f));
-        unit->GetCompatibleComponent<ActorMovementComponent>()[0]->setSpeed(150.f);
+        //unit->GetCompatibleComponent<UnitComponent>()[0]->setSpeed(150.f);
     }
 }
 
@@ -101,6 +102,10 @@ void RtsGameScene::pollInput(const sf::Event& event) {
             _clickLock = true;
             _selectionBox->GetCompatibleComponent<SelectionBoxComponent>()[0]->
             startSelection((sf::Vector2f) Engine::GetMousePosition());
+        }
+        if (event.mouseButton.button == sf::Mouse::Right)
+        {
+
         }
     } // (event.type == sf::Event::MouseButtonPressed)
 
@@ -123,10 +128,10 @@ void RtsGameScene::selectUnits() {
     for (auto unit : _playerUnits) {
         if (unit->GetCompatibleComponent<ShapeComponent>()[0]->
             getShape().getGlobalBounds().intersects(selection->getShape().getGlobalBounds())) {
-            unit->GetCompatibleComponent<PlayerMovementComponent>()[0]->setSelected(true);
+            unit->GetCompatibleComponent<UnitComponent>()[0]->setSelected(true);
             unit->GetCompatibleComponent<ShapeComponent>()[0]->getShape().setOutlineColor(sf::Color::Blue);
         } else {
-            unit->GetCompatibleComponent<PlayerMovementComponent>()[0]->setSelected(false);
+            unit->GetCompatibleComponent<UnitComponent>()[0]->setSelected(false);
             unit->GetCompatibleComponent<ShapeComponent>()[0]->getShape().setOutlineColor(sf::Color::Transparent);
         }
     }

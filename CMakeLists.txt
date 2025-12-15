@@ -11,6 +11,7 @@ add_library(lib_maths INTERFACE
         lib_maths/maths.h)
 target_sources(lib_maths INTERFACE "${CMAKE_SOURCE_DIR}/lib_maths/maths.h")
 target_include_directories(lib_maths INTERFACE "${CMAKE_SOURCE_DIR}/lib_maths" SYSTEM INTERFACE ${SFML_INCS})
+target_link_libraries(lib_maths INTERFACE sfml-system)
 
 ## Tile loader lib
 file(GLOB_RECURSE SOURCE_FILES lib_tile_level_loader/*.cpp lib_tile_level_loader/*.h)
@@ -49,16 +50,16 @@ add_library(lib_graph STATIC ${SOURCE_FILES}
         lib_ai/astar.h
         lib-graph/graph.cpp
         lib-graph/graph.h)
-target_include_directories(lib_engine INTERFACE "${CMAKE_SOURCE_DIR}/lib_graph" )
-target_link_libraries(lib_engine PRIVATE lib_maths)
+target_include_directories(lib_graph INTERFACE "${CMAKE_SOURCE_DIR}/lib_graph" )
+target_link_libraries(lib_graph PRIVATE lib_maths)
 
 # ai lib
 file(GLOB_RECURSE SOURCE_FILES lib_ai/*.cpp lib_ai/*.h)
 add_library(lib_ai STATIC ${SOURCE_FILES}
         lib_ai/astar.cpp
         lib_ai/astar.h)
-target_include_directories(lib_engine INTERFACE "${CMAKE_SOURCE_DIR}/lib_ai" )
-target_link_libraries(lib_engine PRIVATE lib_maths lib_ecm sfml-graphics)
+target_include_directories(lib_ai INTERFACE "${CMAKE_SOURCE_DIR}/lib_ai" )
+target_link_libraries(lib_ai PRIVATE lib_maths sfml-system)
 
 add_executable(CMakeSFMLProject src/main.cpp
         src/eng/entity.cpp
@@ -92,8 +93,10 @@ add_executable(CMakeSFMLProject src/main.cpp
         src/components/observer.cpp
         src/components/observer.h
         src/components/cmp_unit.cpp
-        src/components/cmp_unit.h)
-target_link_libraries(CMakeSFMLProject PRIVATE sfml-graphics lib_tile_level_loader lib_ecm lib_engine lib_graph)
+        src/components/cmp_unit.h
+        src/components/cmp_player_unit.cpp
+        src/components/cmp_player_unit.h)
+target_link_libraries(CMakeSFMLProject PRIVATE sfml-graphics lib_tile_level_loader lib_ecm lib_engine lib_graph lib_ai)
 target_compile_features(CMakeSFMLProject PRIVATE cxx_std_17)
 if (WIN32 AND BUILD_SHARED_LIBS)
     add_custom_command(TARGET CMakeSFMLProject POST_BUILD
