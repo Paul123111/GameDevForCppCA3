@@ -14,6 +14,11 @@ public:
     static sf::RenderWindow* GetWindow() { return _window; }
     static sf::Vector2u GetWindowSize() { return _window->getSize(); }
     static sf::Vector2i GetMousePosition();
+    // camera
+    static void MoveCamera(sf::Vector2f move);
+    static void SetBackground(sf::Color color);
+    static void SetCameraBounds(const sf::FloatRect& rect) { _cameraBounds = rect; }
+    static sf::FloatRect GetCameraBounds() {return _cameraBounds; }
 
 private:
     static std::shared_ptr<Scene> _activeScene;
@@ -21,7 +26,10 @@ private:
     static void Update(sf::RenderWindow& window);
     static void Render();
 
-    static sf::RenderWindow *_window;
+    static sf::RenderWindow* _window;
+    static sf::View _view;
+    static sf::Color _backgroundColor;
+    static sf::FloatRect _cameraBounds;
 };
 
 

@@ -7,32 +7,27 @@
 std::shared_ptr<Scene> Engine::_activeScene = nullptr;
 std::string Engine::_gameName;
 sf::RenderWindow* Engine::_window = nullptr;
+sf::View Engine::_view;
+sf::Color Engine::_backgroundColor = sf::Color::Black;
+sf::FloatRect Engine::_cameraBounds;
 
 void Engine::Update(sf::RenderWindow& window) {
     // Reset clock, recalculate deltatime
     static sf::Clock clock;
     float dt = clock.restart().asSeconds();
-    // for (auto event = sf::Event{}; window.pollEvent(event);)
-    // {
-    //     if (event.type == sf::Event::Closed)
-    //     {
-    //         window.close();
-    //     }
-    //     _activeScene->pollInput(event);
-    // }
 
     _activeScene->update(dt);
 }
 
 void Engine::Render() {
     _activeScene->render();
-    //ls::Render(window);
     Renderer::render();
 }
 
 void Engine::Start(unsigned int width, unsigned int height,
                    const std::string& gameName, std::shared_ptr<Scene>& scn) {
     _window = new sf::RenderWindow(sf::VideoMode(width, height), gameName);
+    _view = _window->getView();
     //window.setVerticalSyncEnabled(true);
     _gameName = gameName;
     Renderer::initialise(*_window);
@@ -50,7 +45,7 @@ void Engine::Start(unsigned int width, unsigned int height,
             _window->close();
         }
 
-        _window->clear();
+        _window->clear(_backgroundColor);
         Update(*_window);
         Render();
         _window->display();
@@ -84,8 +79,20 @@ void Engine::ChangeScene(const std::shared_ptr<Scene>& s) {
 
 sf::Vector2i Engine::GetMousePosition() {
     if (_window != nullptr) {
-        return sf::Mouse::getPosition(*_window);
+        sf::Vector2i pixelPos = sf::Mouse::getPosition(*_window);
+        return static_cast<sf::Vector2i>(_window->mapPixelToCoords(pixelPos));
     }
     return {0, 0};
+}
+
+void Engine::MoveCamera(sf::Vector2f move) {
+    if (_cameraBounds.contains(_view.getCenter()+move)) {
+        _view.move(move);
+        _window->setView(_view);
+    }
+}
+
+void Engine::SetBackground(sf::Color color) {
+    _backgroundColor = color;
 }
 
