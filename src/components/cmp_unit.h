@@ -1,0 +1,10 @@
+#ifndef CMAKESFMLPROJECT_CMP_UNIT_H
+#define CMAKESFMLPROJECT_CMP_UNIT_H
+
+
+class cmp_unit {
+public:
+};
+
+
+#endif //CMAKESFMLPROJECT_CMP_UNIT_H
