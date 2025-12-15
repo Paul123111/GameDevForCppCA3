@@ -30,6 +30,14 @@ void RtsGameScene::load() {
 
     ls::loadLevelFile("res/levels/rtsDemo.txt", 25.f);
 
+    auto tiles = ls::getAllTiles();
+     _nodes = TileGraph(ls::getWidth(), ls::getHeight());
+
+    auto func = [](int index) {
+        return ls::getAllTiles()[index]->getType() != Tile::WALL;
+    };
+    _nodes.connectWithCondition(func);
+
     for (int i = 0; i < 6; i++) {
         auto pl = std::make_shared<Entity>();
 

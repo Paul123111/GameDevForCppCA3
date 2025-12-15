@@ -29,7 +29,7 @@ target_include_directories(lib_ecm INTERFACE "${CMAKE_SOURCE_DIR}/lib_ecm" )
 target_link_libraries(lib_ecm PRIVATE lib_maths sfml-graphics)
 
 # engine lib
-file(GLOB_RECURSE SOURCE_FILES lib_ecm/*.cpp lib_ecm/*.h)
+file(GLOB_RECURSE SOURCE_FILES lib_engine/*.cpp lib_engine/*.h)
 add_library(lib_engine STATIC ${SOURCE_FILES}
         engine/engine.cpp
         engine/engine.h
@@ -40,6 +40,24 @@ add_library(lib_engine STATIC ${SOURCE_FILES}
         engine/system_renderer.cpp
         engine/system_renderer.h)
 target_include_directories(lib_engine INTERFACE "${CMAKE_SOURCE_DIR}/lib_engine" )
+target_link_libraries(lib_engine PRIVATE lib_maths lib_ecm sfml-graphics)
+
+# graph lib
+file(GLOB_RECURSE SOURCE_FILES lib_graph/*.cpp lib_graph/*.h)
+add_library(lib_graph STATIC ${SOURCE_FILES}
+        lib_ai/astar.cpp
+        lib_ai/astar.h
+        lib-graph/graph.cpp
+        lib-graph/graph.h)
+target_include_directories(lib_engine INTERFACE "${CMAKE_SOURCE_DIR}/lib_graph" )
+target_link_libraries(lib_engine PRIVATE lib_maths)
+
+# ai lib
+file(GLOB_RECURSE SOURCE_FILES lib_ai/*.cpp lib_ai/*.h)
+add_library(lib_ai STATIC ${SOURCE_FILES}
+        lib_ai/astar.cpp
+        lib_ai/astar.h)
+target_include_directories(lib_engine INTERFACE "${CMAKE_SOURCE_DIR}/lib_ai" )
 target_link_libraries(lib_engine PRIVATE lib_maths lib_ecm sfml-graphics)
 
 add_executable(CMakeSFMLProject src/main.cpp
@@ -75,7 +93,7 @@ add_executable(CMakeSFMLProject src/main.cpp
         src/components/observer.h
         src/components/cmp_unit.cpp
         src/components/cmp_unit.h)
-target_link_libraries(CMakeSFMLProject PRIVATE sfml-graphics lib_tile_level_loader lib_ecm lib_engine)
+target_link_libraries(CMakeSFMLProject PRIVATE sfml-graphics lib_tile_level_loader lib_ecm lib_engine lib_graph)
 target_compile_features(CMakeSFMLProject PRIVATE cxx_std_17)
 if (WIN32 AND BUILD_SHARED_LIBS)
     add_custom_command(TARGET CMakeSFMLProject POST_BUILD

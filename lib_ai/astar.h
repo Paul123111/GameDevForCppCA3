@@ -1,0 +1,10 @@
+#ifndef CMAKESFMLPROJECT_ASTAR_H
+#define CMAKESFMLPROJECT_ASTAR_H
+
+
+class astar {
+
+};
+
+
+#endif //CMAKESFMLPROJECT_ASTAR_H
