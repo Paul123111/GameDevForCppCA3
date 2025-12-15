@@ -1,6 +1,8 @@
 #ifndef CMAKESFMLPROJECT_RTS_H
 #define CMAKESFMLPROJECT_RTS_H
 #include <memory>
+
+#include "../../lib-graph/graph.h"
 #include "../engine/scene.h"
 
 extern std::shared_ptr<Scene> rtsGameScene;
@@ -12,6 +14,7 @@ private:
     std::shared_ptr<Entity> _selectionBox;
     bool _clickLock = false;
     int _cameraSpeed = 100;
+    TileGraph _nodes ;
 
     void respawn();
     void selectUnits();

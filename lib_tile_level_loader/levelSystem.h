@@ -57,6 +57,7 @@ public:
     // mainly for finding start tile for player spawn
     static sf::Vector2f getCenterPosOfTileType(Tile::TILE_TYPE type);
     static std::vector<sf::Vector2ul> findTiles(Tile::TILE_TYPE type);
+    static std::vector<std::shared_ptr<Tile>>& getAllTiles();
 
 protected:
     static std::vector<std::shared_ptr<Tile>> _tiles; //Internal array of tiles

@@ -140,6 +140,10 @@ std::vector<sf::Vector2ul> LevelSystem::findTiles(Tile::TILE_TYPE type) {
     return foundTiles;
 }
 
+std::vector<std::shared_ptr<Tile>>& LevelSystem::getAllTiles() {
+    return _tiles;
+}
+
 /////////////////////////
 // Tile
 /////////////////////////
