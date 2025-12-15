@@ -9,7 +9,17 @@
 
 std::shared_ptr<Scene> rtsGameScene = std::make_shared<RtsGameScene>();
 
+constexpr sf::Keyboard::Key cameraControls[4] = {
+    sf::Keyboard::W, // Player Up
+    sf::Keyboard::A, // Player Left
+    sf::Keyboard::S, // Player Down
+    sf::Keyboard::D, // Player Right
+};
+
 void RtsGameScene::load() {
+    Engine::SetBackground(sf::Color(184, 130, 6));
+    Engine::SetCameraBounds({-200, -200, 1000, 1000});
+
     std::shared_ptr<Tile> wall = std::make_shared<Tile>('w', sf::Color(184, 130, 6), Tile::WALL);
     std::shared_ptr<Tile> empty = std::make_shared<Tile>(' ', sf::Color(200, 161, 100), Tile::EMPTY);
     std::shared_ptr<Tile> waypoint = std::make_shared<Tile>('+', sf::Color::Transparent, Tile::WAYPOINT);
@@ -54,6 +64,7 @@ void RtsGameScene::update(const double &dt) {
         _selectionBox->GetCompatibleComponent<SelectionBoxComponent>()[0]->
                     continueSelection((sf::Vector2f) Engine::GetMousePosition());
     }
+    camera(dt);
 }
 
 void RtsGameScene::render() {
@@ -110,5 +121,24 @@ void RtsGameScene::selectUnits() {
             unit->GetCompatibleComponent<ShapeComponent>()[0]->getShape().setOutlineColor(sf::Color::Transparent);
         }
     }
+}
+
+void RtsGameScene::camera(const double& dt) {
+    sf::Vector2f direction(0, 0);
+
+    // Move in four directions based on keys
+    if (sf::Keyboard::isKeyPressed(cameraControls[0])) {
+        direction+=sf::Vector2f(0, -1);
+    } else if (sf::Keyboard::isKeyPressed(cameraControls[2])) {
+        direction+=sf::Vector2f(0, 1);
+    }
+
+    if (sf::Keyboard::isKeyPressed(cameraControls[1])) {
+        direction+=sf::Vector2f(-1, 0);
+    } else if (sf::Keyboard::isKeyPressed(cameraControls[3])) {
+        direction+=sf::Vector2f(1, 0);
+    }
+
+    Engine::MoveCamera(direction * (float) _cameraSpeed * (float) dt);
 }
 

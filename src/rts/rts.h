@@ -11,8 +11,11 @@ private:
     std::vector<std::shared_ptr<Entity>> _playerUnits;
     std::shared_ptr<Entity> _selectionBox;
     bool _clickLock = false;
+    int _cameraSpeed = 100;
+
     void respawn();
     void selectUnits();
+    void camera(const double& dt);
 public:
     void update(const double& dt) override;
     void render() override;
