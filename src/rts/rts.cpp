@@ -10,28 +10,30 @@
 std::shared_ptr<Scene> rtsGameScene = std::make_shared<RtsGameScene>();
 
 void RtsGameScene::load() {
-    std::shared_ptr<Tile> wall = std::make_shared<Tile>('w', sf::Color::Red, Tile::WALL);
-    std::shared_ptr<Tile> empty = std::make_shared<Tile>(' ', sf::Color::Transparent, Tile::EMPTY);
+    std::shared_ptr<Tile> wall = std::make_shared<Tile>('w', sf::Color(184, 130, 6), Tile::WALL);
+    std::shared_ptr<Tile> empty = std::make_shared<Tile>(' ', sf::Color(200, 161, 100), Tile::EMPTY);
     std::shared_ptr<Tile> waypoint = std::make_shared<Tile>('+', sf::Color::Transparent, Tile::WAYPOINT);
     std::shared_ptr<Tile> enemy = std::make_shared<Tile>('n', sf::Color::Transparent, Tile::ENEMY);
-    std::shared_ptr<Tile> start = std::make_shared<Tile>('s', sf::Color::Transparent, Tile::START);
+    std::shared_ptr<Tile> start = std::make_shared<Tile>('s', sf::Color(200, 161, 100), Tile::START);
 
     ls::addTiles({wall, empty, start, waypoint, enemy});
 
-    ls::loadLevelFile("res/levels/pacman.txt", 25.f);
+    ls::loadLevelFile("res/levels/rtsDemo.txt", 25.f);
 
-    {
+    for (int i = 0; i < 6; i++) {
         auto pl = std::make_shared<Entity>();
 
         auto s = pl->addComponent<ShapeComponent>();
         s->setShape<sf::CircleShape>(12.f);
-        s->getShape().setFillColor(sf::Color::Yellow);
+        s->getShape().setFillColor(sf::Color::Green);
         s->getShape().setOrigin(12.f, 12.f);
+        s->getShape().setOutlineColor(sf::Color::Transparent);
+        s->getShape().setOutlineThickness(3);
 
         pl->addComponent<PlayerMovementComponent>();
 
         _ents.list.push_back(pl);
-        player = std::move(pl);
+        _playerUnits.push_back(pl);
     }
 
     {
@@ -61,9 +63,10 @@ void RtsGameScene::render() {
 
 void RtsGameScene::respawn() {
     _clickLock = false;
-    player->setPosition(ls::getTilePosition(ls::findTiles(Tile::START)[0])+sf::Vector2f(12.5f, 12.5f));
-    std::cout << ls::findTiles(Tile::START)[0] << std::endl;
-    player->GetCompatibleComponent<ActorMovementComponent>()[0]->setSpeed(150.f);
+    for (auto unit : _playerUnits) {
+        unit->setPosition(ls::getTilePosition(ls::findTiles(Tile::EMPTY)[std::rand() % 100])+sf::Vector2f(12.5f, 12.5f));
+        unit->GetCompatibleComponent<ActorMovementComponent>()[0]->setSpeed(150.f);
+    }
 }
 
 void RtsGameScene::pollInput(const sf::Event& event) {
@@ -85,11 +88,27 @@ void RtsGameScene::pollInput(const sf::Event& event) {
     {
         if (event.mouseButton.button == sf::Mouse::Left)
         {
+            selectUnits();
             _selectionBox->GetCompatibleComponent<SelectionBoxComponent>()[0]->endSelection();
             _clickLock = false; //unlock when the button has been released.
         }
     } // (event.type == sf::Event::MouseButtonReleased)
 
     Scene::pollInput(event);
+}
+
+
+void RtsGameScene::selectUnits() {
+    auto selection = _selectionBox->GetCompatibleComponent<SelectionBoxComponent>()[0];
+    for (auto unit : _playerUnits) {
+        if (unit->GetCompatibleComponent<ShapeComponent>()[0]->
+            getShape().getGlobalBounds().intersects(selection->getShape().getGlobalBounds())) {
+            unit->GetCompatibleComponent<PlayerMovementComponent>()[0]->setSelected(true);
+            unit->GetCompatibleComponent<ShapeComponent>()[0]->getShape().setOutlineColor(sf::Color::Blue);
+        } else {
+            unit->GetCompatibleComponent<PlayerMovementComponent>()[0]->setSelected(false);
+            unit->GetCompatibleComponent<ShapeComponent>()[0]->getShape().setOutlineColor(sf::Color::Transparent);
+        }
+    }
 }
 

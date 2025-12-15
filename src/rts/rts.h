@@ -8,10 +8,11 @@ extern std::shared_ptr<Scene> rtsMenuScene;
 
 class RtsGameScene : public Scene {
 private:
-    std::shared_ptr<Entity> player;
+    std::vector<std::shared_ptr<Entity>> _playerUnits;
     std::shared_ptr<Entity> _selectionBox;
     bool _clickLock = false;
     void respawn();
+    void selectUnits();
 public:
     void update(const double& dt) override;
     void render() override;

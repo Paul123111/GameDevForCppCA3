@@ -70,7 +70,11 @@ add_executable(CMakeSFMLProject src/main.cpp
         src/rts/rts.cpp
         src/rts/rts.h
         src/components/selection_box.cpp
-        src/components/selection_box.h)
+        src/components/selection_box.h
+        src/components/observer.cpp
+        src/components/observer.h
+        src/components/cmp_unit.cpp
+        src/components/cmp_unit.h)
 target_link_libraries(CMakeSFMLProject PRIVATE sfml-graphics lib_tile_level_loader lib_ecm lib_engine)
 target_compile_features(CMakeSFMLProject PRIVATE cxx_std_17)
 if (WIN32 AND BUILD_SHARED_LIBS)
