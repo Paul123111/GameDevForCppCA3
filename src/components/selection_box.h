@@ -3,15 +3,18 @@
 #include "../eng/cmp_sprite.h"
 
 
-class SelectionBoxComponent : public Component {
+class SelectionBoxComponent : public ShapeComponent {
 private:
-    ShapeComponent _box;
+    sf::Vector2f oldPos;
 public:
     SelectionBoxComponent() = delete;
     explicit SelectionBoxComponent(Entity *p);
 
-    void update(const float &dt) override;
-    void render() override;
+    // void update(const float &dt) override;
+    // void render() override;
+    void startSelection(const sf::Vector2f& pos);
+    void continueSelection(const sf::Vector2f& pos);
+    void endSelection();
 };
 
 

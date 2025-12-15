@@ -1,14 +1,16 @@
 #include "rts.h"
 
 #include "levelSystem.h"
+#include "../../engine/engine.h"
 #include "../../engine/system_renderer.h"
+#include "../components/selection_box.h"
 #include "../eng/cmp_player_movement.h"
 #include "../eng/cmp_sprite.h"
 
 std::shared_ptr<Scene> rtsGameScene = std::make_shared<RtsGameScene>();
 
 void RtsGameScene::load() {
-    std::shared_ptr<Tile> wall = std::make_shared<Tile>('w', sf::Color::Blue, Tile::WALL);
+    std::shared_ptr<Tile> wall = std::make_shared<Tile>('w', sf::Color::Red, Tile::WALL);
     std::shared_ptr<Tile> empty = std::make_shared<Tile>(' ', sf::Color::Transparent, Tile::EMPTY);
     std::shared_ptr<Tile> waypoint = std::make_shared<Tile>('+', sf::Color::Transparent, Tile::WAYPOINT);
     std::shared_ptr<Tile> enemy = std::make_shared<Tile>('n', sf::Color::Transparent, Tile::ENEMY);
@@ -32,15 +34,23 @@ void RtsGameScene::load() {
         player = std::move(pl);
     }
 
+    {
+        auto select = std::make_shared<Entity>();
+
+        auto s = select->addComponent<SelectionBoxComponent>();
+
+        _ents.list.push_back(select);
+        _selectionBox = std::move(select);
+    }
+
     respawn();
 }
 
 void RtsGameScene::update(const double &dt) {
     Scene::update(dt);
-    if (sf::Mouse::isButtonPressed(sf::Mouse::Left))
-    {
-        // left click...
-        std::cout << "hi" << std::endl;
+    if (_clickLock) { // lmb hold
+        _selectionBox->GetCompatibleComponent<SelectionBoxComponent>()[0]->
+                    continueSelection((sf::Vector2f) Engine::GetMousePosition());
     }
 }
 
@@ -50,33 +60,36 @@ void RtsGameScene::render() {
 }
 
 void RtsGameScene::respawn() {
+    _clickLock = false;
     player->setPosition(ls::getTilePosition(ls::findTiles(Tile::START)[0])+sf::Vector2f(12.5f, 12.5f));
     std::cout << ls::findTiles(Tile::START)[0] << std::endl;
     player->GetCompatibleComponent<ActorMovementComponent>()[0]->setSpeed(150.f);
 }
 
 void RtsGameScene::pollInput(const sf::Event& event) {
-    Scene::pollInput(event);
-    static bool lock_click = false; // Create a bool variable for locking the click.
+    // Source - https://stackoverflow.com/a - for mouse click detection
+    // Posted by Nazzel, modified by community. See post 'Timeline' for change history
+    // Retrieved 2025-12-15, License - CC BY-SA 4.0
+
     if (event.type == sf::Event::MouseButtonPressed) //Mouse button Pressed
     {
-        std::cout << "lmb-pressed" << std::endl;
-        if (event.mouseButton.button == sf::Mouse::Left && lock_click != true) //specifies
+        if (event.mouseButton.button == sf::Mouse::Left && !_clickLock)
         {
-            /* your code here*/
-            std::cout << "lmb-pressed" << std::endl; // usually this will show in a  loop because is being pressed;
-            lock_click = true; //And now, after all your code, this will lock the loop and not print "lmb" in a x held time.
-            /* or here idk */
+            _clickLock = true;
+            _selectionBox->GetCompatibleComponent<SelectionBoxComponent>()[0]->
+            startSelection((sf::Vector2f) Engine::GetMousePosition());
         }
-    }
+    } // (event.type == sf::Event::MouseButtonPressed)
 
-    if (event.type == sf::Event::MouseButtonReleased) //Mouse button Released now.
+    if (event.type == sf::Event::MouseButtonReleased)
     {
-        if (event.mouseButton.button == sf::Mouse::Left) //specifies the held button       again. (You can make a variable for that if you want)
+        if (event.mouseButton.button == sf::Mouse::Left)
         {
-            std::cout << "lmb-released" << std::endl;
-            lock_click = false; //unlock when the button has been released.
+            _selectionBox->GetCompatibleComponent<SelectionBoxComponent>()[0]->endSelection();
+            _clickLock = false; //unlock when the button has been released.
         }
-    } //Released Scope
+    } // (event.type == sf::Event::MouseButtonReleased)
+
+    Scene::pollInput(event);
 }
 

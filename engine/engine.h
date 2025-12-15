@@ -13,6 +13,7 @@ public:
     static void ChangeScene(const std::shared_ptr<Scene>& scn);
     static sf::RenderWindow* GetWindow() { return _window; }
     static sf::Vector2u GetWindowSize() { return _window->getSize(); }
+    static sf::Vector2i GetMousePosition();
 
 private:
     static std::shared_ptr<Scene> _activeScene;
