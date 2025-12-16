@@ -1,26 +1,42 @@
 #include "cmp_unit.h"
 #include "astar.h"
+#include "levelSystem.h"
 
-void UnitComponent::goToPoint(const sf::Vector2f& point, const double& dt) {
-    sf::Vector2f dir = normalize(_parent->getPosition()-point);
-    _parent->setPosition(_speed * dir * static_cast<float>(dt));
+void UnitComponent::goToPoint(const sf::Vector2i& point, const double& dt) {
+    sf::Vector2f dir = sf::Vector2f(point)-_parent->getPosition();
+    dir.x /= length(dir);
+    dir.y /= length(dir);
+    sf::Vector2f step = _speed * dir * static_cast<float>(dt);
+    move(step);
 }
 
-void UnitComponent::setPath(const TileGraph& graph, const sf::Vector2f& point) {
-    sf::Vector2f pos = _parent->getPosition();
-    _path = AStar::FindPath(graph, sf::Vector2ul(point), sf::Vector2ul(pos));
+void UnitComponent::setPath(const TileGraph& graph, const sf::Vector2i& point) {
+    sf::Vector2i pos = sf::Vector2i(_parent->getPosition())/25;
+    _path = AStar::FindPath(graph, pos, point);
 }
 
 void UnitComponent::update(const float &dt) {
     if (!_path.empty()) {
-        sf::Vector2f point = _path.front();
-        if (std::abs(point.x-_parent->getPosition().x) > 10.f && std::abs(point.y-_parent->getPosition().y) > 10.f) {
+        sf::Vector2i point = _path.back()*25+sf::Vector2i(12, 12);
+        if (std::abs(point.x-_parent->getPosition().x) > 5.f || std::abs(point.y-_parent->getPosition().y) > 5.f) {
             goToPoint(point, dt);
         } else {
-            _path.pop();
+            _path.pop_back();
         }
     }
 }
 
 UnitComponent::UnitComponent(Entity* p)
     : Component(p), _speed(100.0f) {}
+
+void UnitComponent::move(const sf::Vector2f& p) {
+    auto pp = _parent->getPosition() + p;
+    if (validMove(pp)) {
+        _parent->setPosition(pp);
+    }
+}
+
+
+bool UnitComponent::validMove(const sf::Vector2f& pos) {
+    return (LevelSystem::getTileAt(pos).getType() != Tile::WALL);
+}

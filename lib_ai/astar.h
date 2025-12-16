@@ -9,7 +9,7 @@
 
 class AStar {
 public:
-    static std::queue<sf::Vector2f> FindPath(const TileGraph& graph, const sf::Vector2ul& start, const sf::Vector2ul& goal);
+    static std::deque<sf::Vector2i> FindPath(const TileGraph& graph, const sf::Vector2i& start, const sf::Vector2i& goal);
 };
 
 

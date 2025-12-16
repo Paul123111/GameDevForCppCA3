@@ -31,6 +31,7 @@ private:
     uint8_t* _nodes;
     int _width;
     int _height;
+    bool validIndex(const int& x, const int& y) const;
 public:
     TileGraph() = default;
     TileGraph(int width, int height);
@@ -39,7 +40,10 @@ public:
     void connectNodes(const int& x, const int& y, const int& direction);
     bool nodeExists(const int& x, const int& y) const;
     bool* connectedNodes(const int& x, const int& y) const;
+
     static float EuclidianDistance(const int& x1, const int& y1, const int& x2, const int& y2);
+    static int ManhattanDistance(const int &x1, const int &y1, const int &x2, const int &y2);
+
     void connectWithCondition(const std::function<bool(int)>& func);
     int* getAdjacentIndexes(const int& x, const int& y) const;
     int getWidth() const { return _width; }
