@@ -95,7 +95,9 @@ add_executable(CMakeSFMLProject src/main.cpp
         src/components/cmp_unit.cpp
         src/components/cmp_unit.h
         src/components/cmp_player_unit.cpp
-        src/components/cmp_player_unit.h)
+        src/components/cmp_player_unit.h
+        src/rts/levelEditor.cpp
+        src/rts/levelEditor.h)
 target_link_libraries(CMakeSFMLProject PRIVATE sfml-graphics lib_tile_level_loader lib_ecm lib_engine lib_graph lib_ai)
 target_compile_features(CMakeSFMLProject PRIVATE cxx_std_17)
 if (WIN32 AND BUILD_SHARED_LIBS)
