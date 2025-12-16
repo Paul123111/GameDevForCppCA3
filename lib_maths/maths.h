@@ -14,7 +14,7 @@ namespace sf {
     }
     template <typename T> Vector2<T> normalize(const Vector2<T> &v) {
         Vector2<T> vector;
-        double l = length(v);
+        float l = length(v);
         if (l != 0) {
             vector.x /= l;
             vector.y /= l;
@@ -44,8 +44,17 @@ namespace sf {
         os << '(' << v.x << ',' << v.y << ')';
         return os;
     }
-    inline bool operator< (const Vector2ul& v1, const Vector2ul& v2) { return length(v1) < length(v2); }
+    // from https://stackoverflow.com/questions/6573225/what-requirements-must-stdmap-key-classes-meet-to-be-valid-keys
+    inline bool operator< (const Vector2i& l, const Vector2i& r) {
+        if (l.x < r.x) return true;
+        if (l.x > r.x) return false;
 
+        // a are equal, compare b
+        return l.y < r.y;
+    }
+    inline bool operator== (const Vector2i& l, const Vector2i& r) {
+        return l.y == r.y && l.x == r.x;
+    }
 
 };
 

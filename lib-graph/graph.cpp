@@ -68,6 +68,10 @@ float TileGraph::EuclidianDistance(const int &x1, const int &y1, const int &x2, 
     return static_cast<float>(std::sqrt((x1 - x2) * (x1 - x2) + (y1 - y2) * (y1 - y2)));
 }
 
+int TileGraph::ManhattanDistance(const int &x1, const int &y1, const int &x2, const int &y2) {
+    return abs(x1 - x2) + abs(y1 - y2);
+}
+
 // uses a lambda function to connect nodes together based on if the function is true
 // function parameters: int index - index of node
 // function output: bool - if true connect nodes
@@ -91,9 +95,9 @@ void TileGraph::connectWithCondition(const std::function<bool(int)>& func) {
 int* TileGraph::getAdjacentIndexes(const int &x, const int &y) const {
     int* adj = new int[4];
     // ABOVE - connection above
-    adj[0] = x + (y-1 * _width);
+    adj[0] = x + ((y-1) * _width);
     // BELOW - connection below
-    adj[1] = x + (y+1 * _width);
+    adj[1] = x + ((y+1) * _width);
     // RIGHT - connection right
     adj[2] = x+1 + (y * _width);
     // LEFT - connection left
@@ -103,6 +107,9 @@ int* TileGraph::getAdjacentIndexes(const int &x, const int &y) const {
 
 std::vector<int> TileGraph::getNeighbours(const int& x, const int& y) const {
     std::vector<int> neighbours;
+    if (!validIndex(x, y)) {
+        return neighbours;
+    }
     bool* matrix = connectedNodes(x, y);
     int* adj = getAdjacentIndexes(x, y);
     for (int i = 0; i < 4; i++) {
@@ -110,6 +117,11 @@ std::vector<int> TileGraph::getNeighbours(const int& x, const int& y) const {
             neighbours.push_back(adj[i]);
         }
     }
+    delete adj;
+    delete matrix;
     return neighbours;
 }
 
+bool TileGraph::validIndex(const int& x, const int& y) const {
+    return x >= 0 && y >= 0 && x < _width && y < _height;
+}

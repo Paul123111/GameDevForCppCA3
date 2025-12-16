@@ -1,43 +1,70 @@
 #include "astar.h"
 
 #include <deque>
-#include <float.h>
-#include <queue>
+#include <cfloat>
 
-std::queue<sf::Vector2f> AStar::FindPath(const TileGraph &graph, const sf::Vector2ul& start, const sf::Vector2ul& goal) {
-    std::map<sf::Vector2ul, sf::Vector2ul> cameFrom;
-    std::deque<sf::Vector2ul> open;
-    std::queue<sf::Vector2f> path;
+std::deque<sf::Vector2i> AStar::FindPath(const TileGraph &graph, const sf::Vector2i& start, const sf::Vector2i& goal) {
+    std::map<sf::Vector2i, sf::Vector2i> cameFrom;
+    std::deque<sf::Vector2i> open;
+    std::deque<sf::Vector2i> closed;
+    std::deque<sf::Vector2i> path;
+
+    std::map<sf::Vector2i, float> gScore;
+    gScore[start] = 0;
+
+    std::map<sf::Vector2i, float> fScore;
+    fScore[start] = TileGraph::ManhattanDistance(start.x, start.y, goal.x, goal.y);
 
     const int w = graph.getWidth();
-    float distance = FLT_MAX;
+    std::cout << "GOAL" << goal << ": ";
 
     open.push_back(start);
     while (!open.empty()) {
-        sf::Vector2ul current = open.front();
+        sf::Vector2i current = open.front();
+        for (sf::Vector2i c : open) {
+            if (fScore[c] < fScore[current]) {
+                current = c;
+            }
+        }
+        std::cout << "CURRENT" << current << fScore[current] << ": ";
+
         if (current == goal) {
-            path.push(static_cast<sf::Vector2f>(current));
+            path.push_back(current);
             while (cameFrom.count(current)) {
                 current = cameFrom[current];
-                path.push(static_cast<sf::Vector2f>(current));
+                path.push_back(current);
             }
             return path;
         }
-        open.pop_front();
-        std::vector<int> neighbours = graph.getNeighbours(start.x, start.y);
+        open.erase(std::remove(open.begin(), open.end(), current), open.end());
+        closed.push_back(current);
+        std::vector<int> neighbours = graph.getNeighbours(current.x, current.y);
+
         for (int i : neighbours) {
-            sf::Vector2ul node(i%w, i/w);
-            float newDistance = TileGraph::EuclidianDistance(node.x, node.y, goal.x, goal.y);
-            if (newDistance < distance) {
-                distance = newDistance;
+            sf::Vector2i node(i%w, i/w);
+            if (std::find(closed.begin(), closed.end(), node) != closed.end()) {
+                std::cout << node << "reject,";
+                continue;
+            }
+            gScore.try_emplace(node, FLT_MAX);
+            fScore.try_emplace(node, FLT_MAX);
+            float newGScore = gScore[current] + 1;
+            float newDistance = TileGraph::ManhattanDistance(node.x, node.y, goal.x, goal.y);
+
+            if (newGScore < gScore[node]) {
                 cameFrom.insert({node, current});
+                gScore[node] = newGScore;
+                fScore[node] = newDistance + newGScore;
                 if (std::find(open.begin(), open.end(), node) == open.end()) {
-                    open.push_back(node);
+                    open.push_front(node);
                 }
             }
+
+            //std::cout << node << ", ";
         }
     }
     // empty queue
+    std::cout << ": path failed" << std::endl;
     return path;
 }
 

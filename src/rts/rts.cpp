@@ -5,7 +5,7 @@
 #include "../../engine/system_renderer.h"
 #include "../components/cmp_unit.h"
 #include "../components/selection_box.h"
-#include "../eng/cmp_player_movement.h"
+#include "../components/cmp_player_unit.h"
 #include "../eng/cmp_sprite.h"
 
 std::shared_ptr<Scene> rtsGameScene = std::make_shared<RtsGameScene>();
@@ -50,7 +50,7 @@ void RtsGameScene::load() {
         s->getShape().setOutlineColor(sf::Color::Transparent);
         s->getShape().setOutlineThickness(3);
 
-        pl->addComponent<UnitComponent>();
+        pl->addComponent<PlayerUnitComponent>();
 
         _ents.list.push_back(pl);
         _playerUnits.push_back(pl);
@@ -86,7 +86,7 @@ void RtsGameScene::respawn() {
     _clickLock = false;
     for (auto unit : _playerUnits) {
         unit->setPosition(ls::getTilePosition(ls::findTiles(Tile::EMPTY)[std::rand() % 100])+sf::Vector2f(12.5f, 12.5f));
-        //unit->GetCompatibleComponent<UnitComponent>()[0]->setSpeed(150.f);
+        //unit->GetCompatibleComponent<PlayerUnitComponent>()[0]->setSpeed(150.f);
     }
 }
 
@@ -105,7 +105,9 @@ void RtsGameScene::pollInput(const sf::Event& event) {
         }
         if (event.mouseButton.button == sf::Mouse::Right)
         {
-
+            for (int i = 0; i < 6; i++) {
+                _playerUnits[i]->GetCompatibleComponent<PlayerUnitComponent>()[0]->command(_nodes, Engine::GetMousePosition()/25);
+;            }
         }
     } // (event.type == sf::Event::MouseButtonPressed)
 
@@ -128,10 +130,10 @@ void RtsGameScene::selectUnits() {
     for (auto unit : _playerUnits) {
         if (unit->GetCompatibleComponent<ShapeComponent>()[0]->
             getShape().getGlobalBounds().intersects(selection->getShape().getGlobalBounds())) {
-            unit->GetCompatibleComponent<UnitComponent>()[0]->setSelected(true);
+            unit->GetCompatibleComponent<PlayerUnitComponent>()[0]->setSelected(true);
             unit->GetCompatibleComponent<ShapeComponent>()[0]->getShape().setOutlineColor(sf::Color::Blue);
         } else {
-            unit->GetCompatibleComponent<UnitComponent>()[0]->setSelected(false);
+            unit->GetCompatibleComponent<PlayerUnitComponent>()[0]->setSelected(false);
             unit->GetCompatibleComponent<ShapeComponent>()[0]->getShape().setOutlineColor(sf::Color::Transparent);
         }
     }
