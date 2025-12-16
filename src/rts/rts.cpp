@@ -19,7 +19,7 @@ constexpr sf::Keyboard::Key cameraControls[4] = {
 
 void RtsGameScene::load() {
     Engine::SetBackground(sf::Color(184, 130, 6));
-    Engine::SetCameraBounds({-200, -200, 1000, 1000});
+    Engine::SetCameraBounds({-200, -200, 1000, 1200});
 
     std::shared_ptr<Tile> wall = std::make_shared<Tile>('w', sf::Color(184, 130, 6), Tile::WALL);
     std::shared_ptr<Tile> empty = std::make_shared<Tile>(' ', sf::Color(200, 161, 100), Tile::EMPTY);
@@ -29,7 +29,7 @@ void RtsGameScene::load() {
 
     ls::addTiles({wall, empty, start, waypoint, enemy});
 
-    ls::loadLevelFile("res/levels/rtsDemo.txt", 25.f);
+    ls::loadLevelFile("res/levels/level.txt", 25.f);
 
     auto tiles = ls::getAllTiles();
      _nodes = TileGraph(ls::getWidth(), ls::getHeight());
