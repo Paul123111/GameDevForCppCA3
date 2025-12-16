@@ -12,7 +12,11 @@ void UnitComponent::goToPoint(const sf::Vector2i& point, const double& dt) {
 
 void UnitComponent::setPath(const sf::Vector2i& point) {
     sf::Vector2i pos = sf::Vector2i(_parent->getPosition())/25;
-    _path = AStar::FindPath(*_graph, pos, point);
+    if (point.x >= ls::getWidth() || point.y >= ls::getHeight() || point.x < 0 || point.y < 0)
+        return;
+    if (ls::getTileAt(sf::Vector2f(point)*25.f).getType() != Tile::WALL) {
+        _path = AStar::FindPath(*_graph, pos, point);
+    }
 }
 
 void UnitComponent::update(const float &dt) {

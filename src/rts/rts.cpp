@@ -8,6 +8,8 @@
 #include "../components/cmp_player_unit.h"
 #include "../eng/cmp_sprite.h"
 
+#define UNIT_COUNT 20
+
 std::shared_ptr<Scene> rtsGameScene = std::make_shared<RtsGameScene>();
 
 constexpr sf::Keyboard::Key cameraControls[4] = {
@@ -40,7 +42,7 @@ void RtsGameScene::load() {
     _nodes.connectWithCondition(func);
     //graphVisual();
 
-    for (int i = 0; i < 6; i++) {
+    for (int i = 0; i < UNIT_COUNT; i++) {
         auto pl = std::make_shared<Entity>();
 
         auto s = pl->addComponent<ShapeComponent>();
@@ -105,7 +107,7 @@ void RtsGameScene::pollInput(const sf::Event& event) {
         }
         if (event.mouseButton.button == sf::Mouse::Right)
         {
-            for (int i = 0; i < 6; i++) {
+            for (int i = 0; i < UNIT_COUNT; i++) {
                 _playerUnits[i]->GetCompatibleComponent<PlayerUnitComponent>()[0]->command(Engine::GetMousePosition()/25);
 ;            }
         }
