@@ -64,7 +64,7 @@ std::deque<sf::Vector2i> AStar::FindPath(const TileGraph &graph, const sf::Vecto
         }
     }
     // empty queue
-    // std::cout << ": path failed" << std::endl;
+    std::cout << ": path failed" << std::endl;
     return path;
 }
 
