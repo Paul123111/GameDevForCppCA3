@@ -10,9 +10,9 @@ void UnitComponent::goToPoint(const sf::Vector2i& point, const double& dt) {
     move(step);
 }
 
-void UnitComponent::setPath(const TileGraph& graph, const sf::Vector2i& point) {
+void UnitComponent::setPath(const sf::Vector2i& point) {
     sf::Vector2i pos = sf::Vector2i(_parent->getPosition())/25;
-    _path = AStar::FindPath(graph, pos, point);
+    _path = AStar::FindPath(*_graph, pos, point);
 }
 
 void UnitComponent::update(const float &dt) {
@@ -26,8 +26,9 @@ void UnitComponent::update(const float &dt) {
     }
 }
 
-UnitComponent::UnitComponent(Entity* p)
-    : Component(p), _speed(100.0f) {}
+UnitComponent::UnitComponent(Entity* p, const std::shared_ptr<TileGraph>& graph)
+    : Component(p), _graph(graph), _speed(100.0f) {
+}
 
 void UnitComponent::move(const sf::Vector2f& p) {
     auto pp = _parent->getPosition() + p;

@@ -7,12 +7,15 @@
 class PlayerUnitComponent : public UnitComponent {
 protected:
     bool _selected = false;
+    float wanderTimer = 2.f;
 public:
     bool isSelected() const { return _selected; }
     void setSelected(bool s) { _selected = s; }
-    explicit PlayerUnitComponent(Entity* p);
+    explicit PlayerUnitComponent(Entity* p, const std::shared_ptr<TileGraph>& graph);
     PlayerUnitComponent() = delete;
-    void command(const TileGraph& graph, const sf::Vector2i& point);
+    void command(const sf::Vector2i& point);
+    void wander();
+    void update(const float &dt) override;
 };
 
 
