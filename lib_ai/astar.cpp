@@ -16,7 +16,7 @@ std::deque<sf::Vector2i> AStar::FindPath(const TileGraph &graph, const sf::Vecto
     fScore[start] = TileGraph::ManhattanDistance(start.x, start.y, goal.x, goal.y);
 
     const int w = graph.getWidth();
-    std::cout << "GOAL" << goal << ": ";
+    // std::cout << "GOAL" << goal << ": ";
 
     open.push_back(start);
     while (!open.empty()) {
@@ -26,7 +26,7 @@ std::deque<sf::Vector2i> AStar::FindPath(const TileGraph &graph, const sf::Vecto
                 current = c;
             }
         }
-        std::cout << "CURRENT" << current << fScore[current] << ": ";
+        // std::cout << "CURRENT" << current << fScore[current] << ": ";
 
         if (current == goal) {
             path.push_back(current);
@@ -43,7 +43,7 @@ std::deque<sf::Vector2i> AStar::FindPath(const TileGraph &graph, const sf::Vecto
         for (int i : neighbours) {
             sf::Vector2i node(i%w, i/w);
             if (std::find(closed.begin(), closed.end(), node) != closed.end()) {
-                std::cout << node << "reject,";
+                // std::cout << node << "reject,";
                 continue;
             }
             gScore.try_emplace(node, FLT_MAX);
@@ -64,7 +64,7 @@ std::deque<sf::Vector2i> AStar::FindPath(const TileGraph &graph, const sf::Vecto
         }
     }
     // empty queue
-    std::cout << ": path failed" << std::endl;
+    // std::cout << ": path failed" << std::endl;
     return path;
 }
 

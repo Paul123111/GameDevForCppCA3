@@ -38,7 +38,7 @@ void RtsGameScene::load() {
         return ls::getAllTiles()[index]->getType() != Tile::WALL;
     };
     _nodes.connectWithCondition(func);
-    graphVisual();
+    //graphVisual();
 
     for (int i = 0; i < 6; i++) {
         auto pl = std::make_shared<Entity>();
@@ -50,7 +50,7 @@ void RtsGameScene::load() {
         s->getShape().setOutlineColor(sf::Color::Transparent);
         s->getShape().setOutlineThickness(3);
 
-        pl->addComponent<PlayerUnitComponent>();
+        pl->addComponent<PlayerUnitComponent>(std::make_shared<TileGraph>(_nodes));
 
         _ents.list.push_back(pl);
         _playerUnits.push_back(pl);
@@ -106,7 +106,7 @@ void RtsGameScene::pollInput(const sf::Event& event) {
         if (event.mouseButton.button == sf::Mouse::Right)
         {
             for (int i = 0; i < 6; i++) {
-                _playerUnits[i]->GetCompatibleComponent<PlayerUnitComponent>()[0]->command(_nodes, Engine::GetMousePosition()/25);
+                _playerUnits[i]->GetCompatibleComponent<PlayerUnitComponent>()[0]->command(Engine::GetMousePosition()/25);
 ;            }
         }
     } // (event.type == sf::Event::MouseButtonPressed)
