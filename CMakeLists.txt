@@ -57,7 +57,9 @@ target_link_libraries(lib_graph PRIVATE lib_maths)
 file(GLOB_RECURSE SOURCE_FILES lib_ai/*.cpp lib_ai/*.h)
 add_library(lib_ai STATIC ${SOURCE_FILES}
         lib_ai/astar.cpp
-        lib_ai/astar.h)
+        lib_ai/astar.h
+        lib_ai/fsm.cpp
+        lib_ai/fsm.h)
 target_include_directories(lib_ai INTERFACE "${CMAKE_SOURCE_DIR}/lib_ai" )
 target_link_libraries(lib_ai PRIVATE lib_maths sfml-system)
 
@@ -97,7 +99,10 @@ add_executable(CMakeSFMLProject src/main.cpp
         src/components/cmp_player_unit.cpp
         src/components/cmp_player_unit.h
         src/rts/levelEditor.cpp
-        src/rts/levelEditor.h)
+        src/rts/levelEditor.h
+        src/states/wanderState.cpp
+        src/states/wanderState.h
+        src/states/unit_state.h)
 target_link_libraries(CMakeSFMLProject PRIVATE sfml-graphics lib_tile_level_loader lib_ecm lib_engine lib_graph lib_ai)
 target_compile_features(CMakeSFMLProject PRIVATE cxx_std_17)
 if (WIN32 AND BUILD_SHARED_LIBS)

@@ -7,6 +7,7 @@
 #include "../components/selection_box.h"
 #include "../components/cmp_player_unit.h"
 #include "../eng/cmp_sprite.h"
+#include "../states/wanderState.h"
 
 #define UNIT_COUNT 20
 
@@ -40,8 +41,9 @@ void RtsGameScene::load() {
         return ls::getAllTiles()[index]->getType() != Tile::WALL;
     };
     _nodes.connectWithCondition(func);
-    //graphVisual();
+    graphVisual();
 
+    UnitState* wander = new WanderState();
     for (int i = 0; i < UNIT_COUNT; i++) {
         auto pl = std::make_shared<Entity>();
 
@@ -52,7 +54,7 @@ void RtsGameScene::load() {
         s->getShape().setOutlineColor(sf::Color::Transparent);
         s->getShape().setOutlineThickness(3);
 
-        pl->addComponent<PlayerUnitComponent>(std::make_shared<TileGraph>(_nodes));
+        pl->addComponent<PlayerUnitComponent>(std::make_shared<TileGraph>(_nodes), wander);
 
         _ents.list.push_back(pl);
         _playerUnits.push_back(pl);

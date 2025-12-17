@@ -13,10 +13,10 @@ w     wwwwwwwwwwwwwwww                           w
 w          wwwwwwwwwww                           w
 w           wwwwwwwwww                           w
 w           wwwwwwwww                            w
-w                                                w
-w                                                w
-w                                                w
-w                                                w
+w              w                                 w
+w              w                                 w
+w              w                                 w
+w              w                                 w
 w             wwwww                              w
 w      wwwwwwwwwwww              wwwwwwwwwwwwwwwww
 w    wwwwwwwwwwwwww             wwwwwwwwwwwwwwwwww

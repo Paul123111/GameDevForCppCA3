@@ -11,10 +11,10 @@ protected:
 public:
     bool isSelected() const { return _selected; }
     void setSelected(bool s) { _selected = s; }
-    explicit PlayerUnitComponent(Entity* p, const std::shared_ptr<TileGraph>& graph);
+    explicit PlayerUnitComponent(Entity* p, const std::shared_ptr<TileGraph>& graph, UnitState* initialState);
     PlayerUnitComponent() = delete;
     void command(const sf::Vector2i& point);
-    void wander();
+    //void wander();
     void update(const float &dt) override;
 };
 
