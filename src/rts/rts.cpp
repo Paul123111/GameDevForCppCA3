@@ -55,7 +55,7 @@ void RtsGameScene::load() {
         s->getShape().setOutlineColor(sf::Color::Transparent);
         s->getShape().setOutlineThickness(3);
 
-        auto c = pl->addComponent<PlayerUnitComponent>(std::make_shared<TileGraph>(_nodes), wander);
+        auto c = pl->addComponent<PlayerUnitComponent>(std::make_shared<TileGraph>(_nodes), wander, &_enemyUnits);
         c->setLines(pl->addComponent<LineComponent>());
 
         _ents.list.push_back(pl);
@@ -72,7 +72,7 @@ void RtsGameScene::load() {
         s->getShape().setOutlineColor(sf::Color::Transparent);
         s->getShape().setOutlineThickness(3);
 
-        enemy->addComponent<UnitComponent>(std::make_shared<TileGraph>(_nodes), wander);
+        enemy->addComponent<UnitComponent>(std::make_shared<TileGraph>(_nodes), wander, &_playerUnits);
 
         _ents.list.push_back(enemy);
         _enemyUnits.push_back(enemy);

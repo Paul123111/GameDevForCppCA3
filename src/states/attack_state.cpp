@@ -1,5 +1,15 @@
-//
-// Created by miche on 17/12/2025.
-//
-
 #include "attack_state.h"
+
+#include "wander_state.h"
+
+UnitState *AttackState::update(const double &dt, UnitComponent *unit) {
+    if (rand()%10 != 0) return this; // run every few frames
+    if (unit->closestUnit() != nullptr) {
+        unit->setPath(TileGraph::coordToIndex(*(unit->closestUnit()), 25.f));
+        return this;
+    }
+    return new WanderState;
+}
+
+
+

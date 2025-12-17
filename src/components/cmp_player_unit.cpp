@@ -6,8 +6,8 @@
 #include "../eng/cmp_sprite.h"
 #include "../states/command_state.h"
 
-PlayerUnitComponent::PlayerUnitComponent(Entity* p, const std::shared_ptr<TileGraph>& graph, UnitState* initialState)
-    : UnitComponent(p, graph, initialState) {}
+PlayerUnitComponent::PlayerUnitComponent(Entity* p, const std::shared_ptr<TileGraph>& graph, UnitState* initialState, const std::vector<std::shared_ptr<Entity>>* units)
+    : UnitComponent(p, graph, initialState, units) {}
 
 void PlayerUnitComponent::command(const sf::Vector2i &point) {
     if (_selected) {
@@ -21,11 +21,5 @@ void PlayerUnitComponent::command(const sf::Vector2i &point) {
 
 void PlayerUnitComponent::update(const float &dt) {
     UnitComponent::update(dt);
-    // if (_selected && !_path.empty()) {
-    //     sf::Vector2i point = _path.back()*25+sf::Vector2i(12, 12);
-    //     if (std::abs(point.x-_parent->getPosition().x) <= 31.f && std::abs(point.y-_parent->getPosition().y) <= 31.f) {
-    //         _lines->drawLine(_path);
-    //     }
-    // }
 }
 
