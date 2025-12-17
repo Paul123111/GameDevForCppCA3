@@ -26,7 +26,7 @@ void UnitComponent::update(const float &dt) {
     _parent->setPosition(Physics::bv2_to_sv2(_body->GetTransform().p));
     if (!_path.empty()) {
         sf::Vector2i point = _path.back()*25+sf::Vector2i(12, 12);
-        if (std::abs(point.x-_parent->getPosition().x) > 24.f || std::abs(point.y-_parent->getPosition().y) > 24.f) {
+        if (std::abs(point.x-_parent->getPosition().x) > 30.f || std::abs(point.y-_parent->getPosition().y) > 30.f) {
             if (!getTouching().empty()) {
                 goToPoint(point, dt);
             }
@@ -44,8 +44,9 @@ void UnitComponent::update(const float &dt) {
 }
 
 UnitComponent::UnitComponent(Entity* p, const std::shared_ptr<TileGraph>& graph, UnitState* initialState)
-    : PhysicsComponent(p, true, {20.f, 20.f}), _graph(graph), _speed(100.0f), _state(initialState) {
+    : PhysicsComponent(p, true, {5.f, 5.f}), _graph(graph), _speed(100.0f), _state(initialState) {
     setFriction(100.f);
+    setMass(1.f);
 }
 
 void UnitComponent::move(const sf::Vector2f& p) {

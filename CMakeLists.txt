@@ -114,7 +114,9 @@ add_executable(CMakeSFMLProject src/main.cpp
         src/states/attack_state.cpp
         src/states/attack_state.h
         src/components/cmp_physics.cpp
-        src/components/cmp_physics.h)
+        src/components/cmp_physics.h
+        src/states/command_state.cpp
+        src/states/command_state.h)
 target_link_libraries(CMakeSFMLProject PRIVATE sfml-graphics lib_tile_level_loader lib_ecm lib_engine lib_graph lib_ai Box2D)
 target_compile_features(CMakeSFMLProject PRIVATE cxx_std_17)
 if (WIN32 AND BUILD_SHARED_LIBS)

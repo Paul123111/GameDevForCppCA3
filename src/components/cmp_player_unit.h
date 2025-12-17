@@ -4,17 +4,20 @@
 #include "maths.h"
 
 
+class LineComponent;
+
 class PlayerUnitComponent : public UnitComponent {
 protected:
     bool _selected = false;
-    float wanderTimer = 2.f;
+    std::shared_ptr<LineComponent> _lines;
 public:
     bool isSelected() const { return _selected; }
     void setSelected(bool s) { _selected = s; }
+    void setLines(const std::shared_ptr<LineComponent>& l) { _lines = l; }
+    std::shared_ptr<LineComponent> getLines() { return _lines; }
     explicit PlayerUnitComponent(Entity* p, const std::shared_ptr<TileGraph>& graph, UnitState* initialState);
     PlayerUnitComponent() = delete;
     void command(const sf::Vector2i& point);
-    //void wander();
     void update(const float &dt) override;
 };
 

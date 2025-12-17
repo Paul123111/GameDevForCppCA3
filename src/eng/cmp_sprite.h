@@ -1,6 +1,8 @@
 #ifndef CMAKESFMLPROJECT_CMP_SPRITE_H
 #define CMAKESFMLPROJECT_CMP_SPRITE_H
 
+#include <deque>
+
 #include "ecm.h"
 
 class ShapeComponent : public Component {
@@ -18,6 +20,21 @@ public:
     void setShape(Targs... params) {
         _shape.reset(new T(params...));
     }
+};
+
+class LineComponent : public Component {
+protected:
+    std::shared_ptr<sf::VertexArray> _lines;
+public:
+    LineComponent() = delete;
+    explicit LineComponent(Entity *p);
+
+    void update(const float &dt) override;
+    void render() override;
+    //sf::VertexArray &getLine() const;
+
+    void drawLine(const std::deque<sf::Vector2i>& path);
+    void clear();
 };
 
 

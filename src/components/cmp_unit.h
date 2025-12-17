@@ -21,6 +21,8 @@ public:
     void update(const float &dt) override;
     void render() override {}
     void move(const sf::Vector2f&);
+    void setState(UnitState* unitState) { _state = unitState; }
+    void drawPath();
 protected:
     std::shared_ptr<TileGraph> _graph;
     bool validMove(const sf::Vector2f&);

@@ -3,6 +3,8 @@
 #include <cstdint>
 #include <functional>
 
+#include "SFML/System/Vector2.hpp"
+
 // implementation details:
 
 // TileGraph is a node graph for a grid
@@ -48,6 +50,8 @@ public:
     int* getAdjacentIndexes(const int& x, const int& y) const;
     int getWidth() const { return _width; }
     std::vector<int> getNeighbours(const int& x, const int& y) const;
+    static sf::Vector2f indexToCoord(const sf::Vector2i& vec, const float& tileSize);
+    static sf::Vector2i coordToIndex(const sf::Vector2f& vec, const float& tileSize);
 };
 
 #endif //CMAKESFMLPROJECT_GRAPH_H

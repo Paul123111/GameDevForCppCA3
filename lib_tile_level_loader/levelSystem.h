@@ -28,14 +28,6 @@ private:
     TILE_TYPE _type;
 };
 
-class TilePos {
-private:
-    std::weak_ptr<Tile> tile;
-    sf::Vector2f pos;
-public:
-
-};
-
 class LevelSystem {
 public:
     //enum TILE { EMPTY, START, END, WALL, ENEMY, WAYPOINT };
@@ -53,6 +45,7 @@ public:
     static Tile getTileAt(sf::Vector2f);
     static size_t getWidth();
     static size_t getHeight();
+    static float getTileSize();
     // finds the coords of the center of the first tile of a specific tile type
     // mainly for finding start tile for player spawn
     static sf::Vector2f getCenterPosOfTileType(Tile::TILE_TYPE type);
