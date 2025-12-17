@@ -42,7 +42,7 @@ void RtsGameScene::load() {
         return ls::getAllTiles()[index]->getType() != Tile::WALL;
     };
     _nodes.connectWithCondition(func);
-    graphVisual();
+    //graphVisual();
 
     UnitState* wander = new WanderState();
     for (int i = 0; i < UNIT_COUNT; i++) {
@@ -59,6 +59,22 @@ void RtsGameScene::load() {
 
         _ents.list.push_back(pl);
         _playerUnits.push_back(pl);
+    }
+
+    for (int i = 0; i < UNIT_COUNT; i++) {
+        auto enemy = std::make_shared<Entity>();
+
+        auto s = enemy->addComponent<ShapeComponent>();
+        s->setShape<sf::CircleShape>(12.f);
+        s->getShape().setFillColor(sf::Color::Red);
+        s->getShape().setOrigin(12.f, 12.f);
+        s->getShape().setOutlineColor(sf::Color::Transparent);
+        s->getShape().setOutlineThickness(3);
+
+        enemy->addComponent<UnitComponent>(std::make_shared<TileGraph>(_nodes), wander);
+
+        _ents.list.push_back(enemy);
+        _enemyUnits.push_back(enemy);
     }
 
     {
@@ -103,10 +119,14 @@ void RtsGameScene::render() {
 
 void RtsGameScene::respawn() {
     _clickLock = false;
+    auto tiles = ls::findTiles(Tile::EMPTY);
     for (auto unit : _playerUnits) {
         //unit->setPosition(ls::getTilePosition(ls::findTiles(Tile::EMPTY)[std::rand() % 100])+sf::Vector2f(12.5f, 12.5f));
         //unit->GetCompatibleComponent<PlayerUnitComponent>()[0]->setSpeed(150.f);
-        unit->GetCompatibleComponent<PlayerUnitComponent>()[0]->teleport(ls::getTilePosition(ls::findTiles(Tile::EMPTY)[std::rand() % 100])+sf::Vector2f(12.5f, 12.5f));
+        unit->GetCompatibleComponent<PlayerUnitComponent>()[0]->teleport(ls::getTilePosition(tiles[std::rand() % 100])+sf::Vector2f(12.5f, 12.5f));
+    }
+    for (auto unit : _enemyUnits) {
+        unit->GetCompatibleComponent<UnitComponent>()[0]->teleport(ls::getTilePosition(tiles[tiles.size()-1-std::rand() % 100])+sf::Vector2f(12.5f, 12.5f));
     }
 }
 
