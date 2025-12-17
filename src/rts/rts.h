@@ -12,6 +12,7 @@ extern std::shared_ptr<Scene> rtsMenuScene;
 class RtsGameScene : public Scene {
 private:
     std::vector<std::shared_ptr<Entity>> _playerUnits;
+    std::vector<std::shared_ptr<Entity>> _enemyUnits;
     std::shared_ptr<Entity> _selectionBox;
     bool _clickLock = false;
     int _cameraSpeed = 100;
