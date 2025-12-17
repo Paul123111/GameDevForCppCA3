@@ -1,6 +1,7 @@
 #include "cmp_unit.h"
 #include "astar.h"
 #include "levelSystem.h"
+#include "../states/unit_state.h"
 
 void UnitComponent::goToPoint(const sf::Vector2i& point, const double& dt) {
     sf::Vector2f dir = sf::Vector2f(point)-_parent->getPosition();
@@ -28,10 +29,11 @@ void UnitComponent::update(const float &dt) {
             _path.pop_back();
         }
     }
+    _state = _state->update(dt, this);
 }
 
-UnitComponent::UnitComponent(Entity* p, const std::shared_ptr<TileGraph>& graph)
-    : Component(p), _graph(graph), _speed(100.0f) {
+UnitComponent::UnitComponent(Entity* p, const std::shared_ptr<TileGraph>& graph, UnitState* initialState)
+    : Component(p), _graph(graph), _speed(100.0f), _state(initialState) {
 }
 
 void UnitComponent::move(const sf::Vector2f& p) {

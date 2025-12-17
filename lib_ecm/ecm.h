@@ -70,10 +70,10 @@ protected:
     Entity* const _parent;
     bool _forDeletion;
     explicit Component(Entity* const p);
-
 public:
     Component() = delete;
     bool is_fordeletion() const;
+    Entity* const getParent() const { return _parent; }
     virtual void update(const float &dt) = 0;
     virtual void render() = 0;
     virtual ~Component() = default;
