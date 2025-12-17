@@ -93,6 +93,11 @@ size_t LevelSystem::getHeight() {
     return _height;
 }
 
+float LevelSystem::getTileSize() {
+    return _tileSize;
+}
+
+
 Vector2f LevelSystem::getTilePosition(sf::Vector2ul p) {
     return (Vector2f(p.x, p.y) * _tileSize);
 }

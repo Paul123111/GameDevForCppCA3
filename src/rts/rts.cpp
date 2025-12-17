@@ -55,7 +55,8 @@ void RtsGameScene::load() {
         s->getShape().setOutlineColor(sf::Color::Transparent);
         s->getShape().setOutlineThickness(3);
 
-        pl->addComponent<PlayerUnitComponent>(std::make_shared<TileGraph>(_nodes), wander);
+        auto c = pl->addComponent<PlayerUnitComponent>(std::make_shared<TileGraph>(_nodes), wander);
+        c->setLines(pl->addComponent<LineComponent>());
 
         _ents.list.push_back(pl);
         _playerUnits.push_back(pl);
@@ -94,7 +95,7 @@ void RtsGameScene::load() {
             pos += sf::Vector2f(12.5f, 12.5f); //offset to center
             auto e = std::make_shared<Entity>();
             //e->setPosition(pos);
-            auto p = e->addComponent<PhysicsComponent>(false, sf::Vector2f(25.f, 25.f));
+            auto p = e->addComponent<PhysicsComponent>(false, sf::Vector2f(16.f, 16.f));
             p->teleport(pos);
             _ents.list.push_back(e);
         }
@@ -146,7 +147,12 @@ void RtsGameScene::pollInput(const sf::Event& event) {
         if (event.mouseButton.button == sf::Mouse::Right)
         {
             for (int i = 0; i < UNIT_COUNT; i++) {
-                _playerUnits[i]->GetCompatibleComponent<PlayerUnitComponent>()[0]->command(Engine::GetMousePosition()/25);
+                auto unit = _playerUnits[i]->GetCompatibleComponent<PlayerUnitComponent>()[0];
+                unit->command(Engine::GetMousePosition()/25);
+                _playerUnits[i]->GetCompatibleComponent<LineComponent>()[0]->clear();
+                // if (unit->isSelected()) {
+                //     _playerUnits[i]->GetCompatibleComponent<LineComponent>()[0]->drawLine(unit->getPath());
+                // }
 ;            }
         }
     } // (event.type == sf::Event::MouseButtonPressed)

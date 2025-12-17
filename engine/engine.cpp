@@ -56,7 +56,7 @@ void Engine::Start(unsigned int width, unsigned int height,
         _activeScene = nullptr;
     }
     _window->close();
-    Physics::shutdown();
+    //Physics::shutdown(); // cause memory error
     Renderer::shutdown();
 }
 

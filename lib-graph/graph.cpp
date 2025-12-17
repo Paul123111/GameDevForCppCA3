@@ -125,3 +125,13 @@ std::vector<int> TileGraph::getNeighbours(const int& x, const int& y) const {
 bool TileGraph::validIndex(const int& x, const int& y) const {
     return x >= 0 && y >= 0 && x < _width && y < _height;
 }
+
+sf::Vector2f TileGraph::indexToCoord(const sf::Vector2i &vec, const float& tileSize) {
+    return sf::Vector2f((vec.x * tileSize) + tileSize/2.f, (vec.y * tileSize) + tileSize/2.f);
+}
+
+sf::Vector2i TileGraph::coordToIndex(const sf::Vector2f &vec, const float &tileSize) {
+    return sf::Vector2i(vec.x/tileSize, vec.y/tileSize);
+}
+
+
