@@ -14,16 +14,17 @@ class Tile {
 public:
     enum TILE_TYPE { EMPTY, START, END, WALL, ENEMY, WAYPOINT };
     //Tile(unsigned char name, const sf::Texture& texturePath, const sf::Color& color, const sf::IntRect& rect);
-    Tile(unsigned char name, const sf::Color& color, const TILE_TYPE& type);
+    Tile(unsigned char name, const sf::Texture& texture, const sf::IntRect& rect, const TILE_TYPE& type);
     unsigned char getName() const { return _name; }
     const sf::Texture& getTexture() const { return _tileTexture; }
+    const sf::Sprite& getSprite() const { return _sprite; }
     const sf::Color& getColor() const { return _color; }
-    const sf::IntRect& getRect() const { return _tileTextureRect; }
+    // const sf::IntRect& getRect() const { return _tileTextureRect; }
     const TILE_TYPE& getType() const { return _type; }
 private:
     unsigned char _name;
     sf::Texture _tileTexture;
-    sf::IntRect _tileTextureRect;
+    sf::Sprite _sprite;
     sf::Color _color;
     TILE_TYPE _type;
 };
@@ -61,7 +62,7 @@ protected:
     static std::map<Tile, sf::Color> _colors; // colour to render each tile type
 
     // array of sfml sprites of each tile
-    static std::vector<std::unique_ptr<sf::RectangleShape>> _sprites;
+    static std::vector<std::unique_ptr<sf::Sprite>> _sprites;
     // generate the _sprites array
     static void buildSprites();
 

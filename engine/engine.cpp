@@ -4,6 +4,7 @@
 
 #include "system_physics.h"
 #include "system_renderer.h"
+#include "system_resources.h"
 
 std::shared_ptr<Scene> Engine::_activeScene = nullptr;
 std::string Engine::_gameName;
