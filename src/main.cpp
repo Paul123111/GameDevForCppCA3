@@ -1,7 +1,5 @@
-//starter code - alter as needed.
-#include <iostream>
 #include <SFML/Graphics.hpp>
-#include "../engine/engine.h"
+#include "engine.h"
 #include "pacman/pacman.h"
 #include "rts/levelEditor.h"
 #include "rts/rts.h"

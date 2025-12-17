@@ -3,6 +3,7 @@
 #include <queue>
 #include <vector>
 
+#include "cmp_physics.h"
 #include "ecm.h"
 #include "maths.h"
 #include "../../lib-graph/graph.h"
@@ -10,7 +11,7 @@
 
 class UnitState;
 
-class UnitComponent : public Component {
+class UnitComponent : public PhysicsComponent {
 public:
     void goToPoint(const sf::Vector2i& point, const double& dt);
     std::deque<sf::Vector2i> getPath() { return _path; }
