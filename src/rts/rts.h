@@ -4,6 +4,7 @@
 
 #include "../../lib-graph/graph.h"
 #include "../engine/scene.h"
+#include "Box2D/Dynamics/b2World.h"
 
 extern std::shared_ptr<Scene> rtsGameScene;
 extern std::shared_ptr<Scene> rtsMenuScene;

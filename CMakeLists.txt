@@ -13,6 +13,12 @@ target_sources(lib_maths INTERFACE "${CMAKE_SOURCE_DIR}/lib_maths/maths.h")
 target_include_directories(lib_maths INTERFACE "${CMAKE_SOURCE_DIR}/lib_maths" SYSTEM INTERFACE ${SFML_INCS})
 target_link_libraries(lib_maths INTERFACE sfml-system)
 
+# B2D - Box2D phyics library
+add_subdirectory("lib/b2d/Box2D")
+include_directories("lib/b2d/Box2D/")
+set(B2D_INCS "lib/b2d/Box2D/")
+link_directories("${CMAKE_BINARY_DIR}/lib/sfml/lib")
+
 ## Tile loader lib
 file(GLOB_RECURSE SOURCE_FILES lib_tile_level_loader/*.cpp lib_tile_level_loader/*.h)
 add_library(lib_tile_level_loader STATIC ${SOURCE_FILES}
@@ -30,7 +36,7 @@ target_include_directories(lib_ecm INTERFACE "${CMAKE_SOURCE_DIR}/lib_ecm" )
 target_link_libraries(lib_ecm PRIVATE lib_maths sfml-graphics)
 
 # engine lib
-file(GLOB_RECURSE SOURCE_FILES lib_engine/*.cpp lib_engine/*.h)
+file(GLOB_RECURSE SOURCE_FILES engine/*.cpp engine/*.h)
 add_library(lib_engine STATIC ${SOURCE_FILES}
         engine/engine.cpp
         engine/engine.h
@@ -39,9 +45,11 @@ add_library(lib_engine STATIC ${SOURCE_FILES}
         engine/scene.cpp
         engine/scene.h
         engine/system_renderer.cpp
-        engine/system_renderer.h)
-target_include_directories(lib_engine INTERFACE "${CMAKE_SOURCE_DIR}/lib_engine" )
-target_link_libraries(lib_engine PRIVATE lib_maths lib_ecm sfml-graphics)
+        engine/system_renderer.h
+        engine/system_physics.cpp
+        engine/system_physics.h)
+target_include_directories(lib_engine INTERFACE "${CMAKE_SOURCE_DIR}/engine" PUBLIC SYSTEM ${B2D_INCS})
+target_link_libraries(lib_engine PRIVATE lib_maths lib_ecm sfml-graphics Box2D)
 
 # graph lib
 file(GLOB_RECURSE SOURCE_FILES lib_graph/*.cpp lib_graph/*.h)
@@ -100,10 +108,14 @@ add_executable(CMakeSFMLProject src/main.cpp
         src/components/cmp_player_unit.h
         src/rts/levelEditor.cpp
         src/rts/levelEditor.h
-        src/states/wanderState.cpp
-        src/states/wanderState.h
-        src/states/unit_state.h)
-target_link_libraries(CMakeSFMLProject PRIVATE sfml-graphics lib_tile_level_loader lib_ecm lib_engine lib_graph lib_ai)
+        src/states/wander_state.cpp
+        src/states/wander_state.h
+        src/states/unit_state.h
+        src/states/attack_state.cpp
+        src/states/attack_state.h
+        src/components/cmp_physics.cpp
+        src/components/cmp_physics.h)
+target_link_libraries(CMakeSFMLProject PRIVATE sfml-graphics lib_tile_level_loader lib_ecm lib_engine lib_graph lib_ai Box2D)
 target_compile_features(CMakeSFMLProject PRIVATE cxx_std_17)
 if (WIN32 AND BUILD_SHARED_LIBS)
     add_custom_command(TARGET CMakeSFMLProject POST_BUILD

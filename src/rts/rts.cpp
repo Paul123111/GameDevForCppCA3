@@ -3,11 +3,12 @@
 #include "levelSystem.h"
 #include "../../engine/engine.h"
 #include "../../engine/system_renderer.h"
+#include "../components/cmp_physics.h"
 #include "../components/cmp_unit.h"
 #include "../components/selection_box.h"
 #include "../components/cmp_player_unit.h"
 #include "../eng/cmp_sprite.h"
-#include "../states/wanderState.h"
+#include "../states/wander_state.h"
 
 #define UNIT_COUNT 20
 
@@ -69,6 +70,20 @@ void RtsGameScene::load() {
         _selectionBox = std::move(select);
     }
 
+    // Add physics colliders to level tiles.
+    {
+        auto walls = ls::findTiles(Tile::WALL);
+        for (auto w : walls) {
+            auto pos = ls::getTilePosition(w);
+            pos += sf::Vector2f(12.5f, 12.5f); //offset to center
+            auto e = std::make_shared<Entity>();
+            //e->setPosition(pos);
+            auto p = e->addComponent<PhysicsComponent>(false, sf::Vector2f(25.f, 25.f));
+            p->teleport(pos);
+            _ents.list.push_back(e);
+        }
+    }
+
     respawn();
 }
 
@@ -89,8 +104,9 @@ void RtsGameScene::render() {
 void RtsGameScene::respawn() {
     _clickLock = false;
     for (auto unit : _playerUnits) {
-        unit->setPosition(ls::getTilePosition(ls::findTiles(Tile::EMPTY)[std::rand() % 100])+sf::Vector2f(12.5f, 12.5f));
+        //unit->setPosition(ls::getTilePosition(ls::findTiles(Tile::EMPTY)[std::rand() % 100])+sf::Vector2f(12.5f, 12.5f));
         //unit->GetCompatibleComponent<PlayerUnitComponent>()[0]->setSpeed(150.f);
+        unit->GetCompatibleComponent<PlayerUnitComponent>()[0]->teleport(ls::getTilePosition(ls::findTiles(Tile::EMPTY)[std::rand() % 100])+sf::Vector2f(12.5f, 12.5f));
     }
 }
 

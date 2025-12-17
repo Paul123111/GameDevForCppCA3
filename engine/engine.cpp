@@ -2,6 +2,7 @@
 
 #include <iostream>
 
+#include "system_physics.h"
 #include "system_renderer.h"
 
 std::shared_ptr<Scene> Engine::_activeScene = nullptr;
@@ -15,7 +16,7 @@ void Engine::Update(sf::RenderWindow& window) {
     // Reset clock, recalculate deltatime
     static sf::Clock clock;
     float dt = clock.restart().asSeconds();
-
+    Physics::update(dt);
     _activeScene->update(dt);
 }
 
@@ -31,7 +32,7 @@ void Engine::Start(unsigned int width, unsigned int height,
     //window.setVerticalSyncEnabled(true);
     _gameName = gameName;
     Renderer::initialise(*_window);
-    //Physics::initialise();
+    Physics::initialise();
     ChangeScene(scn);
     while (_window->isOpen()) {
         sf::Event event;
@@ -55,7 +56,7 @@ void Engine::Start(unsigned int width, unsigned int height,
         _activeScene = nullptr;
     }
     _window->close();
-    // Physics::shutdown();
+    Physics::shutdown();
     Renderer::shutdown();
 }
 

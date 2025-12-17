@@ -1,14 +1,15 @@
 #include "cmp_unit.h"
 #include "astar.h"
 #include "levelSystem.h"
+#include "system_physics.h"
 #include "../states/unit_state.h"
 
 void UnitComponent::goToPoint(const sf::Vector2i& point, const double& dt) {
     sf::Vector2f dir = sf::Vector2f(point)-_parent->getPosition();
     dir.x /= length(dir);
     dir.y /= length(dir);
-    sf::Vector2f step = _speed * dir * static_cast<float>(dt);
-    move(step);
+    sf::Vector2f step = _speed * dir;
+    setVelocity(step);
 }
 
 void UnitComponent::setPath(const sf::Vector2i& point) {
@@ -21,25 +22,36 @@ void UnitComponent::setPath(const sf::Vector2i& point) {
 }
 
 void UnitComponent::update(const float &dt) {
+    PhysicsComponent::update(dt);
+    _parent->setPosition(Physics::bv2_to_sv2(_body->GetTransform().p));
     if (!_path.empty()) {
         sf::Vector2i point = _path.back()*25+sf::Vector2i(12, 12);
-        if (std::abs(point.x-_parent->getPosition().x) > 5.f || std::abs(point.y-_parent->getPosition().y) > 5.f) {
-            goToPoint(point, dt);
+        if (std::abs(point.x-_parent->getPosition().x) > 24.f || std::abs(point.y-_parent->getPosition().y) > 24.f) {
+            if (!getTouching().empty()) {
+                goToPoint(point, dt);
+            }
         } else {
             _path.pop_back();
+            if (!_path.empty()) {
+                point = _path.back()*25+sf::Vector2i(12, 12);
+                goToPoint(point, dt);
+            }
         }
+    } else {
+        setVelocity({0, 0});
     }
     _state = _state->update(dt, this);
 }
 
 UnitComponent::UnitComponent(Entity* p, const std::shared_ptr<TileGraph>& graph, UnitState* initialState)
-    : Component(p), _graph(graph), _speed(100.0f), _state(initialState) {
+    : PhysicsComponent(p, true, {20.f, 20.f}), _graph(graph), _speed(100.0f), _state(initialState) {
+    setFriction(100.f);
 }
 
 void UnitComponent::move(const sf::Vector2f& p) {
     auto pp = _parent->getPosition() + p;
     if (validMove(pp)) {
-        _parent->setPosition(pp);
+        // setVelocity(pp);
     }
 }
 
