@@ -47,7 +47,9 @@ add_library(lib_engine STATIC ${SOURCE_FILES}
         engine/system_renderer.cpp
         engine/system_renderer.h
         engine/system_physics.cpp
-        engine/system_physics.h)
+        engine/system_physics.h
+        engine/system_resources.cpp
+        engine/system_resources.h)
 target_include_directories(lib_engine INTERFACE "${CMAKE_SOURCE_DIR}/engine" PUBLIC SYSTEM ${B2D_INCS})
 target_link_libraries(lib_engine PRIVATE lib_maths lib_ecm sfml-graphics Box2D)
 

@@ -37,5 +37,22 @@ public:
     void clear();
 };
 
+class SpriteComponent : public Component {
+protected:
+    std::shared_ptr<sf::Sprite> _sprite;
+    std::shared_ptr<sf::Texture> _texture;
+public:
+    SpriteComponent() = delete;
+
+    explicit SpriteComponent(Entity* p);
+    void update(const float& dt) override;
+    void render() override;
+
+    sf::Sprite& getSprite() const;
+
+    void setTexture(std::shared_ptr<sf::Texture> tex);
+    std::shared_ptr<sf::Texture> getTexture();
+    void setTextureRect(sf::IntRect rect);
+};
 
 #endif //CMAKESFMLPROJECT_CMP_SPRITE_H

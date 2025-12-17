@@ -11,7 +11,7 @@ size_t LevelSystem::_height;
 Vector2f LevelSystem::_offset(0.0f, 0.0f);
 
 float LevelSystem::_tileSize(100.f);
-vector<std::unique_ptr<sf::RectangleShape>> LevelSystem::_sprites;
+vector<std::unique_ptr<Sprite>> LevelSystem::_sprites;
 
 vector<std::shared_ptr<Tile>> tileset;
 
@@ -76,11 +76,14 @@ void LevelSystem::buildSprites() {
     _sprites.clear();
     for (size_t y = 0; y < LevelSystem::getHeight(); ++y) {
         for (size_t x = 0; x < LevelSystem::getWidth(); ++x) {
-            auto s = make_unique<RectangleShape>();
-            s->setPosition(getTilePosition({x, y}));
-            s->setSize(Vector2f(_tileSize, _tileSize));
-            s->setFillColor(getColor(getTile({x, y})));
-            _sprites.push_back(std::move(s));
+            // auto s = make_unique<RectangleShape>();
+            // s->setPosition(getTilePosition({x, y}));
+            // s->setSize(Vector2f(_tileSize, _tileSize));
+            // s->setFillColor(getColor(getTile({x, y})));
+            auto a = make_unique<Sprite>(getTile({x, y}).getSprite());
+            a->setPosition(getTilePosition({x, y}));
+            a->setScale(Vector2f(_tileSize/16.f, _tileSize/16.f));
+            _sprites.push_back(std::move(a));
         }
     }
 }
@@ -153,5 +156,8 @@ std::vector<std::shared_ptr<Tile>>& LevelSystem::getAllTiles() {
 // Tile
 /////////////////////////
 
-Tile::Tile(unsigned char name, const sf::Color& color, const TILE_TYPE& type):
-    _name(name), _color(color), _type(type) {}
+Tile::Tile(unsigned char name, const Texture& texture, const IntRect& rect, const TILE_TYPE& type):
+    _name(name), _type(type), _tileTexture(texture) {
+    _sprite.setTexture(texture);
+    _sprite.setTextureRect(rect);
+}

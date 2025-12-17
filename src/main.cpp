@@ -6,13 +6,13 @@
 
 auto em = EntityManager();
 
-void Load() {
-    // Load Scene-Local Assets
-    gameScene.reset(new GameScene());
-    menuScene.reset(new MenuScene());
-    gameScene->load();
-    menuScene->load();
-}
+// void Load() {
+//     // Load Scene-Local Assets
+//     rtsgameScene.reset(new GameScene());
+//     menuScene.reset(new MenuScene());
+//     gameScene->load();
+//     menuScene->load();
+// }
 
 int main()
 {

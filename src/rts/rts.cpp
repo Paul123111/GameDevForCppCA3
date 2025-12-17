@@ -1,6 +1,7 @@
 #include "rts.h"
 
 #include "levelSystem.h"
+#include "system_resources.h"
 #include "../../engine/engine.h"
 #include "../../engine/system_renderer.h"
 #include "../components/cmp_physics.h"
@@ -22,16 +23,22 @@ constexpr sf::Keyboard::Key cameraControls[4] = {
 };
 
 void RtsGameScene::load() {
-    Engine::SetBackground(sf::Color(184, 130, 6));
+    auto characters = Resources::get<sf::Texture>("Dungeon_Character_2.png");
+    auto tileset = Resources::get<sf::Texture>("Dungeon_Tileset.png");
+
+    Engine::SetBackground(sf::Color(37, 19, 26));
     Engine::SetCameraBounds({-200, -200, 1000, 1200});
 
-    std::shared_ptr<Tile> wall = std::make_shared<Tile>('w', sf::Color(184, 130, 6), Tile::WALL);
-    std::shared_ptr<Tile> empty = std::make_shared<Tile>(' ', sf::Color(200, 161, 100), Tile::EMPTY);
-    std::shared_ptr<Tile> waypoint = std::make_shared<Tile>('+', sf::Color::Transparent, Tile::WAYPOINT);
-    std::shared_ptr<Tile> enemy = std::make_shared<Tile>('n', sf::Color::Transparent, Tile::ENEMY);
-    std::shared_ptr<Tile> start = std::make_shared<Tile>('s', sf::Color(200, 161, 100), Tile::START);
+    // std::shared_ptr<Tile> wall = std::make_shared<Tile>('w', sf::Color(184, 130, 6), Tile::WALL);
+    // std::shared_ptr<Tile> empty = std::make_shared<Tile>(' ', sf::Color(200, 161, 100), Tile::EMPTY);
+    // std::shared_ptr<Tile> waypoint = std::make_shared<Tile>('+', sf::Color::Transparent, Tile::WAYPOINT);
+    // std::shared_ptr<Tile> enemy = std::make_shared<Tile>('n', sf::Color::Transparent, Tile::ENEMY);
+    // std::shared_ptr<Tile> start = std::make_shared<Tile>('s', sf::Color(200, 161, 100), Tile::START);
 
-    ls::addTiles({wall, empty, start, waypoint, enemy});
+    std::shared_ptr<Tile> wall = std::make_shared<Tile>('w', *tileset, sf::IntRect(16, 0, 16, 16), Tile::WALL);
+    std::shared_ptr<Tile> empty = std::make_shared<Tile>(' ', *tileset, sf::IntRect(16, 16, 16, 16), Tile::EMPTY);
+
+    ls::addTiles({wall, empty});
 
     ls::loadLevelFile("res/levels/level.txt", 25.f);
 
@@ -55,6 +62,12 @@ void RtsGameScene::load() {
         s->getShape().setOutlineColor(sf::Color::Transparent);
         s->getShape().setOutlineThickness(3);
 
+        auto a = pl->addComponent<SpriteComponent>();
+        a->setTexture(characters);
+        a->setTextureRect({0, 0, 16, 16});
+        a->getSprite().setScale(2, 2);
+        a->getSprite().setOrigin(8.f, 8.f);
+
         auto c = pl->addComponent<PlayerUnitComponent>(std::make_shared<TileGraph>(_nodes), wander, &_enemyUnits);
         c->setLines(pl->addComponent<LineComponent>());
 
@@ -71,6 +84,12 @@ void RtsGameScene::load() {
         s->getShape().setOrigin(12.f, 12.f);
         s->getShape().setOutlineColor(sf::Color::Transparent);
         s->getShape().setOutlineThickness(3);
+
+        auto a = enemy->addComponent<SpriteComponent>();
+        a->setTexture(characters);
+        a->setTextureRect({112-48, 16, 16, 16});
+        a->getSprite().setScale(2, 2);
+        a->getSprite().setOrigin(8.f, 8.f);
 
         enemy->addComponent<UnitComponent>(std::make_shared<TileGraph>(_nodes), wander, &_playerUnits);
 
