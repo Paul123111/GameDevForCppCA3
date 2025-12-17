@@ -43,10 +43,11 @@ void UnitComponent::update(const float &dt) {
     _state = _state->update(dt, this);
 }
 
-UnitComponent::UnitComponent(Entity* p, const std::shared_ptr<TileGraph>& graph, UnitState* initialState)
+UnitComponent::UnitComponent(Entity* p, const std::shared_ptr<TileGraph>& graph, UnitState* initialState, const std::vector<std::shared_ptr<Entity>>* units)
     : PhysicsComponent(p, true, {5.f, 5.f}), _graph(graph), _speed(100.0f), _state(initialState) {
     setFriction(100.f);
     setMass(1.f);
+    _units = units;
 }
 
 void UnitComponent::move(const sf::Vector2f& p) {
@@ -59,4 +60,19 @@ void UnitComponent::move(const sf::Vector2f& p) {
 
 bool UnitComponent::validMove(const sf::Vector2f& pos) {
     return (LevelSystem::getTileAt(pos).getType() != Tile::WALL);
+}
+
+std::shared_ptr<sf::Vector2f> UnitComponent::closestUnit() const {
+    float distance = _range;
+    std::shared_ptr<sf::Vector2f> pos;
+    for (const auto unit : *_units) {
+        float newDistance = TileGraph::ManhattanDistance(getParent()->getPosition().x,
+            getParent()->getPosition().y, unit->getPosition().x,
+            unit->getPosition().y);
+        if (newDistance < distance) {
+            distance = newDistance;
+            pos = std::make_shared<sf::Vector2f>(unit->getPosition());
+        }
+    }
+    return pos;
 }

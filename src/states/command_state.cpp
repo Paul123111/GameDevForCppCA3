@@ -1,4 +1,6 @@
 #include "command_state.h"
+
+#include "attack_state.h"
 #include "wander_state.h"
 #include "../eng/cmp_sprite.h"
 
@@ -13,6 +15,12 @@ UnitState* CommandState::update(const double& dt, UnitComponent* unit) {
         if (std::abs(point.x-unit->getParent()->getPosition().x) <= 32.f && std::abs(point.y-unit->getParent()->getPosition().y) <= 32.f) {
             player->getLines()->drawLine(player->getPath());
         }
+    } else {
+        player->getLines()->clear();
     }
+    // if (rand()%10 == 0 && unit->closestUnit() != nullptr) {
+    //     unit->getPath().clear();
+    //     return new AttackState();
+    // }
     return this;
 }
