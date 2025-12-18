@@ -25,7 +25,7 @@ public:
     void move(const sf::Vector2f&);
     void setState(UnitState* unitState) { _state = unitState; }
     std::shared_ptr<sf::Vector2f> closestUnit() const;
-    sf::Vector2i nearestChunk();
+    sf::Vector2i nearestChunk(sf::Vector2i pos);
 protected:
     std::shared_ptr<TileGraph> _graph;
     std::shared_ptr<TileGraph> _chunk;

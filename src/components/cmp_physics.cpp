@@ -150,3 +150,8 @@ std::vector<const b2Contact*> PhysicsComponent::getTouching() const {
 void PhysicsComponent::setRestitution(float r) {
   _fixture->SetRestitution(r);
 }
+
+void PhysicsComponent::setCollision(const bool &b) {
+  _body->GetFixtureList()->SetSensor(!b);
+}
+

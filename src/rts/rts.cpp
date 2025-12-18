@@ -69,11 +69,11 @@ void RtsGameScene::load() {
         auto pl = std::make_shared<Entity>();
 
         auto s = pl->addComponent<ShapeComponent>();
-        s->setShape<sf::CircleShape>(12.f);
+        s->setShape<sf::CircleShape>(14.f);
         s->getShape().setFillColor(sf::Color::Green);
-        s->getShape().setOrigin(12.f, 12.f);
+        s->getShape().setOrigin(14.f, 14.f);
         s->getShape().setOutlineColor(sf::Color::Transparent);
-        s->getShape().setOutlineThickness(3);
+        s->getShape().setOutlineThickness(6);
 
         auto a = pl->addComponent<SpriteComponent>();
         a->setTexture(characters);
@@ -92,11 +92,11 @@ void RtsGameScene::load() {
         auto enemy = std::make_shared<Entity>();
 
         auto s = enemy->addComponent<ShapeComponent>();
-        s->setShape<sf::CircleShape>(12.f);
+        s->setShape<sf::CircleShape>(14.f);
         s->getShape().setFillColor(sf::Color::Red);
-        s->getShape().setOrigin(12.f, 12.f);
+        s->getShape().setOrigin(14.f, 14.f);
         s->getShape().setOutlineColor(sf::Color::Transparent);
-        s->getShape().setOutlineThickness(3);
+        s->getShape().setOutlineThickness(6);
 
         auto a = enemy->addComponent<SpriteComponent>();
         a->setTexture(characters);
@@ -121,16 +121,16 @@ void RtsGameScene::load() {
 
     // Add physics colliders to level tiles.
     {
-        // auto walls = ls::findTiles(Tile::WALL);
-        // for (auto w : walls) {
-        //     auto pos = ls::getTilePosition(w);
-        //     pos += sf::Vector2f(12.5f, 12.5f); //offset to center
-        //     auto e = std::make_shared<Entity>();
-        //     //e->setPosition(pos);
-        //     auto p = e->addComponent<PhysicsComponent>(false, sf::Vector2f(16.f, 16.f));
-        //     p->teleport(pos);
-        //     _ents.list.push_back(e);
-        // }
+        auto walls = ls::findTiles(Tile::WALL);
+        for (auto w : walls) {
+            auto pos = ls::getTilePosition(w);
+            pos += sf::Vector2f(12.5f, 12.5f); //offset to center
+            auto e = std::make_shared<Entity>();
+            //e->setPosition(pos);
+            auto p = e->addComponent<PhysicsComponent>(false, sf::Vector2f(25.f, 25.f));
+            p->teleport(pos);
+            _ents.list.push_back(e);
+        }
     }
 
     respawn();
