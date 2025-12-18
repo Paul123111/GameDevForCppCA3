@@ -14,6 +14,8 @@ float LevelSystem::_tileSize(100.f);
 vector<std::unique_ptr<Sprite>> LevelSystem::_sprites;
 
 vector<std::shared_ptr<Tile>> tileset;
+VertexArray LevelSystem::_texturePositions;
+Texture LevelSystem::_texture;
 
 void LevelSystem::addTiles(const vector<shared_ptr<Tile>>& tiles) {
     for (const auto& t : tiles) {
@@ -43,12 +45,15 @@ void LevelSystem::loadLevelFile(const std::string& path, float tileSize) {
     }
 
     std::vector<std::shared_ptr<Tile>> temp_tiles;
+    int oldI = 0;
     for (int i = 0; i < buffer.size(); ++i) {
         const char c = buffer[i];
         if (c == '\n') {
             if (w == 0) { // if we haven't written width yet
                 w = i; // set width
             }
+            std::cout << i-oldI << ", ";
+            oldI = i;
             h++;
             continue;
         }
@@ -70,7 +75,51 @@ void LevelSystem::loadLevelFile(const std::string& path, float tileSize) {
     std::copy(temp_tiles.begin(), temp_tiles.end(), &_tiles[0]);
     cout << "Level " << path << " Loaded. " << w << "x" << h << endl;
     buildSprites();
+    createVertices();
 }
+
+void LevelSystem::createVertices() {
+    _texturePositions = VertexArray(Quads, _width * _height * 4);
+    int texSize = 16;
+    float t = _tileSize;
+    int w = _width;
+    for (int i = 0; i < _width * _height * 4; i += 4) {
+        float x = (i/4)%w;
+        float y = (i/4)/w;
+        switch (_tiles[i/4]->getType()) {
+            case Tile::WALL: {
+                _texturePositions[i].position = Vector2f(x*t, y*t);
+                _texturePositions[i].texCoords = Vector2f(16, 0);
+
+                _texturePositions[i+3].position = Vector2f(x*t+t, y*t);
+                _texturePositions[i+3].texCoords = Vector2f(16+texSize, 0);
+
+                _texturePositions[i+1].texCoords = Vector2f(16, texSize);
+                _texturePositions[i+1].position = Vector2f(x*t, y*t+t);
+
+                _texturePositions[i+2].texCoords = Vector2f(16+texSize, texSize);
+                _texturePositions[i+2].position = Vector2f(x*t+t, y*t+t);
+                break;
+            }
+            case Tile::EMPTY: {
+                _texturePositions[i].position = Vector2f(x*t, y*t);
+                _texturePositions[i].texCoords = Vector2f(16, 16);
+
+                _texturePositions[i+1].texCoords = Vector2f(16, 16+texSize);
+                _texturePositions[i+1].position = Vector2f(x*t, y*t+t);
+
+                _texturePositions[i+2].texCoords = Vector2f(16+texSize, 16+texSize);
+                _texturePositions[i+2].position = Vector2f(x*t+t, y*t+t);
+
+                _texturePositions[i+3].position = Vector2f(x*t+t, y*t);
+                _texturePositions[i+3].texCoords = Vector2f(16+texSize, 16);
+                break;
+            }
+            default: {break;}
+        }
+    }
+}
+
 
 void LevelSystem::buildSprites() {
     _sprites.clear();
@@ -121,9 +170,10 @@ Tile LevelSystem::getTileAt(Vector2f v) {
 }
 
 void LevelSystem::Render(sf::RenderWindow &window) {
-    for (size_t i = 0; i < _width * _height; ++i) {
-        window.draw(*_sprites[i]);
-    }
+    // for (size_t i = 0; i < _width * _height; ++i) {
+    //     window.draw(*_sprites[i]);
+    // }
+    window.draw(_texturePositions, &_texture);
 }
 
 sf::Vector2f LevelSystem::getCenterPosOfTileType(Tile::TILE_TYPE type) {
@@ -156,8 +206,6 @@ std::vector<std::shared_ptr<Tile>>& LevelSystem::getAllTiles() {
 // Tile
 /////////////////////////
 
-Tile::Tile(unsigned char name, const Texture& texture, const IntRect& rect, const TILE_TYPE& type):
-    _name(name), _type(type), _tileTexture(texture) {
-    _sprite.setTexture(texture);
-    _sprite.setTextureRect(rect);
+Tile::Tile(unsigned char name, const Sprite& sprite, const TILE_TYPE& type):
+    _name(name), _type(type), _sprite(sprite) {
 }

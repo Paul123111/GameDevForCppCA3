@@ -27,7 +27,8 @@ void RtsGameScene::load() {
     auto tileset = Resources::get<sf::Texture>("Dungeon_Tileset.png");
 
     Engine::SetBackground(sf::Color(37, 19, 26));
-    Engine::SetCameraBounds({-200, -200, 1000, 1200});
+    // Engine::SetCameraBounds({-200, -200, 1000, 1200});
+    Engine::SetCameraBounds({-200, -200, 3000, 3000});
 
     // std::shared_ptr<Tile> wall = std::make_shared<Tile>('w', sf::Color(184, 130, 6), Tile::WALL);
     // std::shared_ptr<Tile> empty = std::make_shared<Tile>(' ', sf::Color(200, 161, 100), Tile::EMPTY);
@@ -35,9 +36,12 @@ void RtsGameScene::load() {
     // std::shared_ptr<Tile> enemy = std::make_shared<Tile>('n', sf::Color::Transparent, Tile::ENEMY);
     // std::shared_ptr<Tile> start = std::make_shared<Tile>('s', sf::Color(200, 161, 100), Tile::START);
 
-    std::shared_ptr<Tile> wall = std::make_shared<Tile>('w', *tileset, sf::IntRect(16, 0, 16, 16), Tile::WALL);
-    std::shared_ptr<Tile> empty = std::make_shared<Tile>(' ', *tileset, sf::IntRect(16, 16, 16, 16), Tile::EMPTY);
+    sf::Sprite wallSprite(*tileset, sf::IntRect(16, 0, 16, 16));
+    sf::Sprite emptySprite(*tileset, sf::IntRect(16, 16, 16, 16));
+    std::shared_ptr<Tile> wall = std::make_shared<Tile>('w', wallSprite, Tile::WALL);
+    std::shared_ptr<Tile> empty = std::make_shared<Tile>(' ', emptySprite, Tile::EMPTY);
 
+    ls::setTexture(*tileset);
     ls::addTiles({wall, empty});
 
     ls::loadLevelFile("res/levels/level.txt", 25.f);
@@ -117,16 +121,16 @@ void RtsGameScene::load() {
 
     // Add physics colliders to level tiles.
     {
-        auto walls = ls::findTiles(Tile::WALL);
-        for (auto w : walls) {
-            auto pos = ls::getTilePosition(w);
-            pos += sf::Vector2f(12.5f, 12.5f); //offset to center
-            auto e = std::make_shared<Entity>();
-            //e->setPosition(pos);
-            auto p = e->addComponent<PhysicsComponent>(false, sf::Vector2f(16.f, 16.f));
-            p->teleport(pos);
-            _ents.list.push_back(e);
-        }
+        // auto walls = ls::findTiles(Tile::WALL);
+        // for (auto w : walls) {
+        //     auto pos = ls::getTilePosition(w);
+        //     pos += sf::Vector2f(12.5f, 12.5f); //offset to center
+        //     auto e = std::make_shared<Entity>();
+        //     //e->setPosition(pos);
+        //     auto p = e->addComponent<PhysicsComponent>(false, sf::Vector2f(16.f, 16.f));
+        //     p->teleport(pos);
+        //     _ents.list.push_back(e);
+        // }
     }
 
     respawn();

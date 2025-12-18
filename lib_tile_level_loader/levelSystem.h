@@ -14,17 +14,17 @@ class Tile {
 public:
     enum TILE_TYPE { EMPTY, START, END, WALL, ENEMY, WAYPOINT };
     //Tile(unsigned char name, const sf::Texture& texturePath, const sf::Color& color, const sf::IntRect& rect);
-    Tile(unsigned char name, const sf::Texture& texture, const sf::IntRect& rect, const TILE_TYPE& type);
+    Tile(unsigned char name, const sf::Sprite& sprite, const TILE_TYPE& type);
     unsigned char getName() const { return _name; }
-    const sf::Texture& getTexture() const { return _tileTexture; }
+    // const sf::Texture& getTexture() const { return _tileTexture; }
     const sf::Sprite& getSprite() const { return _sprite; }
     const sf::Color& getColor() const { return _color; }
     // const sf::IntRect& getRect() const { return _tileTextureRect; }
     const TILE_TYPE& getType() const { return _type; }
 private:
     unsigned char _name;
-    const sf::Texture& _tileTexture;
-    sf::Sprite _sprite;
+    // const sf::Texture& _tileTexture;
+    const sf::Sprite& _sprite;
     sf::Color _color;
     TILE_TYPE _type;
 };
@@ -52,6 +52,8 @@ public:
     static sf::Vector2f getCenterPosOfTileType(Tile::TILE_TYPE type);
     static std::vector<sf::Vector2ul> findTiles(Tile::TILE_TYPE type);
     static std::vector<std::shared_ptr<Tile>>& getAllTiles();
+    static void createVertices();
+    static void setTexture(const sf::Texture& texture) { _texture = texture; }
 
 protected:
     static std::vector<std::shared_ptr<Tile>> _tiles; //Internal array of tiles
@@ -60,6 +62,8 @@ protected:
     static sf::Vector2f _offset; // Screenspace offset of level, when rendered
     static float _tileSize; // Screenspace size of each tile, when rendered
     static std::map<Tile, sf::Color> _colors; // colour to render each tile type
+    static sf::VertexArray _texturePositions;
+    static sf::Texture _texture;
 
     // array of sfml sprites of each tile
     static std::vector<std::unique_ptr<sf::Sprite>> _sprites;
