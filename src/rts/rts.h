@@ -2,9 +2,10 @@
 #define CMAKESFMLPROJECT_RTS_H
 #include <memory>
 
+#include "GenericObjectPool.h"
 #include "../../lib-graph/graph.h"
+#include "../components/cmp_shooting.h"
 #include "../engine/scene.h"
-#include "Box2D/Dynamics/b2World.h"
 
 extern std::shared_ptr<Scene> rtsGameScene;
 extern std::shared_ptr<Scene> rtsMenuScene;
@@ -18,6 +19,7 @@ private:
     int _cameraSpeed = 100;
     TileGraph _nodes;
     TileGraph _chunks;
+    std::shared_ptr<GenericObjectPool<Bullet>> _bullets;
 
     void respawn();
     void selectUnits();

@@ -72,6 +72,15 @@ add_library(lib_ai STATIC ${SOURCE_FILES}
 target_include_directories(lib_ai INTERFACE "${CMAKE_SOURCE_DIR}/lib_ai" )
 target_link_libraries(lib_ai PRIVATE lib_maths sfml-system)
 
+# pool lib
+file(GLOB_RECURSE SOURCE_FILES lib_pool/*.h)
+add_library(lib_pool STATIC ${SOURCE_FILES}
+        lib_pool/GenericObjectPool.h
+)
+set_target_properties(lib_pool PROPERTIES LINKER_LANGUAGE CXX)
+target_include_directories(lib_pool INTERFACE "${CMAKE_SOURCE_DIR}/lib_pool" )
+target_link_libraries(lib_pool PRIVATE sfml-graphics sfml-window sfml-system)
+
 add_executable(CMakeSFMLProject src/main.cpp
         src/eng/entity.cpp
         src/eng/entity.h
@@ -117,8 +126,10 @@ add_executable(CMakeSFMLProject src/main.cpp
         src/components/cmp_physics.cpp
         src/components/cmp_physics.h
         src/states/command_state.cpp
-        src/states/command_state.h)
-target_link_libraries(CMakeSFMLProject PRIVATE sfml-graphics lib_tile_level_loader lib_ecm lib_engine lib_graph lib_ai Box2D)
+        src/states/command_state.h
+        src/components/cmp_shooting.cpp
+        src/components/cmp_shooting.h)
+target_link_libraries(CMakeSFMLProject PRIVATE sfml-graphics lib_tile_level_loader lib_ecm lib_engine lib_graph lib_ai Box2D lib_pool)
 target_compile_features(CMakeSFMLProject PRIVATE cxx_std_17)
 if (WIN32 AND BUILD_SHARED_LIBS)
     add_custom_command(TARGET CMakeSFMLProject POST_BUILD
