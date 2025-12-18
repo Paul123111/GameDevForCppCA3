@@ -17,10 +17,11 @@ private:
     bool _clickLock = false;
     int _cameraSpeed = 100;
     TileGraph _nodes;
+    TileGraph _chunks;
 
     void respawn();
     void selectUnits();
-    void graphVisual();
+    void graphVisual(TileGraph graph);
     void nodeLine(int x, int y, sf::Vector2f dir);
     void camera(const double& dt);
 public:

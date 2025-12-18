@@ -15,16 +15,20 @@ class UnitComponent : public PhysicsComponent {
 public:
     void goToPoint(const sf::Vector2i& point, const double& dt);
     std::deque<sf::Vector2i> getPath() { return _path; }
-    void setPath(const sf::Vector2i& point);
-    explicit UnitComponent(Entity* p, const std::shared_ptr<TileGraph>& graph, UnitState* initialState,  const std::vector<std::shared_ptr<Entity>>* units);
+    void setPath(const sf::Vector2i& point, const bool& chunk, const int& scale);
+    void appendPath(const sf::Vector2i& point, const bool& chunk, const int& scale);
+    explicit UnitComponent(Entity* p, const std::shared_ptr<TileGraph>& graph, const std::shared_ptr<TileGraph>& chunk,
+        UnitState* initialState,  const std::vector<std::shared_ptr<Entity>>* units);
     UnitComponent() = delete;
     void update(const float &dt) override;
     void render() override {}
     void move(const sf::Vector2f&);
     void setState(UnitState* unitState) { _state = unitState; }
     std::shared_ptr<sf::Vector2f> closestUnit() const;
+    sf::Vector2i nearestChunk();
 protected:
     std::shared_ptr<TileGraph> _graph;
+    std::shared_ptr<TileGraph> _chunk;
     bool validMove(const sf::Vector2f&);
     float _speed = 100.f;
     std::deque<sf::Vector2i> _path;

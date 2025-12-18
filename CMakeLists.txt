@@ -68,8 +68,7 @@ file(GLOB_RECURSE SOURCE_FILES lib_ai/*.cpp lib_ai/*.h)
 add_library(lib_ai STATIC ${SOURCE_FILES}
         lib_ai/astar.cpp
         lib_ai/astar.h
-        lib_ai/fsm.cpp
-        lib_ai/fsm.h)
+)
 target_include_directories(lib_ai INTERFACE "${CMAKE_SOURCE_DIR}/lib_ai" )
 target_link_libraries(lib_ai PRIVATE lib_maths sfml-system)
 
