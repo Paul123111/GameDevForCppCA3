@@ -16,7 +16,7 @@ constexpr sf::Keyboard::Key cameraControls[4] = {
 
 void LevelEditorScene::load() {
     Engine::SetBackground(sf::Color(184, 130, 6));
-    Engine::SetCameraBounds({-200, -200, 1000, 1200});
+    Engine::SetCameraBounds({-5000, -5000, 20000, 20000});
 }
 
 void LevelEditorScene::render() {
