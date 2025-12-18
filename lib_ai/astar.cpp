@@ -3,7 +3,7 @@
 #include <deque>
 #include <cfloat>
 
-std::deque<sf::Vector2i> AStar::FindPath(const TileGraph &graph, const sf::Vector2i& start, const sf::Vector2i& goal) {
+std::deque<sf::Vector2i> AStar::FindPath(const TileGraph &graph, const sf::Vector2i& start, const sf::Vector2i& goal, const int& distance) {
     std::map<sf::Vector2i, sf::Vector2i> cameFrom;
     std::deque<sf::Vector2i> open;
     std::deque<sf::Vector2i> closed;
@@ -19,7 +19,7 @@ std::deque<sf::Vector2i> AStar::FindPath(const TileGraph &graph, const sf::Vecto
     // std::cout << "GOAL" << goal << ": ";
 
     open.push_back(start);
-    while (!open.empty()) {
+    while (!open.empty() && open.size() < 20) {
         sf::Vector2i current = open.front();
         for (sf::Vector2i c : open) {
             if (fScore[c] < fScore[current]) {
@@ -48,7 +48,7 @@ std::deque<sf::Vector2i> AStar::FindPath(const TileGraph &graph, const sf::Vecto
             }
             gScore.try_emplace(node, FLT_MAX);
             fScore.try_emplace(node, FLT_MAX);
-            float newGScore = gScore[current] + 1;
+            float newGScore = gScore[current] + distance;
             float newDistance = TileGraph::ManhattanDistance(node.x, node.y, goal.x, goal.y);
 
             if (newGScore < gScore[node]) {

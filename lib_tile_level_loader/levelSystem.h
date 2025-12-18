@@ -23,7 +23,7 @@ public:
     const TILE_TYPE& getType() const { return _type; }
 private:
     unsigned char _name;
-    sf::Texture _tileTexture;
+    const sf::Texture& _tileTexture;
     sf::Sprite _sprite;
     sf::Color _color;
     TILE_TYPE _type;

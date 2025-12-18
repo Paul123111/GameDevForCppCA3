@@ -1,6 +1,7 @@
 #include "graph.h"
 
 #include <complex>
+#include <iostream>
 #define ABOVE 0b0001
 #define BELOW 0b0010
 #define RIGHT 0b0100

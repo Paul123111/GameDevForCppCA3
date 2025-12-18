@@ -49,7 +49,16 @@ void RtsGameScene::load() {
         return ls::getAllTiles()[index]->getType() != Tile::WALL;
     };
     _nodes.connectWithCondition(func);
-    //graphVisual();
+
+    // graph connecting every 5 x/y tile - 1 "chunk"
+    _chunks = TileGraph(ls::getWidth()/5, ls::getHeight()/5);
+    auto func2 = [](int i) {
+        int w = ls::getWidth()/5;
+        return ls::getAllTiles()[(i%w)*5 + (i/w)*w*5*5]->getType() != Tile::WALL;
+    };
+    std::cout << ls::getAllTiles()[90]->getType() << Tile::WALL;
+    _chunks.connectWithCondition(func2);
+    graphVisual(_chunks);
 
     UnitState* wander = new WanderState();
     for (int i = 0; i < UNIT_COUNT; i++) {
@@ -68,7 +77,7 @@ void RtsGameScene::load() {
         a->getSprite().setScale(2, 2);
         a->getSprite().setOrigin(8.f, 8.f);
 
-        auto c = pl->addComponent<PlayerUnitComponent>(std::make_shared<TileGraph>(_nodes), wander, &_enemyUnits);
+        auto c = pl->addComponent<PlayerUnitComponent>(std::make_shared<TileGraph>(_nodes), std::make_shared<TileGraph>(_chunks), wander, &_enemyUnits);
         c->setLines(pl->addComponent<LineComponent>());
 
         _ents.list.push_back(pl);
@@ -91,7 +100,7 @@ void RtsGameScene::load() {
         a->getSprite().setScale(2, 2);
         a->getSprite().setOrigin(8.f, 8.f);
 
-        enemy->addComponent<UnitComponent>(std::make_shared<TileGraph>(_nodes), wander, &_playerUnits);
+        enemy->addComponent<UnitComponent>(std::make_shared<TileGraph>(_nodes), std::make_shared<TileGraph>(_chunks), wander, &_playerUnits);
 
         _ents.list.push_back(enemy);
         _enemyUnits.push_back(enemy);
@@ -236,34 +245,35 @@ void RtsGameScene::nodeLine(int x, int y, sf::Vector2f dir) {
     _ents.list.push_back(line);
 }
 
-void RtsGameScene::graphVisual() {
+void RtsGameScene::graphVisual(TileGraph graph) {
+    int scale = 5;
     // using two separate nested for loops to have line appear under
-    for (int x = 0; x < ls::getWidth(); x++) {
-        for (int y = 0; y < ls::getHeight(); y++) {
-            bool* matrix = _nodes.connectedNodes(x, y);
+    for (int x = 0; x < graph.getWidth(); x++) {
+        for (int y = 0; y < graph.getWidth(); y++) {
+            bool* matrix = graph.connectedNodes(x, y);
             if (matrix[0]) { // above
-                nodeLine(x, y, {0.f, -25.f});
+                nodeLine(x*scale, y*scale, {0.f, -25.f*scale});
             }
             if (matrix[1]) { // below
-                nodeLine(x, y, {0.f, 25.f});
+                nodeLine(x*scale, y*scale, {0.f, 25.f*scale});
             }
             if (matrix[2]) { // right
-                nodeLine(x, y, {25.f, 0.f});
+                nodeLine(x*scale, y*scale, {25.f*scale, 0.f});
             }
             if (matrix[3]) { // left
-                nodeLine(x, y, {-25.f, 0.f});
+                nodeLine(x*scale, y*scale, {-25.f*scale, 0.f});
             }
         }
     }
 
-    for (int x = 0; x < ls::getWidth(); x++) {
-        for (int y = 0; y < ls::getHeight(); y++) {
+    for (int x = 0; x < graph.getWidth(); x++) {
+        for (int y = 0; y < graph.getWidth(); y++) {
             auto dot = std::make_shared<Entity>();
             auto s = dot->addComponent<ShapeComponent>();
             s->setShape<sf::CircleShape>(4.f);
             s->getShape().setFillColor(sf::Color::Red);
             s->getShape().setOrigin(4.f, 4.f);
-            dot->setPosition({x*25.f+12.5f, y*25.f+12.5f});
+            dot->setPosition({x*(25.f*scale)+12.5f, y*(25.f*scale)+12.5f});
             _ents.list.push_back(dot);
         }
     }
