@@ -19,7 +19,7 @@ std::deque<sf::Vector2i> AStar::FindPath(const TileGraph &graph, const sf::Vecto
     // std::cout << "GOAL" << goal << ": ";
 
     open.push_back(start);
-    while (!open.empty()) {
+    while (!open.empty() && open.size() < 30) {
         sf::Vector2i current = open.front();
         for (sf::Vector2i c : open) {
             if (fScore[c] < fScore[current]) {

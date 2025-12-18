@@ -8,7 +8,7 @@ UnitState* CommandState::update(const double& dt, UnitComponent* unit) {
     PlayerUnitComponent* player = dynamic_cast<PlayerUnitComponent*>(unit);
     // reached destination
     if (unit->getPath().empty()) {
-        unit->setMass(1.f);
+        unit->setCollision(true);
         return new WanderState();
     }
     // create line

@@ -28,6 +28,7 @@ public:
     void dampen(const sf::Vector2f& s);
     void setVelocity(const sf::Vector2f& v);
     void teleport(const sf::Vector2f& v);
+    void setCollision(const bool& b);
     ~PhysicsComponent() override;
 };
 

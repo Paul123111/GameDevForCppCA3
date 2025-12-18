@@ -25,8 +25,8 @@ void UnitComponent::setPath(const sf::Vector2i& point, const bool& chunk, const 
     }
 }
 
-sf::Vector2i UnitComponent::nearestChunk() {
-    sf::Vector2i pos = sf::Vector2i(getParent()->getPosition())/125;
+sf::Vector2i UnitComponent::nearestChunk(sf::Vector2i pos) {
+    pos = pos/125;
     if (ls::getTileAt(sf::Vector2f(pos)*125.f).getType() != Tile::WALL) {
         return TileGraph::coordToIndex(sf::Vector2f(pos)*125.f, 25);
     }
@@ -83,7 +83,7 @@ void UnitComponent::update(const float &dt) {
 }
 
 UnitComponent::UnitComponent(Entity* p, const std::shared_ptr<TileGraph>& graph, const std::shared_ptr<TileGraph>& chunk, UnitState* initialState, const std::vector<std::shared_ptr<Entity>>* units)
-    : PhysicsComponent(p, true, {3.f, 3.f}), _graph(graph), _chunk(chunk), _speed(100.0f), _state(initialState) {
+    : PhysicsComponent(p, true, {20.f, 20.f}), _graph(graph), _chunk(chunk), _speed(100.0f), _state(initialState) {
     setFriction(100.f);
     setMass(1.f);
     _units = units;

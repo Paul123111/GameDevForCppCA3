@@ -52,8 +52,6 @@ void LevelSystem::loadLevelFile(const std::string& path, float tileSize) {
             if (w == 0) { // if we haven't written width yet
                 w = i; // set width
             }
-            std::cout << i-oldI << ", ";
-            oldI = i;
             h++;
             continue;
         }
