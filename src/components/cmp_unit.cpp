@@ -1,5 +1,6 @@
 #include "cmp_unit.h"
 #include "astar.h"
+#include "engine.h"
 #include "levelSystem.h"
 #include "system_physics.h"
 #include "../states/unit_state.h"
@@ -115,3 +116,18 @@ std::shared_ptr<sf::Vector2f> UnitComponent::closestUnit() const {
     }
     return pos;
 }
+
+void UnitComponent::fire(const sf::Vector2f &targetPos) {
+    const auto a = [&](std::unique_ptr<Bullet>& p) -> void {
+        p->properties.velocity = targetPos;
+        p->properties.pos = getParent()->getPosition();
+        p->properties.window = Engine::GetWindow();
+        p->properties.isActive = true;
+        std::cout << p->properties.pos << std::endl;
+    };
+    // BulletComponent b;
+    // a(b);
+    std::cout << "fire";
+    // Bullet b = _bullets->createObject(a);
+}
+

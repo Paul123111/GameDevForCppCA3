@@ -46,6 +46,8 @@ void RtsGameScene::load() {
 
     ls::loadLevelFile("res/levels/level.txt", 25.f);
 
+    _bullets = std::make_shared<GenericObjectPool<Bullet>>(10);
+
     auto tiles = ls::getAllTiles();
      _nodes = TileGraph(ls::getWidth(), ls::getHeight());
 
@@ -83,6 +85,7 @@ void RtsGameScene::load() {
 
         auto c = pl->addComponent<PlayerUnitComponent>(std::make_shared<TileGraph>(_nodes), std::make_shared<TileGraph>(_chunks), wander, &_enemyUnits);
         c->setLines(pl->addComponent<LineComponent>());
+        c->setBulletPool(_bullets);
 
         _ents.list.push_back(pl);
         _playerUnits.push_back(pl);
@@ -104,7 +107,8 @@ void RtsGameScene::load() {
         a->getSprite().setScale(2, 2);
         a->getSprite().setOrigin(8.f, 8.f);
 
-        enemy->addComponent<UnitComponent>(std::make_shared<TileGraph>(_nodes), std::make_shared<TileGraph>(_chunks), wander, &_playerUnits);
+        auto c = enemy->addComponent<UnitComponent>(std::make_shared<TileGraph>(_nodes), std::make_shared<TileGraph>(_chunks), wander, &_playerUnits);
+        c->setBulletPool(_bullets);
 
         _ents.list.push_back(enemy);
         _enemyUnits.push_back(enemy);
@@ -142,11 +146,13 @@ void RtsGameScene::update(const double &dt) {
         _selectionBox->GetCompatibleComponent<SelectionBoxComponent>()[0]->
                     continueSelection((sf::Vector2f) Engine::GetMousePosition());
     }
+    _bullets->updateObjects(dt);
     camera(dt);
 }
 
 void RtsGameScene::render() {
     ls::Render(Renderer::get_window());
+    _bullets->renderObjects();
     Scene::render();
 }
 
