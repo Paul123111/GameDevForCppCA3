@@ -81,12 +81,13 @@ void UnitComponent::update(const float &dt) {
         setVelocity({0, 0});
     }
     stateMachine.current = stateMachine.current->update(dt, this);
+    updateHitbox();
 }
 
 UnitComponent::UnitComponent(Entity* p, const std::shared_ptr<TileGraph>& graph, const std::shared_ptr<TileGraph>& chunk,
     const std::vector<std::shared_ptr<Entity>>* units, const UnitStateMachine& sm)
     : PhysicsComponent(p, true, {20.f, 20.f}), _graph(graph), _chunk(chunk),
-    _speed(100.0f), stateMachine(sm) {
+    _speed(100.0f), stateMachine(sm), _hitbox({0, 0, 10.f, 10.f}) {
     setFriction(100.f);
     setMass(1.f);
     _units = units;
@@ -117,7 +118,24 @@ void UnitComponent::fire(const sf::Vector2f &targetPos) {
         p->properties.window = Engine::GetWindow();
         p->properties.isActive = true;
         p->properties.lifetime = 1.0f;
+        p->properties.isPlayer = _player;
     };
     _bullets->createObject(a);
 }
 
+void UnitComponent::updateHitbox() {
+    _hitbox.left = _parent->getPosition().x;
+    _hitbox.top = _parent->getPosition().y;
+    for (int i = 0; i < _bullets->getSize(); i++) {
+        Bullet& b = _bullets->get(i);
+        if (!b.properties.isActive)
+            continue;
+        if (_hitbox.intersects(b.properties.hitbox) && b.properties.isPlayer != _player) {
+            b.returnToPool();
+            _health -= 10.f;
+        }
+    }
+    if (_health < 0) {
+        _parent->setPosition({-1000.f, -1000.f});
+    }
+}

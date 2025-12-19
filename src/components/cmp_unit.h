@@ -45,6 +45,7 @@ public:
 
     // attacks
     void fire(const sf::Vector2f& targetPos);
+    void updateHitbox();
 protected:
     // references to objects in game world
     std::shared_ptr<TileGraph> _graph;
@@ -54,8 +55,13 @@ protected:
 
     std::deque<sf::Vector2i> _path;
 
+    // stats
     float _range = 200.f;
     float _speed = 100.f;
+    float _health = 100.f;
+    sf::FloatRect _hitbox;
+
+    bool _player = false;
 };
 
 
