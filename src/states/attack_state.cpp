@@ -8,9 +8,9 @@ UnitState* AttackState::update(const double &dt, UnitComponent *unit) {
         sf::Vector2f dir = *(unit->closestUnit())-unit->getParent()->getPosition();
         dir.x /= length(dir);
         dir.y /= length(dir);
-        unit->setPath(TileGraph::coordToIndex(*(unit->closestUnit())-dir*(unit->getRange()/1.5f), 25.f), false, 1);
+        unit->setPath(TileGraph::coordToIndex(*(unit->closestUnit())-dir*(unit->getRange()/2.f), 25.f), false, 1);
         if (rand() % 24 == 0) {
-            unit->fire(*(unit->closestUnit())-dir*(unit->getRange()/1.5f));
+            unit->fire(*(unit->closestUnit()));
         }
         return this;
     }

@@ -20,9 +20,10 @@ UnitState* CommandState::update(const double& dt, UnitComponent* unit) {
     } else {
         player->getLines()->clear();
     }
-    // if (rand()%10 == 0 && unit->closestUnit() != nullptr) {
-    //     unit->getPath().clear();
-    //     return new AttackState();
-    // }
+    if (rand()%10 == 0 && unit->closestUnit() != nullptr && !player->isSelected()) {
+        unit->getPath().clear();
+        unit->setCollision(true);
+        return new AttackState();
+    }
     return this;
 }
