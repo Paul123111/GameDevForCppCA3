@@ -55,4 +55,37 @@ public:
     void setTextureRect(sf::IntRect rect);
 };
 
+struct Frame {
+    sf::IntRect rect;
+    float duration;
+};
+
+class AnimationComponent : public Component {
+    friend struct Frame;
+protected:
+    std::vector<Frame> frames;
+    float totalLength;
+    float totalProgress;
+    sf::Sprite* target;
+    int frameCount;
+    int _row;
+
+public:
+
+    AnimationComponent() = delete;
+
+    explicit AnimationComponent(Entity* p);
+
+    void update(const float& dt) override;
+    void addFrame(Frame& frame);
+    void render();
+
+    void setAnimation(int size, float duration, std::shared_ptr<sf::Texture> texture, sf::IntRect rect);
+
+    void setDuration(float duration);
+
+    void setRow(int row);
+    int getRow() const;
+};
+
 #endif //CMAKESFMLPROJECT_CMP_SPRITE_H

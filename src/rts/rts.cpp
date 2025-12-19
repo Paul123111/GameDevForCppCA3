@@ -27,6 +27,7 @@ constexpr sf::Keyboard::Key cameraControls[4] = {
 void RtsGameScene::load() {
     auto characters = Resources::get<sf::Texture>("Dungeon_Character_2.png");
     auto tileset = Resources::get<sf::Texture>("Dungeon_Tileset.png");
+    auto animations = Resources::get<sf::Texture>("spritesheetCharacters.png");
 
     Engine::SetBackground(sf::Color(37, 19, 26));
     // Engine::SetCameraBounds({-200, -200, 1000, 1200});
@@ -89,10 +90,13 @@ void RtsGameScene::load() {
         s->getShape().setOutlineThickness(6);
 
         auto a = pl->addComponent<SpriteComponent>();
-        a->setTexture(characters);
-        a->setTextureRect({0, 0, 16, 16});
+        // a->setTexture(characters);
+        // a->setTextureRect({0, 0, 16, 16});
         a->getSprite().setScale(2, 2);
         a->getSprite().setOrigin(8.f, 8.f);
+
+        auto b = pl->addComponent<AnimationComponent>();
+        b->setAnimation(4, 0.5f, animations, sf::IntRect(0, 48, 16, 16));
 
         auto c = pl->addComponent<PlayerUnitComponent>(std::make_shared<TileGraph>(_nodes),
             std::make_shared<TileGraph>(_chunks), &_enemyUnits, playersm, command);
@@ -114,13 +118,43 @@ void RtsGameScene::load() {
         s->getShape().setOutlineThickness(6);
 
         auto a = enemy->addComponent<SpriteComponent>();
-        a->setTexture(characters);
-        a->setTextureRect({112-48, 16, 16, 16});
+        // a->setTexture(characters);
+        // a->setTextureRect({112-48, 16, 16, 16});
         a->getSprite().setScale(2, 2);
         a->getSprite().setOrigin(8.f, 8.f);
 
+        auto b = enemy->addComponent<AnimationComponent>();
+        b->setAnimation(4, 0.5f, animations, sf::IntRect(0, 0, 16, 16));
+
         auto c = enemy->addComponent<UnitComponent>(std::make_shared<TileGraph>(_nodes),
             std::make_shared<TileGraph>(_chunks), &_playerUnits, enemysm);
+        c->setBulletPool(_bullets);
+
+        _ents.list.push_back(enemy);
+        _enemyUnits.push_back(enemy);
+    }
+
+    for (int i = 0; i < UNIT_COUNT; i++) {
+        auto enemy = std::make_shared<Entity>();
+
+        auto s = enemy->addComponent<ShapeComponent>();
+        s->setShape<sf::CircleShape>(14.f);
+        s->getShape().setFillColor(sf::Color::Red);
+        s->getShape().setOrigin(14.f, 14.f);
+        s->getShape().setOutlineColor(sf::Color::Transparent);
+        s->getShape().setOutlineThickness(6);
+
+        auto a = enemy->addComponent<SpriteComponent>();
+        // a->setTexture(characters);
+        // a->setTextureRect({112-48, 16, 16, 16});
+        a->getSprite().setScale(2, 2);
+        a->getSprite().setOrigin(8.f, 8.f);
+
+        auto b = enemy->addComponent<AnimationComponent>();
+        b->setAnimation(4, 0.5f, animations, sf::IntRect(0, 16, 16, 16));
+
+        auto c = enemy->addComponent<UnitComponent>(std::make_shared<TileGraph>(_nodes),
+            std::make_shared<TileGraph>(_chunks), &_playerUnits, playersm);
         c->setBulletPool(_bullets);
 
         _ents.list.push_back(enemy);
