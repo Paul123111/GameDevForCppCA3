@@ -9,5 +9,9 @@ public:
     const UnitState* update(const double& dt, UnitComponent* unit) const override;
 };
 
+class StillState : public UnitState {
+public:
+    const UnitState* update(const double& dt, UnitComponent* unit) const override;
+};
 
 #endif //CMAKESFMLPROJECT_WANDERSTATE_H

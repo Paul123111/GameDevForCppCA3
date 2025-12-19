@@ -74,20 +74,22 @@ int TileGraph::ManhattanDistance(const int &x1, const int &y1, const int &x2, co
 }
 
 // uses a lambda function to connect nodes together based on if the function is true
-// function parameters: int index - index of node
+// function parameters:
+// int index - index of node
+// int oldindex - current node being checked
 // function output: bool - if true connect nodes
-void TileGraph::connectWithCondition(const std::function<bool(int)>& func) {
+void TileGraph::connectWithCondition(const std::function<bool(int, int)>& func) {
     for (int i = 0; i < _width * _height; i++) {
-        if (i-_width >= 0 && func(i-_width)) { // connect to node above
+        if (i-_width >= 0 && func(i-_width, i)) { // connect to node above
             _nodes[i] = _nodes[i] | ABOVE;
         }
-        if (i+1 < _width * _height && func(i+1)) { // connect to node to the right
+        if (i+1 < _width * _height && func(i+1, i)) { // connect to node to the right
             _nodes[i] = _nodes[i] | RIGHT;
         }
-        if (i+_width < _width * _height && func(i+_width)) { // connect to node below
+        if (i+_width < _width * _height && func(i+_width, i)) { // connect to node below
             _nodes[i] = _nodes[i] | BELOW;
         }
-        if (i-1 >= 0 && func(i-1)) { // connect to node to the left
+        if (i-1 >= 0 && func(i-1, i)) { // connect to node to the left
             _nodes[i] = _nodes[i] | LEFT;
         }
     }
