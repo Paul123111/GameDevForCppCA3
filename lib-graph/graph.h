@@ -46,7 +46,7 @@ public:
     static float EuclidianDistance(const int& x1, const int& y1, const int& x2, const int& y2);
     static int ManhattanDistance(const int &x1, const int &y1, const int &x2, const int &y2);
 
-    void connectWithCondition(const std::function<bool(int)>& func);
+    void connectWithCondition(const std::function<bool(int, int)>& func);
     int* getAdjacentIndexes(const int& x, const int& y) const;
     int getWidth() const { return _width; }
     std::vector<int> getNeighbours(const int& x, const int& y) const;

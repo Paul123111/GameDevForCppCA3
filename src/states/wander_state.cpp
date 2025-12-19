@@ -14,3 +14,11 @@ const UnitState* WanderState::update(const double &dt, UnitComponent* unit) cons
     }
     return this;
 }
+
+const UnitState* StillState::update(const double &dt, UnitComponent* unit) const {
+    if (rand()%10 == 0 && unit->closestUnit() != nullptr) {
+        unit->getPath().clear();
+        return unit->stateMachine.attack;
+    }
+    return this;
+}

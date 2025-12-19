@@ -51,27 +51,43 @@ void RtsGameScene::load() {
     bottomWall.get(), wall.get(), topLeftCorner.get(), topRightCorner.get(),
     bottomRightCorner.get(), bottomLeftCorner.get(), empty.get()});
 
-    ls::loadLevelFile("res/levels/newlevel.txt", 25.f);
+    ls::loadLevelFile("res/levels/chunktest.txt", 25.f);
 
     _bullets = std::make_shared<GenericObjectPool<Bullet>>(40);
 
     auto tiles = ls::getAllTiles();
      _nodes = TileGraph(ls::getWidth(), ls::getHeight());
 
-    auto func = [](int index) {
+    auto func = [](int index, int oldIndex) {
         return ls::getAllTiles()[index]->getType() != Tile::WALL;
     };
     _nodes.connectWithCondition(func);
 
     // graph connecting every 5 x/y tile - 1 "chunk"
     _chunks = TileGraph(ls::getWidth()/5, ls::getHeight()/5);
-    auto func2 = [](int i) {
+    auto func2 = [](int i, int oldI) {
         int w = ls::getWidth()/5;
-        return ls::getAllTiles()[(i%w)*5 + (i/w)*w*5*5]->getType() != Tile::WALL;
+        int diff = i - oldI;
+        int dist = 0;
+        if (diff < -1) { // up
+            dist = w*5; // go 1 down
+        } else if (diff == -1) { // left
+            dist = 1; // go 1 right
+        } else if (diff == 1) { // right
+            dist = -1; // go 1 left
+        } else { // down
+            dist = -w*5; // go 1 up
+        }
+        for (int j = 0; j < 4; j++) {
+            if (ls::getAllTiles()[dist*j + (i%w)*5 + (i/w)*w*5*5]->getType() == Tile::WALL) {
+                return false;
+            }
+        }
+        return true;
     };
     std::cout << ls::getAllTiles()[90]->getType() << Tile::WALL;
     _chunks.connectWithCondition(func2);
-    //graphVisual(_chunks);
+    graphVisual(_chunks);
 
     UnitState* wander = new WanderState();
     UnitState* melee = new MeleeAttackState();
