@@ -13,7 +13,8 @@
 #include "../states/command_state.h"
 #include "../states/wander_state.h"
 
-#define UNIT_COUNT 20
+#define UNIT_CAP 300
+#define SELECT_CAP 20
 
 std::shared_ptr<Scene> rtsGameScene = std::make_shared<RtsGameScene>();
 
@@ -24,10 +25,12 @@ constexpr sf::Keyboard::Key cameraControls[4] = {
     sf::Keyboard::D, // Player Right
 };
 
+auto animations = Resources::get<sf::Texture>("spritesheetCharacters.png");
+UnitState* command = new CommandState();
+
 void RtsGameScene::load() {
     auto characters = Resources::get<sf::Texture>("Dungeon_Character_2.png");
     auto tileset = Resources::get<sf::Texture>("Dungeon_Tileset.png");
-    auto animations = Resources::get<sf::Texture>("spritesheetCharacters.png");
 
     Engine::SetBackground(sf::Color(37, 19, 26));
     // Engine::SetCameraBounds({-200, -200, 1000, 1200});
@@ -43,15 +46,21 @@ void RtsGameScene::load() {
     std::unique_ptr<Tile> bottomLeftCorner = std::make_unique<Tile>('g', sf::Vector2i(0, 64), Tile::WALL);
     std::unique_ptr<Tile> bottomRightCorner = std::make_unique<Tile>('h', sf::Vector2i(80, 64), Tile::WALL);
 
+    std::unique_ptr<Tile> skeleton = std::make_unique<Tile>('S', sf::Vector2i(16, 16), Tile::EMPTY);
+    std::unique_ptr<Tile> vampire = std::make_unique<Tile>('V', sf::Vector2i(16, 16), Tile::EMPTY);
+    std::unique_ptr<Tile> priest = std::make_unique<Tile>('P', sf::Vector2i(16, 16), Tile::EMPTY);
+    std::unique_ptr<Tile> knight = std::make_unique<Tile>('K', sf::Vector2i(16, 16), Tile::EMPTY);
+
     std::unique_ptr<Tile> wall = std::make_unique<Tile>('i', sf::Vector2i(160-32, 116), Tile::WALL);
     std::unique_ptr<Tile> empty = std::make_unique<Tile>(' ', sf::Vector2i(16, 16), Tile::EMPTY);
 
     ls::setTexture(*tileset);
     ls::addTiles({topWall.get(), leftWall.get(), rightWall.get(),
     bottomWall.get(), wall.get(), topLeftCorner.get(), topRightCorner.get(),
-    bottomRightCorner.get(), bottomLeftCorner.get(), empty.get()});
+    bottomRightCorner.get(), bottomLeftCorner.get(), empty.get(), skeleton.get(),
+    vampire.get(), priest.get(), knight.get()});
 
-    ls::loadLevelFile("res/levels/chunktest.txt", 25.f);
+    ls::loadLevelFile("res/levels/bigbattle.txt", 25.f);
 
     _bullets = std::make_shared<GenericObjectPool<Bullet>>(40);
 
@@ -87,94 +96,56 @@ void RtsGameScene::load() {
     };
     std::cout << ls::getAllTiles()[90]->getType() << Tile::WALL;
     _chunks.connectWithCondition(func2);
-    graphVisual(_chunks);
+    //graphVisual(_chunks);
 
     UnitState* wander = new WanderState();
+    UnitState* still = new WanderState();
     UnitState* melee = new MeleeAttackState();
     UnitState* ranged = new RangedAttackState();
-    UnitState* command = new CommandState();
-    UnitStateMachine playersm = {wander, wander,ranged, wander};
-    UnitStateMachine enemysm = {wander, wander,melee, wander};
-    for (int i = 0; i < UNIT_COUNT; i++) {
-        auto pl = std::make_shared<Entity>();
+    UnitState* explore = new ExploreState();
 
-        auto s = pl->addComponent<ShapeComponent>();
-        s->setShape<sf::CircleShape>(14.f);
-        s->getShape().setFillColor(sf::Color::Green);
-        s->getShape().setOrigin(14.f, 14.f);
-        s->getShape().setOutlineColor(sf::Color::Transparent);
-        s->getShape().setOutlineThickness(6);
+    UnitStateMachine priestsm = {wander, wander, ranged, wander};
+    UnitStateMachine knightsm = {still, still,melee, still};
+    UnitStateMachine skeletonsm = {explore, explore,melee, explore};
+    UnitStateMachine vampiresm = {wander, wander, ranged, wander};
 
-        auto a = pl->addComponent<SpriteComponent>();
-        // a->setTexture(characters);
-        // a->setTextureRect({0, 0, 16, 16});
-        a->getSprite().setScale(2, 2);
-        a->getSprite().setOrigin(8.f, 8.f);
+    UnitProperties priestProp{100.f, 300.f, 100.f, 14.f, true, priestsm, {0, 48, 16, 16}};
+    UnitProperties knightProp{200.f, 400.f, 150.f, 14.f, true, knightsm, {0, 64, 16, 16}};
+    UnitProperties vampireProp{75.f, 400.f, 75.f, 14.f, false, vampiresm, {0, 16, 16, 16}};
+    UnitProperties skeletonProp{150.f, 500.f, 125.f,  14.f,false, skeletonsm, {0, 0, 16, 16}};
+    UnitProperties bigSkeletonProp{100.f, 400.f, 100.f,  20.f,false, skeletonsm, {0, 0, 16, 16}};
 
-        auto b = pl->addComponent<AnimationComponent>();
-        b->setAnimation(4, 0.5f, animations, sf::IntRect(0, 48, 16, 16));
+    BulletProperties priestBullet{300.f, 10.f, sf::Color(0, 0, 100), sf::Color::Cyan,
+        2.f, 5.f, 20, true, 0.5f, true};
+    BulletProperties knightBullet{50.f, 10.f, sf::Color::Transparent, sf::Color(100, 100, 100),
+        3.f, 25.f, 5, true, 0.2f, true};
+    BulletProperties vampireBullet{400.f, 20.f, sf::Color::White, sf::Color::Red,
+        2.f, 5.f, 20, true, 0.5f, false};
+    BulletProperties skeletonBullet{50.f, 10.f, sf::Color::Transparent, sf::Color::Red,
+    3.f, 25.f, 5, true, 0.2f, false};
 
-        auto c = pl->addComponent<PlayerUnitComponent>(std::make_shared<TileGraph>(_nodes),
-            std::make_shared<TileGraph>(_chunks), &_enemyUnits, playersm, command);
-        c->setLines(pl->addComponent<LineComponent>());
-        c->setBulletPool(_bullets);
-
-        _ents.list.push_back(pl);
-        _playerUnits.push_back(pl);
+    for (int i = 0; i < ls::getAllTiles().size(); i++) {
+        if (ls::getAllTiles()[i]->getName() == 'P') {
+            addUnit(priestProp, priestBullet, sf::Vector2f(i%ls::getWidth()*ls::getTileSize(), i/ls::getWidth()*ls::getTileSize()));
+        }
     }
 
-    for (int i = 0; i < UNIT_COUNT; i++) {
-        auto enemy = std::make_shared<Entity>();
-
-        auto s = enemy->addComponent<ShapeComponent>();
-        s->setShape<sf::CircleShape>(14.f);
-        s->getShape().setFillColor(sf::Color::Red);
-        s->getShape().setOrigin(14.f, 14.f);
-        s->getShape().setOutlineColor(sf::Color::Transparent);
-        s->getShape().setOutlineThickness(6);
-
-        auto a = enemy->addComponent<SpriteComponent>();
-        // a->setTexture(characters);
-        // a->setTextureRect({112-48, 16, 16, 16});
-        a->getSprite().setScale(2, 2);
-        a->getSprite().setOrigin(8.f, 8.f);
-
-        auto b = enemy->addComponent<AnimationComponent>();
-        b->setAnimation(4, 0.5f, animations, sf::IntRect(0, 0, 16, 16));
-
-        auto c = enemy->addComponent<UnitComponent>(std::make_shared<TileGraph>(_nodes),
-            std::make_shared<TileGraph>(_chunks), &_playerUnits, enemysm);
-        c->setBulletPool(_bullets);
-
-        _ents.list.push_back(enemy);
-        _enemyUnits.push_back(enemy);
+    for (int i = 0; i < ls::getAllTiles().size(); i++) {
+        if (ls::getAllTiles()[i]->getName() == 'K') {
+            addUnit(knightProp, knightBullet, sf::Vector2f(i%ls::getWidth()*ls::getTileSize(), i/ls::getWidth()*ls::getTileSize()));
+        }
     }
 
-    for (int i = 0; i < UNIT_COUNT; i++) {
-        auto enemy = std::make_shared<Entity>();
+    for (int i = 0; i < ls::getAllTiles().size(); i++) {
+        if (ls::getAllTiles()[i]->getName() == 'S') {
+            addUnit(skeletonProp, skeletonBullet, sf::Vector2f(i%ls::getWidth()*ls::getTileSize(), i/ls::getWidth()*ls::getTileSize()));
+        }
+    }
 
-        auto s = enemy->addComponent<ShapeComponent>();
-        s->setShape<sf::CircleShape>(14.f);
-        s->getShape().setFillColor(sf::Color::Red);
-        s->getShape().setOrigin(14.f, 14.f);
-        s->getShape().setOutlineColor(sf::Color::Transparent);
-        s->getShape().setOutlineThickness(6);
-
-        auto a = enemy->addComponent<SpriteComponent>();
-        // a->setTexture(characters);
-        // a->setTextureRect({112-48, 16, 16, 16});
-        a->getSprite().setScale(2, 2);
-        a->getSprite().setOrigin(8.f, 8.f);
-
-        auto b = enemy->addComponent<AnimationComponent>();
-        b->setAnimation(4, 0.5f, animations, sf::IntRect(0, 16, 16, 16));
-
-        auto c = enemy->addComponent<UnitComponent>(std::make_shared<TileGraph>(_nodes),
-            std::make_shared<TileGraph>(_chunks), &_playerUnits, playersm);
-        c->setBulletPool(_bullets);
-
-        _ents.list.push_back(enemy);
-        _enemyUnits.push_back(enemy);
+    for (int i = 0; i < ls::getAllTiles().size(); i++) {
+        if (ls::getAllTiles()[i]->getName() == 'V') {
+            addUnit(vampireProp, vampireBullet, sf::Vector2f(i%ls::getWidth()*ls::getTileSize(), i/ls::getWidth()*ls::getTileSize()));
+        }
     }
 
     {
@@ -221,15 +192,15 @@ void RtsGameScene::render() {
 
 void RtsGameScene::respawn() {
     _clickLock = false;
-    auto tiles = ls::findTiles(Tile::EMPTY);
-    for (auto unit : _playerUnits) {
-        //unit->setPosition(ls::getTilePosition(ls::findTiles(Tile::EMPTY)[std::rand() % 100])+sf::Vector2f(12.5f, 12.5f));
-        //unit->GetCompatibleComponent<PlayerUnitComponent>()[0]->setSpeed(150.f);
-        unit->GetCompatibleComponent<PlayerUnitComponent>()[0]->teleport(ls::getTilePosition(tiles[std::rand() % 100])+sf::Vector2f(12.5f, 12.5f));
-    }
-    for (auto unit : _enemyUnits) {
-        unit->GetCompatibleComponent<UnitComponent>()[0]->teleport(ls::getTilePosition(tiles[tiles.size()-1-std::rand() % 100])+sf::Vector2f(12.5f, 12.5f));
-    }
+    // auto tiles = ls::findTiles(Tile::EMPTY);
+    // for (auto unit : _playerUnits) {
+    //     //unit->setPosition(ls::getTilePosition(ls::findTiles(Tile::EMPTY)[std::rand() % 100])+sf::Vector2f(12.5f, 12.5f));
+    //     //unit->GetCompatibleComponent<PlayerUnitComponent>()[0]->setSpeed(150.f);
+    //     unit->GetCompatibleComponent<PlayerUnitComponent>()[0]->teleport(ls::getTilePosition(tiles[std::rand() % 100])+sf::Vector2f(12.5f, 12.5f));
+    // }
+    // for (auto unit : _enemyUnits) {
+    //     unit->GetCompatibleComponent<UnitComponent>()[0]->teleport(ls::getTilePosition(tiles[tiles.size()-1-std::rand() % 100])+sf::Vector2f(12.5f, 12.5f));
+    // }
 }
 
 void RtsGameScene::pollInput(const sf::Event& event) {
@@ -247,7 +218,7 @@ void RtsGameScene::pollInput(const sf::Event& event) {
         }
         if (event.mouseButton.button == sf::Mouse::Right)
         {
-            for (int i = 0; i < UNIT_COUNT; i++) {
+            for (int i = 0; i < _playerUnits.size(); i++) {
                 auto unit = _playerUnits[i]->GetCompatibleComponent<PlayerUnitComponent>()[0];
                 unit->command(Engine::GetMousePosition()/25);
                 _playerUnits[i]->GetCompatibleComponent<LineComponent>()[0]->clear();
@@ -274,11 +245,13 @@ void RtsGameScene::pollInput(const sf::Event& event) {
 
 void RtsGameScene::selectUnits() {
     auto selection = _selectionBox->GetCompatibleComponent<SelectionBoxComponent>()[0];
+    _selectedCount = 0;
     for (auto unit : _playerUnits) {
         if (unit->GetCompatibleComponent<ShapeComponent>()[0]->
-            getShape().getGlobalBounds().intersects(selection->getShape().getGlobalBounds())) {
+            getShape().getGlobalBounds().intersects(selection->getShape().getGlobalBounds()) && _selectedCount < SELECT_CAP) {
             unit->GetCompatibleComponent<PlayerUnitComponent>()[0]->setSelected(true);
             unit->GetCompatibleComponent<ShapeComponent>()[0]->getShape().setOutlineColor(sf::Color::Blue);
+            _selectedCount++;
         } else {
             unit->GetCompatibleComponent<PlayerUnitComponent>()[0]->setSelected(false);
             unit->GetCompatibleComponent<ShapeComponent>()[0]->getShape().setOutlineColor(sf::Color::Transparent);
@@ -350,4 +323,41 @@ void RtsGameScene::graphVisual(TileGraph graph) {
             _ents.list.push_back(dot);
         }
     }
+}
+
+void RtsGameScene::addUnit(const UnitProperties& prop, const BulletProperties& bProp, const sf::Vector2f& pos) {
+    // can't spawn more than x units
+    if (_playerUnits.size() + _enemyUnits.size() > UNIT_CAP) return;
+
+    auto pl = std::make_shared<Entity>();
+
+    auto s = pl->addComponent<ShapeComponent>();
+    s->setShape<sf::CircleShape>(prop.size);
+    s->getShape().setFillColor(prop.isPlayer ? sf::Color::Green : sf::Color::Red);
+    s->getShape().setOrigin(prop.size, prop.size);
+    s->getShape().setOutlineColor(sf::Color::Transparent);
+    s->getShape().setOutlineThickness(6);
+
+    auto a = pl->addComponent<SpriteComponent>();
+    a->getSprite().setScale(prop.size/7.5f, prop.size/7.5f);
+    a->getSprite().setOrigin(8.f, 8.f);
+
+    auto b = pl->addComponent<AnimationComponent>();
+    b->setAnimation(4, 0.5f, animations, prop.textureRect);
+
+    if (prop.isPlayer) {
+        auto c = pl->addComponent<PlayerUnitComponent>(std::make_shared<TileGraph>(_nodes),
+            std::make_shared<TileGraph>(_chunks), &_enemyUnits, prop, bProp, command);
+        c->setLines(pl->addComponent<LineComponent>());
+        c->setBulletPool(_bullets);
+        _playerUnits.push_back(pl);
+    } else {
+        auto c = pl->addComponent<UnitComponent>(std::make_shared<TileGraph>(_nodes),
+            std::make_shared<TileGraph>(_chunks), &_playerUnits, prop, bProp);
+        c->setBulletPool(_bullets);
+        _enemyUnits.push_back(pl);
+    }
+    pl->GetCompatibleComponent<UnitComponent>()[0]->teleport(pos);
+
+    _ents.list.push_back(pl);
 }

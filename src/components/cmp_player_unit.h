@@ -17,7 +17,8 @@ public:
     void setLines(const std::shared_ptr<LineComponent>& l) { _lines = l; }
     std::shared_ptr<LineComponent> getLines() { return _lines; }
     explicit PlayerUnitComponent(Entity* p, const std::shared_ptr<TileGraph>& graph, const std::shared_ptr<TileGraph>& chunk,
-        const std::vector<std::shared_ptr<Entity>>* units, const UnitStateMachine& sm, UnitState* command);
+        const std::vector<std::shared_ptr<Entity>>* units, const UnitProperties& prop, const BulletProperties& bProp,
+        UnitState* command);
     PlayerUnitComponent() = delete;
     void command(const sf::Vector2i& point);
     void update(const float &dt) override;

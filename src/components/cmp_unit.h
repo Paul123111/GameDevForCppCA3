@@ -20,6 +20,16 @@ struct UnitStateMachine {
     const UnitState *current;
 };
 
+struct UnitProperties {
+    float health;
+    float range;
+    float speed;
+    float size;
+    bool isPlayer;
+    UnitStateMachine stateMachine;
+    sf::IntRect textureRect;
+};
+
 class UnitComponent : public PhysicsComponent {
 public:
     // movement and pathfinding
@@ -31,7 +41,7 @@ public:
 
     // constructors and component
     explicit UnitComponent(Entity* p, const std::shared_ptr<TileGraph>& graph, const std::shared_ptr<TileGraph>& chunk,
-        const std::vector<std::shared_ptr<Entity>>* units, const UnitStateMachine& sm);
+        const std::vector<std::shared_ptr<Entity>>* units, const UnitProperties& prop, const BulletProperties& bProp);
     UnitComponent() = delete;
     void update(const float &dt) override;
     void render() override {}
@@ -46,6 +56,7 @@ public:
     // attacks
     void fire(const sf::Vector2f& targetPos);
     void updateHitbox();
+    const BulletProperties bullet;
 protected:
     // references to objects in game world
     std::shared_ptr<TileGraph> _graph;
@@ -54,13 +65,12 @@ protected:
     const std::vector<std::shared_ptr<Entity>>* _units;
 
     std::deque<sf::Vector2i> _path;
+    sf::FloatRect _hitbox;
 
     // stats
     float _range = 200.f;
     float _speed = 100.f;
     float _health = 100.f;
-    sf::FloatRect _hitbox;
-
     bool _player = false;
 };
 

@@ -4,24 +4,33 @@
 #include "GenericObjectPool.h"
 
 struct BulletProperties {
-    sf::Vector2f velocity;
-    sf::Vector2f pos;
+    float speed;
+    float damage;
+
     sf::Color color;
+    sf::Color outlineColor;
+    float outlineThickness;
+    float size;
+    int fireRate; // lower -> more bullets
+
     bool isActive;
-    sf::RenderWindow* window;
     float lifetime;
-    sf::FloatRect hitbox;
     bool isPlayer;
 };
 
 class Bullet : sf::CircleShape {
 private:
+    sf::FloatRect _hitbox;
+    sf::Vector2f _velocity;
 public:
     BulletProperties properties;
     void update(const float &dt);
     void render() const;
     void returnToPool();
     Bullet();
+
+    void newBullet(const BulletProperties &prop, const sf::Vector2f& startPos, const sf::Vector2f& targetPos);
+    sf::FloatRect getHitbox() const { return _hitbox; }
 };
 
 #endif //CMAKESFMLPROJECT_CMP_SHOOTING_H

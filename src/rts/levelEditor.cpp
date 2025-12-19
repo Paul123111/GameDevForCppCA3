@@ -20,6 +20,11 @@ std::unique_ptr<Tile> topRightCorner = std::make_unique<Tile>('f', sf::Vector2i(
 std::unique_ptr<Tile> bottomLeftCorner = std::make_unique<Tile>('g', sf::Vector2i(0, 64), Tile::WALL);
 std::unique_ptr<Tile> bottomRightCorner = std::make_unique<Tile>('h', sf::Vector2i(80, 64), Tile::WALL);
 
+std::unique_ptr<Tile> skeleton = std::make_unique<Tile>('S', sf::Vector2i(96, 0), Tile::EMPTY);
+std::unique_ptr<Tile> vampire = std::make_unique<Tile>('V', sf::Vector2i(112, 0), Tile::EMPTY);
+std::unique_ptr<Tile> priest = std::make_unique<Tile>('P', sf::Vector2i(96, 16), Tile::EMPTY);
+std::unique_ptr<Tile> knight = std::make_unique<Tile>('K', sf::Vector2i(112, 16), Tile::EMPTY);
+
 std::unique_ptr<Tile> wall = std::make_unique<Tile>('i', sf::Vector2i(160-32, 116), Tile::WALL);
 std::unique_ptr<Tile> empty = std::make_unique<Tile>(' ', sf::Vector2i(16, 16), Tile::EMPTY);
 int currentTile = 0;
@@ -33,19 +38,21 @@ constexpr sf::Keyboard::Key cameraControls[4] = {
     sf::Keyboard::D, // Player Right
 };
 
-auto _tileset = Resources::get<sf::Texture>("Dungeon_Tileset.png");
+auto tileset2 = Resources::get<sf::Texture>("Dungeon_Tileset.png");
 
 void LevelEditorScene::load() {
     Engine::SetBackground(sf::Color(37, 19, 26));
     Engine::SetCameraBounds({-5000, -5000, 20000, 20000});
 
-    ls::setTexture(*_tileset);
+    ls::setTexture(*tileset2);
     ls::addTiles({topWall.get(), leftWall.get(), rightWall.get(),
         bottomWall.get(), wall.get(), topLeftCorner.get(), topRightCorner.get(),
-        bottomRightCorner.get(), bottomLeftCorner.get(), empty.get()});
+        bottomRightCorner.get(), bottomLeftCorner.get(), empty.get(), skeleton.get(),
+        vampire.get(), priest.get(), knight.get()});
     addTiles({topWall.get(), leftWall.get(), rightWall.get(),
         bottomWall.get(), wall.get(), topLeftCorner.get(), topRightCorner.get(),
-        bottomRightCorner.get(), bottomLeftCorner.get()});
+        bottomRightCorner.get(), bottomLeftCorner.get(), skeleton.get(),
+        vampire.get(), priest.get(), knight.get()});
     ls::loadLevelFile("res/levels/newlevel.txt", 25.f);
 }
 
@@ -78,7 +85,7 @@ void LevelEditorScene::pollInput(const sf::Event &event) {
         if (currentTile >= _tiles.size()) {
             currentTile = 0;
         }
-        currentSprite.setTexture(*_tileset);
+        currentSprite.setTexture(*tileset2);
         sf::Vector2i topleft(_tiles[currentTile]->topleft);
         currentSprite.setTextureRect({topleft.x, topleft.y, 16, 16});
         currentSprite.setScale(4, 4);

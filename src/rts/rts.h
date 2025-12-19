@@ -7,6 +7,7 @@
 #include "../components/cmp_shooting.h"
 #include "../engine/scene.h"
 
+struct UnitProperties;
 extern std::shared_ptr<Scene> rtsGameScene;
 extern std::shared_ptr<Scene> rtsMenuScene;
 
@@ -15,13 +16,15 @@ private:
     std::vector<std::shared_ptr<Entity>> _playerUnits;
     std::vector<std::shared_ptr<Entity>> _enemyUnits;
     std::shared_ptr<Entity> _selectionBox;
+    int _selectedCount = 0;
     bool _clickLock = false;
-    int _cameraSpeed = 100;
+    int _cameraSpeed = 200;
     TileGraph _nodes;
     TileGraph _chunks;
     std::shared_ptr<GenericObjectPool<Bullet>> _bullets;
 
     void respawn();
+    void addUnit(const UnitProperties &prop, const BulletProperties &bProp, const sf::Vector2f &pos);
     void selectUnits();
     void graphVisual(TileGraph graph);
     void nodeLine(int x, int y, sf::Vector2f dir);

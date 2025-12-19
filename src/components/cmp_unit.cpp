@@ -85,9 +85,10 @@ void UnitComponent::update(const float &dt) {
 }
 
 UnitComponent::UnitComponent(Entity* p, const std::shared_ptr<TileGraph>& graph, const std::shared_ptr<TileGraph>& chunk,
-    const std::vector<std::shared_ptr<Entity>>* units, const UnitStateMachine& sm)
-    : PhysicsComponent(p, true, {20.f, 20.f}), _graph(graph), _chunk(chunk),
-    _speed(100.0f), stateMachine(sm), _hitbox({0, 0, 20.f, 20.f}) {
+    const std::vector<std::shared_ptr<Entity>>* units, const UnitProperties& prop, const BulletProperties& bProp)
+    : PhysicsComponent(p, true, {prop.size, prop.size}), _graph(graph), _chunk(chunk),
+    _speed(prop.speed), _range(prop.range), _health(prop.health), stateMachine(prop.stateMachine),
+    _hitbox({0, 0, prop.size, prop.size}), bullet(bProp) {
     setFriction(100.f);
     setMass(1.f);
     _units = units;
@@ -109,16 +110,8 @@ std::shared_ptr<sf::Vector2f> UnitComponent::closestUnit() const {
 }
 
 void UnitComponent::fire(const sf::Vector2f &targetPos) {
-    sf::Vector2f dir = targetPos-getParent()->getPosition();
-    dir.x /= length(dir);
-    dir.y /= length(dir);
     const auto a = [&](std::unique_ptr<Bullet>& p) -> void {
-        p->properties.velocity = dir * 200.f;
-        p->properties.pos = getParent()->getPosition();
-        p->properties.window = Engine::GetWindow();
-        p->properties.isActive = true;
-        p->properties.lifetime = 1.0f;
-        p->properties.isPlayer = _player;
+        p->newBullet(bullet, getParent()->getPosition(), targetPos);
     };
     _bullets->createObject(a);
 }
@@ -130,7 +123,7 @@ void UnitComponent::updateHitbox() {
         Bullet& b = _bullets->get(i);
         if (!b.properties.isActive)
             continue;
-        if (_hitbox.intersects(b.properties.hitbox) && b.properties.isPlayer != _player) {
+        if (_hitbox.intersects(b.getHitbox()) && b.properties.isPlayer != _player) {
             b.returnToPool();
             _health -= 10.f;
         }

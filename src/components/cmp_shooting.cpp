@@ -3,13 +3,13 @@
 #include <iostream>
 
 #include "engine.h"
+#include "maths.h"
 #include "system_renderer.h"
 
 void Bullet::update(const float &dt) {
-    properties.pos += properties.velocity*dt;
-    setPosition(properties.pos);
-    properties.hitbox.left = properties.pos.x;
-    properties.hitbox.top = properties.pos.y;
+    setPosition(getPosition()+_velocity*dt);
+    _hitbox.left = getPosition().x;
+    _hitbox.top = getPosition().y;
     properties.lifetime-=dt;
     if (properties.lifetime <= 0.0f) {
         returnToPool();
@@ -25,19 +25,37 @@ void Bullet::render() const {
 }
 
 Bullet::Bullet() {
-    properties.velocity = sf::Vector2f(0, 0);
+    _velocity = sf::Vector2f(0, 0);
+    properties.speed = 0;
     properties.color = sf::Color::Cyan;
-    properties.pos = {-50, -50};
     properties.isActive = false;
     properties.lifetime = 0.0f;
-    properties.hitbox = sf::FloatRect(0, 0, 5.f, 5.f);
     properties.isPlayer = true;
+    properties.damage = 0;
+    _hitbox = sf::FloatRect(0, 0, properties.size, properties.size);
+    setPosition({-50, -50});
 
     setRadius(5.f);
     setFillColor(sf::Color::White);
     setOrigin(5.f, 5.f);
     setOutlineColor(sf::Color::Red);
     setOutlineThickness(2);
+}
+
+void Bullet::newBullet(const BulletProperties& prop, const sf::Vector2f& startPos, const sf::Vector2f& targetPos) {
+    properties = prop;
+    sf::Vector2f dir = targetPos-startPos;
+    dir.x /= length(dir);
+    dir.y /= length(dir);
+    _velocity = dir*prop.speed;
+    setPosition(startPos);
+
+    _hitbox = sf::FloatRect(0, 0, prop.size, prop.size);
+    setRadius(prop.size);
+    setFillColor(prop.color);
+    setOrigin(prop.size, prop.size);
+    setOutlineColor(prop.outlineColor);
+    setOutlineThickness(prop.outlineThickness);
 }
 
 
