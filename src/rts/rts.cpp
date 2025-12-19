@@ -32,21 +32,25 @@ void RtsGameScene::load() {
     // Engine::SetCameraBounds({-200, -200, 1000, 1200});
     Engine::SetCameraBounds({-200, -200, 3000, 3000});
 
-    // std::shared_ptr<Tile> wall = std::make_shared<Tile>('w', sf::Color(184, 130, 6), Tile::WALL);
-    // std::shared_ptr<Tile> empty = std::make_shared<Tile>(' ', sf::Color(200, 161, 100), Tile::EMPTY);
-    // std::shared_ptr<Tile> waypoint = std::make_shared<Tile>('+', sf::Color::Transparent, Tile::WAYPOINT);
-    // std::shared_ptr<Tile> enemy = std::make_shared<Tile>('n', sf::Color::Transparent, Tile::ENEMY);
-    // std::shared_ptr<Tile> start = std::make_shared<Tile>('s', sf::Color(200, 161, 100), Tile::START);
+    std::unique_ptr<Tile> topWall = std::make_unique<Tile>('w', sf::Vector2i(16, 0), Tile::WALL);
+    std::unique_ptr<Tile> leftWall = std::make_unique<Tile>('b', sf::Vector2i(0, 16), Tile::WALL);
+    std::unique_ptr<Tile> rightWall = std::make_unique<Tile>('c', sf::Vector2i(16, 80), Tile::WALL);
+    std::unique_ptr<Tile> bottomWall = std::make_unique<Tile>('d', sf::Vector2i(80, 32), Tile::WALL);
 
-    sf::Sprite wallSprite(*tileset, sf::IntRect(16, 0, 16, 16));
-    sf::Sprite emptySprite(*tileset, sf::IntRect(16, 16, 16, 16));
-    std::shared_ptr<Tile> wall = std::make_shared<Tile>('w', wallSprite, Tile::WALL);
-    std::shared_ptr<Tile> empty = std::make_shared<Tile>(' ', emptySprite, Tile::EMPTY);
+    std::unique_ptr<Tile> topLeftCorner = std::make_unique<Tile>('e', sf::Vector2i(0, 80), Tile::WALL);
+    std::unique_ptr<Tile> topRightCorner = std::make_unique<Tile>('f', sf::Vector2i(48, 80), Tile::WALL);
+    std::unique_ptr<Tile> bottomLeftCorner = std::make_unique<Tile>('g', sf::Vector2i(0, 64), Tile::WALL);
+    std::unique_ptr<Tile> bottomRightCorner = std::make_unique<Tile>('h', sf::Vector2i(80, 64), Tile::WALL);
+
+    std::unique_ptr<Tile> wall = std::make_unique<Tile>('i', sf::Vector2i(160-32, 116), Tile::WALL);
+    std::unique_ptr<Tile> empty = std::make_unique<Tile>(' ', sf::Vector2i(16, 16), Tile::EMPTY);
 
     ls::setTexture(*tileset);
-    ls::addTiles({wall, empty});
+    ls::addTiles({topWall.get(), leftWall.get(), rightWall.get(),
+    bottomWall.get(), wall.get(), topLeftCorner.get(), topRightCorner.get(),
+    bottomRightCorner.get(), bottomLeftCorner.get(), empty.get()});
 
-    ls::loadLevelFile("res/levels/level.txt", 25.f);
+    ls::loadLevelFile("res/levels/newlevel.txt", 25.f);
 
     _bullets = std::make_shared<GenericObjectPool<Bullet>>(40);
 

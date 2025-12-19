@@ -14,17 +14,18 @@ class Tile {
 public:
     enum TILE_TYPE { EMPTY, START, END, WALL, ENEMY, WAYPOINT };
     //Tile(unsigned char name, const sf::Texture& texturePath, const sf::Color& color, const sf::IntRect& rect);
-    Tile(unsigned char name, const sf::Sprite& sprite, const TILE_TYPE& type);
+    Tile(unsigned char name, const sf::Vector2i& topleft, const TILE_TYPE& type);
     unsigned char getName() const { return _name; }
     // const sf::Texture& getTexture() const { return _tileTexture; }
-    const sf::Sprite& getSprite() const { return _sprite; }
+    // const sf::Sprite& getSprite() const { return _sprite; }
     const sf::Color& getColor() const { return _color; }
     // const sf::IntRect& getRect() const { return _tileTextureRect; }
     const TILE_TYPE& getType() const { return _type; }
+    const sf::Vector2f topleft;
 private:
     unsigned char _name;
     // const sf::Texture& _tileTexture;
-    const sf::Sprite& _sprite;
+    // const sf::Sprite& _sprite;
     sf::Color _color;
     TILE_TYPE _type;
 };
@@ -33,7 +34,7 @@ class LevelSystem {
 public:
     //enum TILE { EMPTY, START, END, WALL, ENEMY, WAYPOINT };
 
-    static void addTiles(const std::vector<std::shared_ptr<Tile>>& tiles);
+    static void addTiles(std::vector<Tile*> tiles);
     static void loadLevelFile(const std::string&, float tileSize=100.f);
     static void Render(sf::RenderWindow &window);
     static sf::Color getColor(const Tile& t);
@@ -51,12 +52,13 @@ public:
     // mainly for finding start tile for player spawn
     static sf::Vector2f getCenterPosOfTileType(Tile::TILE_TYPE type);
     static std::vector<sf::Vector2ul> findTiles(Tile::TILE_TYPE type);
-    static std::vector<std::shared_ptr<Tile>>& getAllTiles();
+    static std::vector<Tile*> getAllTiles();
     static void createVertices();
     static void setTexture(const sf::Texture& texture) { _texture = texture; }
+    static void placeTile(const int& index, Tile* t);
 
 protected:
-    static std::vector<std::shared_ptr<Tile>> _tiles; //Internal array of tiles
+    static std::vector<Tile*> _tiles; //Internal array of tiles
     static size_t _width; // how many tiles wide is level
     static size_t _height; // how many tiles high is level
     static sf::Vector2f _offset; // Screenspace offset of level, when rendered
