@@ -9,6 +9,7 @@ struct BulletProperties {
     sf::Color color;
     bool isActive;
     sf::RenderWindow* window;
+    float lifetime;
 };
 
 class Bullet : sf::CircleShape {
@@ -18,6 +19,7 @@ public:
     void update(const float &dt);
     void render() const;
     void fire(const sf::Vector2f& startPos, const sf::Vector2f& velocity);
+    void returnToPool();
     Bullet();
     // explicit BulletComponent(Entity *p, sf::Vector2f pos);
     // void setVelocity(const sf::Vector2f& vec) { _velocity = vec; }

@@ -118,16 +118,16 @@ std::shared_ptr<sf::Vector2f> UnitComponent::closestUnit() const {
 }
 
 void UnitComponent::fire(const sf::Vector2f &targetPos) {
+    sf::Vector2f dir = targetPos-getParent()->getPosition();
+    dir.x /= length(dir);
+    dir.y /= length(dir);
     const auto a = [&](std::unique_ptr<Bullet>& p) -> void {
-        p->properties.velocity = targetPos;
+        p->properties.velocity = dir * 200.f;
         p->properties.pos = getParent()->getPosition();
         p->properties.window = Engine::GetWindow();
         p->properties.isActive = true;
-        std::cout << p->properties.pos << std::endl;
+        p->properties.lifetime = 1.0f;
     };
-    // BulletComponent b;
-    // a(b);
-    std::cout << "fire";
-    // Bullet b = _bullets->createObject(a);
+    _bullets->createObject(a);
 }
 
