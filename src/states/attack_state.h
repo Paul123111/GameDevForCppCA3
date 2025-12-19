@@ -3,10 +3,14 @@
 #include "unit_state.h"
 
 
-class AttackState : public UnitState {
+class RangedAttackState : public UnitState {
 public:
-    UnitState* update(const double& dt, UnitComponent* unit) override;
+    const UnitState* update(const double& dt, UnitComponent* unit) const override;
 };
 
+class MeleeAttackState : public UnitState {
+public:
+    const UnitState* update(const double& dt, UnitComponent* unit) const override;
+};
 
 #endif //CMAKESFMLPROJECT_ATTACKSTATE_H

@@ -2,20 +2,30 @@
 
 #include "wander_state.h"
 
-UnitState* AttackState::update(const double &dt, UnitComponent *unit) {
+const UnitState* RangedAttackState::update(const double &dt, UnitComponent *unit) const {
     if (rand()%10 != 0) return this; // run every few frames
     if (unit->closestUnit() != nullptr) {
         sf::Vector2f dir = *(unit->closestUnit())-unit->getParent()->getPosition();
         dir.x /= length(dir);
         dir.y /= length(dir);
         unit->setPath(TileGraph::coordToIndex(*(unit->closestUnit())-dir*(unit->getRange()/2.f), 25.f), false, 1);
-        if (rand() % 24 == 0) {
+        if (rand() % 50 == 0) {
             unit->fire(*(unit->closestUnit()));
         }
         return this;
     }
-    return new WanderState();
+    return unit->stateMachine.idle;
 }
 
-
+const UnitState* MeleeAttackState::update(const double &dt, UnitComponent *unit) const {
+    if (rand()%10 != 0) return this; // run every few frames
+    if (unit->closestUnit() != nullptr) {
+        sf::Vector2f dir = *(unit->closestUnit())-unit->getParent()->getPosition();
+        dir.x /= length(dir);
+        dir.y /= length(dir);
+        unit->setPath(TileGraph::coordToIndex(*(unit->closestUnit())-dir*10.f, 25.f), false, 1);
+        return this;
+    }
+    return unit->stateMachine.idle;
+}
 

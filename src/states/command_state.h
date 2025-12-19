@@ -5,7 +5,8 @@
 
 class CommandState : public UnitState {
 public:
-    UnitState* update(const double& dt, UnitComponent* unit) override;
+    const UnitState* update(const double& dt, UnitComponent* unit) const override;
+
 };
 
 

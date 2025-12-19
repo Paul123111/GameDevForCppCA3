@@ -9,6 +9,8 @@
 #include "../components/selection_box.h"
 #include "../components/cmp_player_unit.h"
 #include "../eng/cmp_sprite.h"
+#include "../states/attack_state.h"
+#include "../states/command_state.h"
 #include "../states/wander_state.h"
 
 #define UNIT_COUNT 20
@@ -46,7 +48,7 @@ void RtsGameScene::load() {
 
     ls::loadLevelFile("res/levels/level.txt", 25.f);
 
-    _bullets = std::make_shared<GenericObjectPool<Bullet>>(10);
+    _bullets = std::make_shared<GenericObjectPool<Bullet>>(40);
 
     auto tiles = ls::getAllTiles();
      _nodes = TileGraph(ls::getWidth(), ls::getHeight());
@@ -64,9 +66,14 @@ void RtsGameScene::load() {
     };
     std::cout << ls::getAllTiles()[90]->getType() << Tile::WALL;
     _chunks.connectWithCondition(func2);
-    graphVisual(_chunks);
+    //graphVisual(_chunks);
 
     UnitState* wander = new WanderState();
+    UnitState* melee = new MeleeAttackState();
+    UnitState* ranged = new RangedAttackState();
+    UnitState* command = new CommandState();
+    UnitStateMachine playersm = {wander, wander,ranged, wander};
+    UnitStateMachine enemysm = {wander, wander,melee, wander};
     for (int i = 0; i < UNIT_COUNT; i++) {
         auto pl = std::make_shared<Entity>();
 
@@ -83,7 +90,8 @@ void RtsGameScene::load() {
         a->getSprite().setScale(2, 2);
         a->getSprite().setOrigin(8.f, 8.f);
 
-        auto c = pl->addComponent<PlayerUnitComponent>(std::make_shared<TileGraph>(_nodes), std::make_shared<TileGraph>(_chunks), wander, &_enemyUnits);
+        auto c = pl->addComponent<PlayerUnitComponent>(std::make_shared<TileGraph>(_nodes),
+            std::make_shared<TileGraph>(_chunks), &_enemyUnits, playersm, command);
         c->setLines(pl->addComponent<LineComponent>());
         c->setBulletPool(_bullets);
 
@@ -107,7 +115,8 @@ void RtsGameScene::load() {
         a->getSprite().setScale(2, 2);
         a->getSprite().setOrigin(8.f, 8.f);
 
-        auto c = enemy->addComponent<UnitComponent>(std::make_shared<TileGraph>(_nodes), std::make_shared<TileGraph>(_chunks), wander, &_playerUnits);
+        auto c = enemy->addComponent<UnitComponent>(std::make_shared<TileGraph>(_nodes),
+            std::make_shared<TileGraph>(_chunks), &_playerUnits, enemysm);
         c->setBulletPool(_bullets);
 
         _ents.list.push_back(enemy);

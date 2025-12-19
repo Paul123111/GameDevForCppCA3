@@ -4,12 +4,12 @@
 #include "wander_state.h"
 #include "../eng/cmp_sprite.h"
 
-UnitState* CommandState::update(const double& dt, UnitComponent* unit) {
-    PlayerUnitComponent* player = dynamic_cast<PlayerUnitComponent*>(unit);
+const UnitState* CommandState::update(const double& dt, UnitComponent* unit) const {
+    auto* player = dynamic_cast<PlayerUnitComponent*>(unit);
     // reached destination
     if (unit->getPath().empty()) {
         unit->setCollision(true);
-        return new WanderState();
+        return unit->stateMachine.idle;
     }
     // create line
     if (player->isSelected() && !unit->getPath().empty()) {
@@ -23,7 +23,7 @@ UnitState* CommandState::update(const double& dt, UnitComponent* unit) {
     if (rand()%10 == 0 && unit->closestUnit() != nullptr && !player->isSelected()) {
         unit->getPath().clear();
         unit->setCollision(true);
-        return new AttackState();
+        return unit->stateMachine.attack;
     }
     return this;
 }
