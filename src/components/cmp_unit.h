@@ -10,39 +10,52 @@
 #include "GenericObjectPool.h"
 #include "maths.h"
 #include "../../lib-graph/graph.h"
+#include "../states/unit_state.h"
 
-
-class UnitState;
+// state machine for units - more states can added and swapped easily
+struct UnitStateMachine {
+    UnitState* const initial;
+    UnitState* const idle;
+    UnitState* const attack;
+    const UnitState *current;
+};
 
 class UnitComponent : public PhysicsComponent {
 public:
+    // movement and pathfinding
     void goToPoint(const sf::Vector2i& point, const double& dt);
-    std::deque<sf::Vector2i> getPath() { return _path; }
     void setPath(const sf::Vector2i& point, const bool& chunk, const int& scale);
     void appendPath(const sf::Vector2i& point, const bool& chunk, const int& scale);
+    std::shared_ptr<sf::Vector2f> closestUnit() const;
+    sf::Vector2i nearestChunk(sf::Vector2i pos);
+
+    // constructors and component
     explicit UnitComponent(Entity* p, const std::shared_ptr<TileGraph>& graph, const std::shared_ptr<TileGraph>& chunk,
-        UnitState* initialState,  const std::vector<std::shared_ptr<Entity>>* units);
+        const std::vector<std::shared_ptr<Entity>>* units, const UnitStateMachine& sm);
     UnitComponent() = delete;
     void update(const float &dt) override;
     void render() override {}
-    void move(const sf::Vector2f&);
-    void setState(UnitState* unitState) { _state = unitState; }
+
+    // getters and setters
     float getRange() const { return _range; }
-    std::shared_ptr<sf::Vector2f> closestUnit() const;
-    sf::Vector2i nearestChunk(sf::Vector2i pos);
     void setBulletPool(std::shared_ptr<GenericObjectPool<Bullet>> bullets) { _bullets = std::move(bullets); }
     std::shared_ptr<GenericObjectPool<Bullet>> getBulletPool() { return _bullets; }
+    std::deque<sf::Vector2i> getPath() { return _path; }
+    UnitStateMachine stateMachine;
+
+    // attacks
     void fire(const sf::Vector2f& targetPos);
 protected:
+    // references to objects in game world
     std::shared_ptr<TileGraph> _graph;
     std::shared_ptr<TileGraph> _chunk;
-    bool validMove(const sf::Vector2f&);
-    float _speed = 100.f;
-    std::deque<sf::Vector2i> _path;
-    UnitState* _state;
-    float _range = 200.f;
     std::shared_ptr<GenericObjectPool<Bullet>> _bullets;
     const std::vector<std::shared_ptr<Entity>>* _units;
+
+    std::deque<sf::Vector2i> _path;
+
+    float _range = 200.f;
+    float _speed = 100.f;
 };
 
 

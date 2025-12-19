@@ -80,26 +80,16 @@ void UnitComponent::update(const float &dt) {
     } else {
         setVelocity({0, 0});
     }
-    _state = _state->update(dt, this);
+    stateMachine.current = stateMachine.current->update(dt, this);
 }
 
-UnitComponent::UnitComponent(Entity* p, const std::shared_ptr<TileGraph>& graph, const std::shared_ptr<TileGraph>& chunk, UnitState* initialState, const std::vector<std::shared_ptr<Entity>>* units)
-    : PhysicsComponent(p, true, {20.f, 20.f}), _graph(graph), _chunk(chunk), _speed(100.0f), _state(initialState) {
+UnitComponent::UnitComponent(Entity* p, const std::shared_ptr<TileGraph>& graph, const std::shared_ptr<TileGraph>& chunk,
+    const std::vector<std::shared_ptr<Entity>>* units, const UnitStateMachine& sm)
+    : PhysicsComponent(p, true, {20.f, 20.f}), _graph(graph), _chunk(chunk),
+    _speed(100.0f), stateMachine(sm) {
     setFriction(100.f);
     setMass(1.f);
     _units = units;
-}
-
-void UnitComponent::move(const sf::Vector2f& p) {
-    auto pp = _parent->getPosition() + p;
-    if (validMove(pp)) {
-        // setVelocity(pp);
-    }
-}
-
-
-bool UnitComponent::validMove(const sf::Vector2f& pos) {
-    return (LevelSystem::getTileAt(pos).getType() != Tile::WALL);
 }
 
 std::shared_ptr<sf::Vector2f> UnitComponent::closestUnit() const {
