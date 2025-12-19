@@ -137,5 +137,6 @@ void UnitComponent::updateHitbox() {
     }
     if (_health < 0) {
         _parent->setPosition({-1000.f, -1000.f});
+        _parent->setAlive(false);
     }
 }

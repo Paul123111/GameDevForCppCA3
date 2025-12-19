@@ -40,7 +40,7 @@ bool Entity::is_fordeletion() const {
 }
 
 void Entity::render() {
-    if (_visible) {
+    if (_visible && _alive) {
         for (shared_ptr c : _components) {
             c->render();
         }
@@ -48,8 +48,10 @@ void Entity::render() {
 }
 
 void Entity::update(const float &dt) {
-    for (shared_ptr c : _components) {
-        c->update(dt);
+    if (_alive) {
+        for (shared_ptr c : _components) {
+            c->update(dt);
+        }
     }
 }
 

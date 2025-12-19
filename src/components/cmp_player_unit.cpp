@@ -14,7 +14,7 @@ PlayerUnitComponent::PlayerUnitComponent(Entity* p, const std::shared_ptr<TileGr
 }
 
 void PlayerUnitComponent::command(const sf::Vector2i &point) {
-    if (_selected) {
+    if (_selected && _parent->isAlive()) {
         _path.clear();
         setCollision(false);
         _path = std::deque<sf::Vector2i>(); // clear queue
