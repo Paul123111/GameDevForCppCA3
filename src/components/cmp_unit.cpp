@@ -87,7 +87,7 @@ void UnitComponent::update(const float &dt) {
 UnitComponent::UnitComponent(Entity* p, const std::shared_ptr<TileGraph>& graph, const std::shared_ptr<TileGraph>& chunk,
     const std::vector<std::shared_ptr<Entity>>* units, const UnitStateMachine& sm)
     : PhysicsComponent(p, true, {20.f, 20.f}), _graph(graph), _chunk(chunk),
-    _speed(100.0f), stateMachine(sm), _hitbox({0, 0, 10.f, 10.f}) {
+    _speed(100.0f), stateMachine(sm), _hitbox({0, 0, 20.f, 20.f}) {
     setFriction(100.f);
     setMass(1.f);
     _units = units;

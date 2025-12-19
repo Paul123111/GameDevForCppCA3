@@ -84,3 +84,77 @@ void SpriteComponent::update(const float& dt) {
 void SpriteComponent::render() { Renderer::queue(_sprite.get()); }
 
 sf::Sprite& SpriteComponent::getSprite() const { return *_sprite; }
+
+/////////////////////////////
+///// Animation (from Drop-Pod)
+/////////////////////////////
+AnimationComponent::AnimationComponent(Entity* p) : Component(p), frameCount(0), _row(0)
+{
+    totalProgress = 0.f;
+    totalLength = 0.f;
+}
+
+void AnimationComponent::addFrame(Frame& frame) {
+    frames.push_back(std::move(frame));
+    totalLength += frame.duration;
+}
+
+void AnimationComponent::setAnimation(int size, float duration, std::shared_ptr<sf::Texture> texture, sf::IntRect rect)
+{
+    _parent->GetCompatibleComponent<SpriteComponent>()[0]->setTexture(texture);
+
+    for (auto i = 0; i < size; i++)
+    {
+        Frame tempFrame;
+        auto width = rect.width;
+        tempFrame.rect = rect;
+        tempFrame.rect.left = width * i;
+        tempFrame.duration = duration;
+        addFrame(tempFrame);
+    }
+
+    _parent->GetCompatibleComponent<SpriteComponent>()[0]->setTextureRect(rect);
+}
+
+void AnimationComponent::setRow(int row) {
+    frameCount = 0;
+    _row = row;
+
+    for (Frame& frame : frames)
+    {
+        auto top = frame.rect.height * row;
+        frame.rect.top = top;
+    }
+}
+
+int AnimationComponent::getRow() const
+{
+    return _row;
+}
+
+void AnimationComponent::setDuration(float duration)
+{
+    totalLength = 0.f;
+    for (Frame& frame : frames)
+    {
+        frame.duration = duration;
+        totalLength += duration;
+    }
+}
+
+void AnimationComponent::update(const float& dt) {
+    totalProgress += dt;
+    if (totalProgress >= totalLength / frames.size())
+    {
+        frameCount++;
+
+        if (frameCount >= frames.size()) {
+            frameCount = 0;
+        }
+
+        _parent->GetCompatibleComponent<SpriteComponent>()[0]->setTextureRect(frames[frameCount].rect);
+        totalProgress = 0.f;
+    }
+}
+
+void AnimationComponent::render() {}
