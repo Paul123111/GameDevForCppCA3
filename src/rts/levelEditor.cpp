@@ -2,10 +2,29 @@
 
 #include <fstream>
 
+#include "system_renderer.h"
+#include "system_resources.h"
 #include "../../engine/engine.h"
+#include "../../lib-graph/graph.h"
 #include "../eng/cmp_sprite.h"
 
 std::shared_ptr<Scene> levelEditorScene = std::make_shared<LevelEditorScene>();
+
+std::unique_ptr<Tile> topWall = std::make_unique<Tile>('w', sf::Vector2i(16, 0), Tile::WALL);
+std::unique_ptr<Tile> leftWall = std::make_unique<Tile>('b', sf::Vector2i(0, 16), Tile::WALL);
+std::unique_ptr<Tile> rightWall = std::make_unique<Tile>('c', sf::Vector2i(16, 80), Tile::WALL);
+std::unique_ptr<Tile> bottomWall = std::make_unique<Tile>('d', sf::Vector2i(80, 32), Tile::WALL);
+
+std::unique_ptr<Tile> topLeftCorner = std::make_unique<Tile>('e', sf::Vector2i(0, 80), Tile::WALL);
+std::unique_ptr<Tile> topRightCorner = std::make_unique<Tile>('f', sf::Vector2i(48, 80), Tile::WALL);
+std::unique_ptr<Tile> bottomLeftCorner = std::make_unique<Tile>('g', sf::Vector2i(0, 64), Tile::WALL);
+std::unique_ptr<Tile> bottomRightCorner = std::make_unique<Tile>('h', sf::Vector2i(80, 64), Tile::WALL);
+
+std::unique_ptr<Tile> wall = std::make_unique<Tile>('i', sf::Vector2i(160-32, 116), Tile::WALL);
+std::unique_ptr<Tile> empty = std::make_unique<Tile>(' ', sf::Vector2i(16, 16), Tile::EMPTY);
+int currentTile = 0;
+
+sf::Sprite currentSprite;
 
 constexpr sf::Keyboard::Key cameraControls[4] = {
     sf::Keyboard::W, // Player Up
@@ -14,12 +33,25 @@ constexpr sf::Keyboard::Key cameraControls[4] = {
     sf::Keyboard::D, // Player Right
 };
 
+auto _tileset = Resources::get<sf::Texture>("Dungeon_Tileset.png");
+
 void LevelEditorScene::load() {
-    Engine::SetBackground(sf::Color(184, 130, 6));
+    Engine::SetBackground(sf::Color(37, 19, 26));
     Engine::SetCameraBounds({-5000, -5000, 20000, 20000});
+
+    ls::setTexture(*_tileset);
+    ls::addTiles({topWall.get(), leftWall.get(), rightWall.get(),
+        bottomWall.get(), wall.get(), topLeftCorner.get(), topRightCorner.get(),
+        bottomRightCorner.get(), bottomLeftCorner.get(), empty.get()});
+    addTiles({topWall.get(), leftWall.get(), rightWall.get(),
+        bottomWall.get(), wall.get(), topLeftCorner.get(), topRightCorner.get(),
+        bottomRightCorner.get(), bottomLeftCorner.get()});
+    ls::loadLevelFile("res/levels/newlevel.txt", 25.f);
 }
 
 void LevelEditorScene::render() {
+    ls::Render(*Engine::GetWindow());
+    Renderer::queue(&currentSprite);
     Scene::render();
 }
 
@@ -27,17 +59,29 @@ void LevelEditorScene::update(const double& dt) {
     Scene::update(dt);
     camera(dt);
     if (sf::Mouse::isButtonPressed(sf::Mouse::Left)) {
-        setTile(Engine::GetMousePosition()/25, true);
+        //setTile(Engine::GetMousePosition()/25, true);
+        placeTile(_tiles[currentTile]);
         _clickLock = true;
     } else if (sf::Mouse::isButtonPressed(sf::Mouse::Right)) {
-        setTile(Engine::GetMousePosition()/25, false);
+        //setTile(Engine::GetMousePosition()/25, false);
+        placeTile(empty.get());
     }
-    displayTiles();
+    currentSprite.setPosition(Engine::GetCameraPosition({0, 0}));
 }
 
 void LevelEditorScene::pollInput(const sf::Event &event) {
     if (sf::Keyboard::isKeyPressed(sf::Keyboard::P)) {
         saveLevel();
+    }
+    if (event.type == sf::Event::KeyPressed && event.key.code == sf::Keyboard::Space) {
+        currentTile++;
+        if (currentTile >= _tiles.size()) {
+            currentTile = 0;
+        }
+        currentSprite.setTexture(*_tileset);
+        sf::Vector2i topleft(_tiles[currentTile]->topleft);
+        currentSprite.setTextureRect({topleft.x, topleft.y, 16, 16});
+        currentSprite.setScale(4, 4);
     }
     Scene::pollInput(event);
 }
@@ -61,46 +105,30 @@ void LevelEditorScene::camera(const double &dt) {
     Engine::MoveCamera(direction * (float) _cameraSpeed * (float) dt);
 }
 
-void LevelEditorScene::displayTiles() {
-    _ents.list.clear();
-    for (int i = 0; i < _width; i++) {
-        for (int j = 0; j < _height; j++) {
-            if (_activeTiles[i*_width + j]) {
-                placeTile(sf::Vector2i(j, i), Tile::WALL);
-            }
-        }
-    }
-}
-
-void LevelEditorScene::setTile(sf::Vector2i pos, bool active) {
-    // std::cout << pos << std::endl;
-    _activeTiles[pos.x + pos.y*_width] = active;
-}
-
 void LevelEditorScene::saveLevel() {
     std::ofstream myfile;
     myfile.open ("level.txt");
     myfile.close();
     myfile.open ("level.txt", std::ios::out | std::ios::app);
-    for (int i = 0; i < _width*_height; i++) {
-        if (_activeTiles[i]) {
-            myfile << "w";
-        } else {
-            myfile << "s";
-        }
-        if ((i+1)%_width == 0) {
+    for (int i = 0; i < ls::getAllTiles().size(); i++) {
+        myfile << ls::getAllTiles()[i]->getName();
+        if ((i+1)%ls::getWidth() == 0) {
             myfile << "\n";
         }
     }
     myfile.close();
+    std::cout << "level saved!" << std::endl;
 }
 
 
-void LevelEditorScene::placeTile(sf::Vector2i pos, Tile::TILE_TYPE tile) {
-    auto tilePlace = std::make_shared<Entity>();
-    auto s = tilePlace->addComponent<ShapeComponent>();
-    s->setShape<sf::RectangleShape>(sf::Vector2f(25.f, 25.f));
-    s->getShape().setFillColor(sf::Color::Green);
-    s->getShape().setPosition(sf::Vector2f(pos*25));
-    _ents.list.push_back(tilePlace);
+void LevelEditorScene::placeTile(Tile* tile) {
+    sf::Vector2i pos = Engine::GetMousePosition()/static_cast<int>(ls::getTileSize());
+    ls::placeTile(pos.x + (pos.y*ls::getWidth()), tile);
+    ls::createVertices();
+}
+
+void LevelEditorScene::addTiles(std::vector<Tile*> tiles) {
+    for (auto t: tiles) {
+        _tiles.push_back(t);
+    }
 }

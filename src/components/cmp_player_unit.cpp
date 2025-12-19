@@ -18,8 +18,10 @@ void PlayerUnitComponent::command(const sf::Vector2i &point) {
         _path.clear();
         setCollision(false);
         _path = std::deque<sf::Vector2i>(); // clear queue
+        sf::Vector2i pos = TileGraph::coordToIndex(getParent()->getPosition(), 25);
         setPath(nearestChunk(sf::Vector2i(getParent()->getPosition())), false, 1);
-        if (_path.empty()) {
+        if (_path.empty() || TileGraph::ManhattanDistance(pos.x, pos.y, point.x, point.y) < 15) {
+            _path.clear();
             setPath(point, false, 1);
         } else {
             appendPath(nearestChunk(point*25), true, 5);

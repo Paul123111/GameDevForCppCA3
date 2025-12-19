@@ -19,6 +19,7 @@ public:
     static void SetBackground(sf::Color color);
     static void SetCameraBounds(const sf::FloatRect& rect) { _cameraBounds = rect; }
     static sf::FloatRect GetCameraBounds() {return _cameraBounds; }
+    static sf::Vector2f GetCameraPosition(const sf::Vector2i& point) { return _window->mapPixelToCoords(point, _view); };
 
 private:
     static std::shared_ptr<Scene> _activeScene;
