@@ -110,8 +110,6 @@ add_executable(CMakeSFMLProject src/main.cpp
         src/rts/rts.h
         src/components/selection_box.cpp
         src/components/selection_box.h
-        src/components/observer.cpp
-        src/components/observer.h
         src/components/cmp_unit.cpp
         src/components/cmp_unit.h
         src/components/cmp_player_unit.cpp

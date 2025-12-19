@@ -9,7 +9,9 @@
 
 PlayerUnitComponent::PlayerUnitComponent(Entity* p, const std::shared_ptr<TileGraph>& graph, const std::shared_ptr<TileGraph>& chunk,
         const std::vector<std::shared_ptr<Entity>>* units, const UnitStateMachine& sm, UnitState* command)
-    : UnitComponent(p, graph, chunk, units, sm), _commandState(command) {}
+    : UnitComponent(p, graph, chunk, units, sm), _commandState(command) {
+    _player = true;
+}
 
 void PlayerUnitComponent::command(const sf::Vector2i &point) {
     if (_selected) {
@@ -30,4 +32,3 @@ void PlayerUnitComponent::command(const sf::Vector2i &point) {
 void PlayerUnitComponent::update(const float &dt) {
     UnitComponent::update(dt);
 }
-

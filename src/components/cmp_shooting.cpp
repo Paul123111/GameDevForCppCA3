@@ -8,6 +8,8 @@
 void Bullet::update(const float &dt) {
     properties.pos += properties.velocity*dt;
     setPosition(properties.pos);
+    properties.hitbox.left = properties.pos.x;
+    properties.hitbox.top = properties.pos.y;
     properties.lifetime-=dt;
     if (properties.lifetime <= 0.0f) {
         returnToPool();
@@ -28,18 +30,14 @@ Bullet::Bullet() {
     properties.pos = {-50, -50};
     properties.isActive = false;
     properties.lifetime = 0.0f;
+    properties.hitbox = sf::FloatRect(0, 0, 5.f, 5.f);
+    properties.isPlayer = true;
 
     setRadius(5.f);
     setFillColor(sf::Color::White);
     setOrigin(5.f, 5.f);
     setOutlineColor(sf::Color::Red);
     setOutlineThickness(2);
-}
-
-void Bullet::fire(const sf::Vector2f &startPos, const sf::Vector2f &velocity) {
-    properties.pos = startPos;
-    properties.velocity = velocity;
-    properties.isActive = true;
 }
 
 
