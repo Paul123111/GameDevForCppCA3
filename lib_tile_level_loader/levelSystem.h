@@ -12,7 +12,7 @@
 
 class Tile {
 public:
-    enum TILE_TYPE { EMPTY, START, END, WALL, ENEMY, WAYPOINT };
+    enum TILE_TYPE { EMPTY, WALL };
     //Tile(unsigned char name, const sf::Texture& texturePath, const sf::Color& color, const sf::IntRect& rect);
     Tile(unsigned char name, const sf::Vector2i& topleft, const TILE_TYPE& type);
     unsigned char getName() const { return _name; }
