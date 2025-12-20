@@ -15,7 +15,7 @@
 #include "../states/command_state.h"
 #include "../states/wander_state.h"
 
-#define UNIT_CAP 300
+#define UNIT_CAP 600
 #define SELECT_CAP 20
 
 std::shared_ptr<Scene> rtsGameScene = std::make_shared<RtsGameScene>();
