@@ -192,33 +192,6 @@ void RtsGameScene::update(const double &dt) {
     }
     _bullets->updateObjects(dt);
     camera(dt);
-
-    // if (_enemyUnits.empty() && _file == "res/levels/level1.txt") {
-    //     _winWait -= dt;
-    //     if (_winWait < 0) {
-    //         _winWait = 3.f;
-    //         setFile("res/levels/level2.txt");
-    //         Engine::ChangeScene(rtsMenuScene);
-    //     }
-    // }
-    // if (_enemyUnits.empty() <= 0 && _file == "res/levels/level2.txt") {
-    //     _winWait -= dt;
-    //     if (_winWait < 0) {
-    //         _winWait = 3.f;
-    //         setFile("res/levels/level3.txt");
-    //         Engine::ChangeScene(rtsGameScene);
-    //         ls::clearTiles();
-    //     }
-    // }
-    // if (_enemyUnits.empty() <= 0 && _file == "res/levels/level3.txt") {
-    //     _winWait -= dt;
-    //     if (_winWait < 0) {
-    //         _winWait = 3.f;
-    //         setFile("res/levels/level1.txt");
-    //         Engine::ChangeScene(rtsMenuScene);
-    //         ls::clearTiles();
-    //     }
-    // }
 }
 
 void RtsGameScene::render() {
@@ -406,5 +379,11 @@ void RtsGameScene::addUnit(const UnitProperties& prop, const BulletProperties& b
     pl->GetCompatibleComponent<UnitComponent>()[0]->teleport(pos);
 
     _ents.list.push_back(pl);
+}
+
+void RtsGameScene::unload() {
+    _playerUnits.clear();
+    _enemyUnits.clear();
+    _ents.list.clear();
 }
 

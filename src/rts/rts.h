@@ -35,6 +35,7 @@ public:
     void update(const double& dt) override;
     void render() override;
     void load() override;
+    void unload() override;
     void pollInput(const sf::Event &event) override;
     static void setFile(const std::string& file) { _file = file; }
     // virtual void unload() override;
