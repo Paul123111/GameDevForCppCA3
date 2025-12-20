@@ -8,6 +8,7 @@
 #include "../components/cmp_unit.h"
 #include "../components/selection_box.h"
 #include "../components/cmp_player_unit.h"
+#include "../eng/cmp_audio.h"
 #include "../eng/cmp_sprite.h"
 #include "../states/attack_state.h"
 #include "../states/command_state.h"
@@ -26,7 +27,13 @@ constexpr sf::Keyboard::Key cameraControls[4] = {
 };
 
 auto animations = Resources::get<sf::Texture>("spritesheetCharacters.png");
-UnitState* command = new CommandState();
+
+std::unique_ptr<UnitState> wander = std::make_unique<WanderState>();
+std::unique_ptr<UnitState> still = std::make_unique<WanderState>();
+std::unique_ptr<UnitState> melee = std::make_unique<MeleeAttackState>();
+std::unique_ptr<UnitState> ranged = std::make_unique<RangedAttackState>();
+std::unique_ptr<UnitState> explore = std::make_unique<ExploreState>();
+std::unique_ptr<UnitState> command = std::make_unique<CommandState>();
 
 void RtsGameScene::load() {
     auto characters = Resources::get<sf::Texture>("Dungeon_Character_2.png");
@@ -99,19 +106,13 @@ void RtsGameScene::load() {
     _chunks.connectWithCondition(func2);
     //graphVisual(_chunks);
 
-    UnitState* wander = new WanderState();
-    UnitState* still = new WanderState();
-    UnitState* melee = new MeleeAttackState();
-    UnitState* ranged = new RangedAttackState();
-    UnitState* explore = new ExploreState();
-
     std::function<UnitState*(std::string)> smFunc = [&](std::string s) {
-        if (s == "wander") {return wander;}
-        if (s == "still") {return still;}
-        if (s == "melee") {return melee;}
-        if (s == "ranged") {return ranged;}
-        if (s == "explore") {return explore;}
-        if (s == "command") {return command;}
+        if (s == "wander") {return wander.get();}
+        if (s == "still") {return still.get();}
+        if (s == "melee") {return melee.get();}
+        if (s == "ranged") {return ranged.get();}
+        if (s == "explore") {return explore.get();}
+        if (s == "command") {return command.get();}
         throw std::string("could not find state: " + s);
     };
 
@@ -164,6 +165,13 @@ void RtsGameScene::load() {
             p->teleport(pos);
             _ents.list.push_back(e);
         }
+    }
+
+    // play music
+    {
+        auto mus = std::make_shared<Entity>();
+        auto m = mus->addComponent<MusicComponent>("music.wav");
+        m->play();
     }
 
     respawn();
@@ -342,7 +350,7 @@ void RtsGameScene::addUnit(const UnitProperties& prop, const BulletProperties& b
 
     if (prop.isPlayer) {
         auto c = pl->addComponent<PlayerUnitComponent>(std::make_shared<TileGraph>(_nodes),
-            std::make_shared<TileGraph>(_chunks), &_enemyUnits, prop, bProp, command);
+            std::make_shared<TileGraph>(_chunks), &_enemyUnits, prop, bProp, command.get());
         c->setLines(pl->addComponent<LineComponent>());
         c->setBulletPool(_bullets);
         _playerUnits.push_back(pl);
