@@ -121,16 +121,11 @@ void RtsGameScene::load() {
     UnitProperties skeletonProp = UnitComponent::parseUnitJson("res/units/skeleton.json", smFunc);
     UnitProperties bigSkeletonProp = UnitComponent::parseUnitJson("res/units/bigskeleton.json", smFunc);
 
-    BulletProperties priestBullet{300.f, 10.f, sf::Color(0, 0, 100), sf::Color::Cyan,
-        2.f, 5.f, 20, true, 0.5f, true};
-    BulletProperties knightBullet{50.f, 10.f, sf::Color::Transparent, sf::Color(100, 100, 100),
-        3.f, 25.f, 5, true, 0.2f, true};
-    BulletProperties vampireBullet{400.f, 20.f, sf::Color::White, sf::Color::Red,
-        2.f, 5.f, 20, true, 0.5f, false};
-    BulletProperties skeletonBullet{50.f, 10.f, sf::Color::Transparent, sf::Color::Red,
-    3.f, 25.f, 5, true, 0.2f, false};
-    BulletProperties bigSkeletonBullet{50.f, 30.f, sf::Color::Transparent, sf::Color::Red,
-    5.f, 40.f, 5, true, 0.2f, false};
+    BulletProperties priestBullet = Bullet::parseUnitJson("res/units/priest.json");
+    BulletProperties knightBullet = Bullet::parseUnitJson("res/units/knight.json");
+    BulletProperties vampireBullet = Bullet::parseUnitJson("res/units/vampire.json");
+    BulletProperties skeletonBullet = Bullet::parseUnitJson("res/units/skeleton.json");
+    BulletProperties bigSkeletonBullet = Bullet::parseUnitJson("res/units/bigskeleton.json");
 
     // adding units
     for (int i = 0; i < ls::getAllTiles().size(); i++) {

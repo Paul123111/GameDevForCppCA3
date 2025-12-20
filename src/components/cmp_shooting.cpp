@@ -5,6 +5,11 @@
 #include "engine.h"
 #include "maths.h"
 #include "system_renderer.h"
+#include <single_include/nlohmann/json.hpp>
+#include <fstream>
+
+
+using json = nlohmann::json;
 
 void Bullet::update(const float &dt) {
     setPosition(getPosition()+_velocity*dt);
@@ -58,4 +63,30 @@ void Bullet::newBullet(const BulletProperties& prop, const sf::Vector2f& startPo
     setOutlineThickness(prop.outlineThickness);
 }
 
+BulletProperties Bullet::parseUnitJson(const std::string &path) {
+    std::ifstream file(path);
+    json data = json::parse(file);
+    data = data["bulletProperties"];
+    file.close();
+
+    sf::Color color = {data["color"]["r"], data["color"]["g"], data["color"]["b"],
+        data["color"]["a"]};
+    sf::Color outlineColor = {data["outlineColor"]["r"], data["outlineColor"]["g"],
+        data["outlineColor"]["b"], data["outlineColor"]["a"]};
+
+    BulletProperties props = {
+        data["speed"],
+        data["damage"],
+        color,
+        outlineColor,
+        data["outlineThickness"],
+        data["size"],
+        data["fireRate"],
+        true,
+        data["lifetime"],
+        data["isPlayer"]
+    };
+
+    return props;
+}
 
