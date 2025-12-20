@@ -18,7 +18,7 @@ Sound soundClick;
 
 //Updates the button based on mouse position and mouse button press
 void Button::update(const float& dt) {
-	Vector2f point = Vector2f(Mouse::getPosition(*Engine::GetWindow()));
+	Vector2f point = Vector2f(Engine::GetMousePosition());
 
 	// Hover statement
 	if (shape.getGlobalBounds().contains(point))
