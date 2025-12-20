@@ -21,16 +21,13 @@ void UnitComponent::goToPoint(const sf::Vector2i& point, const double& dt) {
     setVelocity(step);
 }
 
-void UnitComponent::setPath(const sf::Vector2i& point, const bool& chunk, const int& scale) {
+void UnitComponent::setPath(const sf::Vector2i& point, const bool& chunk, const int& scale, const int& depth) {
     int tileSize = ls::getTileSize();
     sf::Vector2i pos = sf::Vector2i(_parent->getPosition())/(tileSize*scale);
     if (point.x >= ls::getWidth() || point.y >= ls::getHeight() || point.x < 0 || point.y < 0)
         return;
     if (ls::getTileAt(sf::Vector2f(point)*static_cast<float>(tileSize)).getType() != Tile::WALL) {
-        auto newPath = AStar::FindPath(chunk ? *_chunk : *_graph, pos, point/scale, scale);
-        for (sf::Vector2i p : newPath) {
-            _path.push_back(p*scale);
-        }
+         _path = AStar::FindPath(chunk ? *_chunk : *_graph, pos, point/scale, scale, depth);
     }
 }
 
@@ -51,21 +48,20 @@ sf::Vector2i UnitComponent::nearestChunk(sf::Vector2i pos) {
     return {-1, -1};
 }
 
-void UnitComponent::appendPath(const sf::Vector2i &point, const bool& chunk, const int& scale) {
+void UnitComponent::appendPath(const sf::Vector2i &point, const bool& chunk, const int& scale, const int& depth) {
     int tileSize = ls::getTileSize();
     if (_path.empty()) return;
     sf::Vector2i pos = _path.front()/(scale);
     if (point.x >= ls::getWidth() || point.y >= ls::getHeight() || point.x < 0 || point.y < 0)
         return;
     if (ls::getTileAt(sf::Vector2f(point)*static_cast<float>(tileSize)).getType() != Tile::WALL) {
-        auto newPath = AStar::FindPath(chunk ? *_chunk : *_graph, pos, point/scale, scale);
+        auto newPath = AStar::FindPath(chunk ? *_chunk : *_graph, pos, point/scale, scale, depth);
         std::reverse(newPath.begin(), newPath.end());
         for (sf::Vector2i p : newPath) {
             _path.push_front(p*scale);
         }
     }
 }
-
 
 void UnitComponent::update(const float &dt) {
     PhysicsComponent::update(dt);
@@ -111,7 +107,7 @@ std::shared_ptr<sf::Vector2f> UnitComponent::closestUnit() const {
     float distance = _range;
     std::shared_ptr<sf::Vector2f> pos;
     for (const auto unit : *_units) {
-        float newDistance = TileGraph::ManhattanDistance(getParent()->getPosition().x,
+        float newDistance = TileGraph::EuclidianDistance(getParent()->getPosition().x,
             getParent()->getPosition().y, unit->getPosition().x,
             unit->getPosition().y);
         if (newDistance < distance) {

@@ -35,8 +35,8 @@ class UnitComponent : public PhysicsComponent {
 public:
     // movement and pathfinding
     void goToPoint(const sf::Vector2i& point, const double& dt);
-    void setPath(const sf::Vector2i& point, const bool& chunk, const int& scale);
-    void appendPath(const sf::Vector2i& point, const bool& chunk, const int& scale);
+    void setPath(const sf::Vector2i &point, const bool &chunk, const int &scale, const int &depth);
+    void appendPath(const sf::Vector2i &point, const bool &chunk, const int &scale, const int &depth);
     std::shared_ptr<sf::Vector2f> closestUnit() const;
     sf::Vector2i nearestChunk(sf::Vector2i pos);
     void movement(const float& dt);

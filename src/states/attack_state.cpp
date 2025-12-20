@@ -9,7 +9,9 @@ const UnitState* RangedAttackState::update(const double &dt, UnitComponent *unit
         sf::Vector2f dir = *(unit->closestUnit())-unit->getParent()->getPosition();
         dir.x /= length(dir);
         dir.y /= length(dir);
-        unit->setPath(TileGraph::coordToIndex(*(unit->closestUnit())-dir*(unit->getRange()/2.f), 25.f), false, 1);
+        if (rand()%2 == 0) {
+            unit->setPath(TileGraph::coordToIndex(*(unit->closestUnit())-dir*(unit->getRange()/2.f), 25.f), false, 1, 30);
+        }
         if (rand() % unit->bullet.fireRate == 0) {
             unit->fire(*(unit->closestUnit()));
             unit->getParent()->GetCompatibleComponent<AudioComponent>()[0]->play();
@@ -25,7 +27,9 @@ const UnitState* MeleeAttackState::update(const double &dt, UnitComponent *unit)
         sf::Vector2f dir = *(unit->closestUnit())-unit->getParent()->getPosition();
         dir.x /= length(dir);
         dir.y /= length(dir);
-        unit->setPath(TileGraph::coordToIndex(*(unit->closestUnit())-dir*5.f, 25.f), false, 1);
+        if (rand()%2 == 0) {
+            unit->setPath(TileGraph::coordToIndex(*(unit->closestUnit())-dir*15.f, 25.f), false, 1, 30);
+        }
         if (abs(length((*(unit->closestUnit())-unit->getParent()->getPosition()))) < 50.f && rand() % unit->bullet.fireRate == 0) {
             unit->fire(*(unit->closestUnit()));
         }
