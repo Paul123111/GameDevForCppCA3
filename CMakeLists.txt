@@ -89,15 +89,6 @@ target_link_libraries(lib_pool PRIVATE sfml-graphics sfml-window sfml-system)
 add_executable(CMakeSFMLProject src/main.cpp
         src/eng/entity.cpp
         src/eng/entity.h
-        src/pacman/player.cpp
-        src/pacman/player.h
-        src/pacman/player.h
-        src/pacman/player.cpp
-        src/pacman/ghost.cpp
-        src/pacman/ghost.h
-        src/pacman/pacman.cpp
-        src/pacman/pacman.h
-        src/pacman/pacman.h
         src/eng/cmp_sprite.cpp
         src/eng/cmp_sprite.h
         src/rts/rts.cpp
@@ -122,7 +113,14 @@ add_executable(CMakeSFMLProject src/main.cpp
         src/components/cmp_shooting.cpp
         src/components/cmp_shooting.h
         src/eng/cmp_audio.cpp
-        src/eng/cmp_audio.h)
+        src/eng/cmp_audio.h
+        src/eng/cmp_text.cpp
+        src/eng/cmp_text.h
+        src/eng/cmp_button.cpp
+        src/eng/cmp_button.h
+        src/rts/menuScene.cpp
+        src/rts/menuScene.h
+)
 target_link_libraries(CMakeSFMLProject PRIVATE sfml-graphics sfml-audio lib_tile_level_loader lib_ecm lib_engine lib_graph lib_ai Box2D lib_pool ${NLOHMANN_JSON_TARGET_NAME})
 target_compile_features(CMakeSFMLProject PRIVATE cxx_std_17)
 if (WIN32 AND BUILD_SHARED_LIBS)

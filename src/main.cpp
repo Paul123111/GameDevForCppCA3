@@ -1,7 +1,7 @@
 #include <SFML/Graphics.hpp>
 #include "engine.h"
-#include "pacman/pacman.h"
 #include "rts/levelEditor.h"
+#include "rts/menuScene.h"
 #include "rts/rts.h"
 
 auto em = EntityManager();
@@ -18,5 +18,5 @@ int main()
 {
     sf::Vector2i resolution = sf::Vector2i(1280, 720);
     // Load();
-    Engine::Start(resolution.x, resolution.y, "Simple RTS", rtsGameScene);
+    Engine::Start(resolution.x, resolution.y, "Simple RTS", rtsMenuScene);
 }

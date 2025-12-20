@@ -18,6 +18,7 @@
 #define SELECT_CAP 20
 
 std::shared_ptr<Scene> rtsGameScene = std::make_shared<RtsGameScene>();
+std::string RtsGameScene::_file = "res/levels/bigbattle.txt";
 
 constexpr sf::Keyboard::Key cameraControls[4] = {
     sf::Keyboard::W, // Player Up
@@ -45,10 +46,6 @@ void RtsGameScene::load() {
     auto characters = Resources::get<sf::Texture>("Dungeon_Character_2.png");
     auto tileset = Resources::get<sf::Texture>("Dungeon_Tileset.png");
 
-    Engine::SetBackground(sf::Color(37, 19, 26));
-    // Engine::SetCameraBounds({-200, -200, 1000, 1200});
-    Engine::SetCameraBounds({-200, -200, 3000, 3000});
-
     std::unique_ptr<Tile> topWall = std::make_unique<Tile>('w', sf::Vector2i(16, 0), Tile::WALL);
     std::unique_ptr<Tile> leftWall = std::make_unique<Tile>('b', sf::Vector2i(0, 16), Tile::WALL);
     std::unique_ptr<Tile> rightWall = std::make_unique<Tile>('c', sf::Vector2i(16, 80), Tile::WALL);
@@ -74,7 +71,10 @@ void RtsGameScene::load() {
     bottomRightCorner.get(), bottomLeftCorner.get(), empty.get(), skeleton.get(),
     vampire.get(), priest.get(), knight.get(), bigSkeleton.get()});
 
-    ls::loadLevelFile("res/levels/bigbattle.txt", 25.f);
+    ls::loadLevelFile(_file, 25.f);
+
+    Engine::SetBackground(sf::Color(37, 19, 26));
+    Engine::SetCameraBounds({-1, -1, ls::getWidth()*25.f, ls::getHeight()*25.f});
 
     _bullets = std::make_shared<GenericObjectPool<Bullet>>(40);
 
@@ -333,6 +333,8 @@ void RtsGameScene::graphVisual(TileGraph graph) {
         }
     }
 }
+
+/////////////////////////////////////////
 
 void RtsGameScene::addUnit(const UnitProperties& prop, const BulletProperties& bProp, const sf::Vector2f& pos) {
     // can't spawn more than x units
