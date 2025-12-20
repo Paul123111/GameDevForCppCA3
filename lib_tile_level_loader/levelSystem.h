@@ -56,6 +56,7 @@ public:
     static void createVertices();
     static void setTexture(const sf::Texture& texture) { _texture = texture; }
     static void placeTile(const int& index, Tile* t);
+    static void clearTiles();
 
 protected:
     static std::vector<Tile*> _tiles; //Internal array of tiles
@@ -66,6 +67,8 @@ protected:
     static std::map<Tile, sf::Color> _colors; // colour to render each tile type
     static sf::VertexArray _texturePositions;
     static sf::Texture _texture;
+    static std::vector<Tile*> tileset;
+
 
     // array of sfml sprites of each tile
     static std::vector<std::unique_ptr<sf::Sprite>> _sprites;

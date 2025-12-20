@@ -114,35 +114,38 @@ void MenuScene::update(const double& dt) {
     {
         RtsGameScene::setFile("res/levels/bigbattle.txt");
         Engine::ChangeScene(rtsGameScene);
-        // ls::setTextureMap("res/img/grass.png");
-        // music.stop();
+        ls::clearTiles();
     }
     else if (btnStartCustom->GetCompatibleComponent<Button>()[0]->isPressed())
     {
         RtsGameScene::setFile("res/levels/customlevel.txt");
         Engine::ChangeScene(rtsGameScene);
-        // ls::setTextureMap("res/img/grass.png");
-        // music.stop();
+        ls::clearTiles();
+
     }
     else if (btnEditorSmall->GetCompatibleComponent<Button>()[0]->isPressed())
     {
         LevelEditorScene::setFile("res/levels/smalllevel.txt");
         Engine::ChangeScene(levelEditorScene);
+        ls::clearTiles();
     }
     else if (btnEditorMedium->GetCompatibleComponent<Button>()[0]->isPressed())
     {
         LevelEditorScene::setFile("res/levels/mediumlevel.txt");
         Engine::ChangeScene(levelEditorScene);
+        ls::clearTiles();
     }
     else if (btnEditorLarge->GetCompatibleComponent<Button>()[0]->isPressed())
     {
         LevelEditorScene::setFile("res/levels/largelevel.txt");
         Engine::ChangeScene(levelEditorScene);
+        ls::clearTiles();
     }
     else if (btnEditorContinue->GetCompatibleComponent<Button>()[0]->isPressed())
     {
         LevelEditorScene::setFile("res/levels/customlevel.txt");
         Engine::ChangeScene(levelEditorScene);
+        ls::clearTiles();
     }
     else if (btnExit->GetCompatibleComponent<Button>()[0]->isPressed())
     {
