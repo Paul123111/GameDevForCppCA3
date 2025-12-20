@@ -28,7 +28,6 @@ struct UnitProperties {
     bool isPlayer;
     UnitStateMachine stateMachine;
     sf::IntRect textureRect;
-    std::string hurtAudio;
 };
 
 class UnitComponent : public PhysicsComponent {

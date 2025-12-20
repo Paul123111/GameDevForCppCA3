@@ -14,7 +14,6 @@ const UnitState* RangedAttackState::update(const double &dt, UnitComponent *unit
         }
         if (rand() % unit->bullet.fireRate == 0) {
             unit->fire(*(unit->closestUnit()));
-            unit->getParent()->GetCompatibleComponent<AudioComponent>()[0]->play();
         }
         return this;
     }

@@ -1,6 +1,6 @@
 {
   "health": 500,
-  "range": 800,
+  "range": 200,
   "speed": 200,
   "size": 20,
   "isPlayer": false,
@@ -16,7 +16,6 @@
     "width": 16,
     "height": 16
   },
-  "hurtAudio": "hurt.wav",
   "bulletProperties": {
     "speed": 50.0,
     "damage": 30,
