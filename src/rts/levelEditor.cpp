@@ -11,6 +11,12 @@
 
 std::shared_ptr<Scene> levelEditorScene = std::make_shared<LevelEditorScene>();
 
+int currentTile = 0;
+
+sf::Sprite currentSprite;
+
+std::string LevelEditorScene::_file = "res/levels/smalllevel.txt";
+
 std::unique_ptr<Tile> topWall = std::make_unique<Tile>('w', sf::Vector2i(16, 0), Tile::WALL);
 std::unique_ptr<Tile> leftWall = std::make_unique<Tile>('b', sf::Vector2i(0, 16), Tile::WALL);
 std::unique_ptr<Tile> rightWall = std::make_unique<Tile>('c', sf::Vector2i(16, 80), Tile::WALL);
@@ -29,11 +35,6 @@ std::unique_ptr<Tile> knight = std::make_unique<Tile>('K', sf::Vector2i(112, 16)
 
 std::unique_ptr<Tile> wall = std::make_unique<Tile>('i', sf::Vector2i(160-32, 116), Tile::WALL);
 std::unique_ptr<Tile> empty = std::make_unique<Tile>(' ', sf::Vector2i(16, 16), Tile::EMPTY);
-int currentTile = 0;
-
-sf::Sprite currentSprite;
-
-std::string LevelEditorScene::_file = "res/levels/smalllevel.txt";
 
 constexpr sf::Keyboard::Key cameraControls[4] = {
     sf::Keyboard::W, // Player Up

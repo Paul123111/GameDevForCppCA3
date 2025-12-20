@@ -14,7 +14,7 @@ Vector2f LevelSystem::_offset(0.0f, 0.0f);
 float LevelSystem::_tileSize(100.f);
 vector<std::unique_ptr<Sprite>> LevelSystem::_sprites;
 
-vector<Tile*> tileset;
+vector<Tile*> LevelSystem::tileset;
 VertexArray LevelSystem::_texturePositions;
 Texture LevelSystem::_texture;
 
@@ -23,6 +23,11 @@ void LevelSystem::addTiles(std::vector<Tile*> tiles) {
         tileset.push_back(t);
     }
 }
+
+void LevelSystem::clearTiles() {
+    tileset.clear();
+}
+
 
 sf::Color LevelSystem::getColor(const Tile& t) {
     return t.getColor();
