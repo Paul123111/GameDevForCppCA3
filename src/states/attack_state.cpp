@@ -1,6 +1,7 @@
 #include "attack_state.h"
 
 #include "wander_state.h"
+#include "../eng/cmp_audio.h"
 
 const UnitState* RangedAttackState::update(const double &dt, UnitComponent *unit) const {
     if (rand()%10 != 0) return this; // run every few frames
@@ -11,6 +12,7 @@ const UnitState* RangedAttackState::update(const double &dt, UnitComponent *unit
         unit->setPath(TileGraph::coordToIndex(*(unit->closestUnit())-dir*(unit->getRange()/2.f), 25.f), false, 1);
         if (rand() % unit->bullet.fireRate == 0) {
             unit->fire(*(unit->closestUnit()));
+            unit->getParent()->GetCompatibleComponent<AudioComponent>()[0]->play();
         }
         return this;
     }

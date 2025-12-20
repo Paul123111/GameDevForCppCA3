@@ -7,11 +7,12 @@
 
 class AudioComponent : public Component {
 private:
-    std::shared_ptr<sf::SoundBuffer> _buffer;
+    // std::shared_ptr<sf::SoundBuffer> _buffer;
     std::shared_ptr<sf::Sound> _sound;
 public:
     AudioComponent() = delete;
     explicit AudioComponent(Entity* const p, std::string path);
+    explicit AudioComponent(Entity* const p, const std::shared_ptr<sf::Sound>& sound, const int& vol);
     void play() const;
     void update(const float &dt) override {}
     void render() override {}
