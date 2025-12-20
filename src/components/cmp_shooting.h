@@ -31,6 +31,7 @@ public:
 
     void newBullet(const BulletProperties &prop, const sf::Vector2f& startPos, const sf::Vector2f& targetPos);
     sf::FloatRect getHitbox() const { return _hitbox; }
+    static BulletProperties parseUnitJson(const std::string &path);
 };
 
 #endif //CMAKESFMLPROJECT_CMP_SHOOTING_H

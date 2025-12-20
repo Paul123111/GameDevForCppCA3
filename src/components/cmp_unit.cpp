@@ -4,7 +4,6 @@
 #include <regex>
 
 #include "astar.h"
-#include "engine.h"
 #include "levelSystem.h"
 #include "system_physics.h"
 #include "../states/unit_state.h"
@@ -142,13 +141,9 @@ void UnitComponent::updateHitbox() {
 }
 
 UnitProperties UnitComponent::parseUnitJson(const std::string& path, const std::function<UnitState*(std::string)>& func) {
-    // if (!std::regex_match(path, std::regex("*.json"))) {
-    //     throw std::string("not a json file");
-    // }
-
     std::ifstream file(path);
     const json data = json::parse(file);
-    std::cout << to_string(data) << std::endl;
+    file.close();
 
     UnitStateMachine sm = {
         func(data["stateMachine"]["initial"]),
