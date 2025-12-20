@@ -26,7 +26,7 @@ void PlayerUnitComponent::command(const sf::Vector2i &point) {
             appendPath(nearestChunk(point*25), true, 5);
             appendPath(point, false, 1);
         }
-        stateMachine.current = _commandState;
+        // stateMachine.current = _commandState;
     }
 }
 

@@ -67,7 +67,7 @@ protected:
     static std::map<Tile, sf::Color> _colors; // colour to render each tile type
     static sf::VertexArray _texturePositions;
     static sf::Texture _texture;
-    static std::vector<Tile*> tileset;
+    // static std::vector<Tile*> tileset;
 
 
     // array of sfml sprites of each tile

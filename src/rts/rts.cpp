@@ -15,7 +15,7 @@
 #include "../states/command_state.h"
 #include "../states/wander_state.h"
 
-#define UNIT_CAP 300
+#define UNIT_CAP 100
 #define SELECT_CAP 20
 
 std::shared_ptr<Scene> rtsGameScene = std::make_shared<RtsGameScene>();
@@ -192,6 +192,33 @@ void RtsGameScene::update(const double &dt) {
     }
     _bullets->updateObjects(dt);
     camera(dt);
+
+    // if (_enemyUnits.empty() && _file == "res/levels/level1.txt") {
+    //     _winWait -= dt;
+    //     if (_winWait < 0) {
+    //         _winWait = 3.f;
+    //         setFile("res/levels/level2.txt");
+    //         Engine::ChangeScene(rtsMenuScene);
+    //     }
+    // }
+    // if (_enemyUnits.empty() <= 0 && _file == "res/levels/level2.txt") {
+    //     _winWait -= dt;
+    //     if (_winWait < 0) {
+    //         _winWait = 3.f;
+    //         setFile("res/levels/level3.txt");
+    //         Engine::ChangeScene(rtsGameScene);
+    //         ls::clearTiles();
+    //     }
+    // }
+    // if (_enemyUnits.empty() <= 0 && _file == "res/levels/level3.txt") {
+    //     _winWait -= dt;
+    //     if (_winWait < 0) {
+    //         _winWait = 3.f;
+    //         setFile("res/levels/level1.txt");
+    //         Engine::ChangeScene(rtsMenuScene);
+    //         ls::clearTiles();
+    //     }
+    // }
 }
 
 void RtsGameScene::render() {
@@ -214,9 +241,9 @@ void RtsGameScene::respawn() {
 }
 
 void RtsGameScene::pollInput(const sf::Event& event) {
-    if (event.type == sf::Event::KeyPressed && event.key.code == sf::Keyboard::Q) {
-        Engine::ChangeScene(rtsMenuScene);
-    }
+    // if (event.type == sf::Event::KeyPressed && event.key.code == sf::Keyboard::Q) {
+    //     Engine::ChangeScene(rtsMenuScene);
+    // }
 
     // Source - https://stackoverflow.com/a - for mouse click detection
     // Posted by Nazzel, modified by community. See post 'Timeline' for change history
