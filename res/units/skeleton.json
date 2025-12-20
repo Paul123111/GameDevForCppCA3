@@ -1,0 +1,41 @@
+{
+  "health": 150,
+  "range": 400,
+  "speed": 125,
+  "size": 14,
+  "isPlayer": false,
+  "stateMachine": {
+    "initial": "explore",
+    "idle": "explore",
+    "attack": "melee",
+    "current": "explore"
+  },
+  "textureRect": {
+    "left": 0,
+    "top": 0,
+    "width": 16,
+    "height": 16
+  },
+  "bulletProperties": {
+    "speed": 50.0,
+    "damage": 10,
+    "color": {
+      "r": 0,
+      "g": 0,
+      "b": 0,
+      "a": 0
+    },
+    "outlineColor": {
+      "r": 255,
+      "g": 0,
+      "b": 0,
+      "a": 255
+    },
+    "outlineThickness": 3,
+    "size": 25,
+    "fireRate": 5,
+    "isActive": true,
+    "lifetime": 0.2,
+    "isPlayer": false
+  }
+}

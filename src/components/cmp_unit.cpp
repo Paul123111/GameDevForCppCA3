@@ -1,9 +1,16 @@
 #include "cmp_unit.h"
+
+#include <fstream>
+#include <regex>
+
 #include "astar.h"
 #include "engine.h"
 #include "levelSystem.h"
 #include "system_physics.h"
 #include "../states/unit_state.h"
+#include <single_include/nlohmann/json.hpp>
+
+using json = nlohmann::json;
 
 void UnitComponent::goToPoint(const sf::Vector2i& point, const double& dt) {
     sf::Vector2f dir = sf::Vector2f(point)-_parent->getPosition();
@@ -132,4 +139,43 @@ void UnitComponent::updateHitbox() {
         _parent->setPosition({-1000.f, -1000.f});
         _parent->setAlive(false);
     }
+}
+
+UnitProperties UnitComponent::parseUnitJson(const std::string& path, const std::function<UnitState*(std::string)>& func) {
+    // if (!std::regex_match(path, std::regex("*.json"))) {
+    //     throw std::string("not a json file");
+    // }
+
+    std::ifstream file(path);
+    const json data = json::parse(file);
+    std::cout << to_string(data) << std::endl;
+
+    UnitStateMachine sm = {
+        func(data["stateMachine"]["initial"]),
+        func(data["stateMachine"]["idle"]),
+        func(data["stateMachine"]["attack"]),
+        func(data["stateMachine"]["current"])
+    };
+
+    sf::IntRect textureRect = {
+        data["textureRect"]["left"],
+        data["textureRect"]["top"],
+        data["textureRect"]["width"],
+        data["textureRect"]["height"]
+    };
+
+    UnitProperties props = {
+        data["health"],
+        data["range"],
+        data["speed"],
+        data["size"],
+        data["isPlayer"],
+        sm.initial,
+        sm.idle,
+        sm.attack,
+        sm.current,
+        textureRect
+    };
+
+    return props;
 }

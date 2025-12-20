@@ -57,6 +57,8 @@ public:
     void fire(const sf::Vector2f& targetPos);
     void updateHitbox();
     const BulletProperties bullet;
+
+    static UnitProperties parseUnitJson(const std::string &path, const std::function<UnitState *(std::string)> &func);
 protected:
     // references to objects in game world
     std::shared_ptr<TileGraph> _graph;
