@@ -1,6 +1,7 @@
 #include "levelSystem.h"
 #include <fstream>
 #include <iostream>
+#include <sstream>
 
 using namespace std;
 using namespace sf;
@@ -34,34 +35,26 @@ void LevelSystem::loadLevelFile(const std::string& path, float tileSize) {
 
     // Load in file to buffer
     ifstream f(path);
-    if (f.good()) {
-        f.seekg(0, std::ios::end);
-        buffer.resize(f.tellg());
-        f.seekg(0);
-        f.read(&buffer[0], buffer.size());
-        f.close();
-    } else {
-        throw string("Couldn't open level file: " + path);
-    }
-
+    std::string line;
     std::vector<Tile*> temp_tiles;
-    int oldI = 0;
-    for (int i = 0; i < buffer.size(); ++i) {
-        const char c = buffer[i];
-        if (c == '\n') {
-            if (w == 0) { // if we haven't written width yet
-                w = i; // set width
+    while (getline(f, line, ',')) {
+        for (int i = 0; i < static_cast<int>(line.size()); i++) {
+            if (line[i] == '\n') {
+                if (w == 0) { // if we haven't written width yet
+                    w = i; // set width
+                }
+                h++;
+                continue;
             }
-            h++;
-            continue;
-        }
-        for (auto t : tileset) {
-            if (c == t->getName()) {
-                temp_tiles.push_back(t);
-                break;
+            for (auto t : tileset) {
+                if (line[i] == t->getName()) {
+                    temp_tiles.push_back(t);
+                    break;
+                }
             }
         }
     }
+    std::cout << temp_tiles.size();
     if (temp_tiles.size() != (w * h)) {
         throw string("Can't parse level file: " + path);
     }
