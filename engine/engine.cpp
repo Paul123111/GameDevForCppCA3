@@ -66,6 +66,10 @@ void Engine::ChangeScene(const std::shared_ptr<Scene>& s) {
     auto old = _activeScene;
     _activeScene = s;
 
+    sf::View newView(sf::FloatRect(0, 0, 1280, 720));
+    _window->setView(newView);
+    _view = newView;
+
     if (old != nullptr) {
         old->unload(); // todo: Unload Async
     }

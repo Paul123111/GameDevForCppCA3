@@ -2,6 +2,7 @@
 
 #include <fstream>
 
+#include "menuScene.h"
 #include "system_renderer.h"
 #include "system_resources.h"
 #include "../../engine/engine.h"
@@ -32,6 +33,8 @@ int currentTile = 0;
 
 sf::Sprite currentSprite;
 
+std::string LevelEditorScene::_file = "res/levels/smalllevel.txt";
+
 constexpr sf::Keyboard::Key cameraControls[4] = {
     sf::Keyboard::W, // Player Up
     sf::Keyboard::A, // Player Left
@@ -54,7 +57,7 @@ void LevelEditorScene::load() {
         bottomWall.get(), wall.get(), topLeftCorner.get(), topRightCorner.get(),
         bottomRightCorner.get(), bottomLeftCorner.get(), skeleton.get(),
         vampire.get(), priest.get(), knight.get(), bigSkeleton.get()});
-    ls::loadLevelFile("res/levels/mediumlevel.txt", 25.f);
+    ls::loadLevelFile(_file, 25.f);
 }
 
 void LevelEditorScene::render() {
@@ -80,6 +83,9 @@ void LevelEditorScene::update(const double& dt) {
 void LevelEditorScene::pollInput(const sf::Event &event) {
     if (event.type == sf::Event::KeyPressed && event.key.code == sf::Keyboard::P) {
         saveLevel();
+    }
+    if (event.type == sf::Event::KeyPressed && event.key.code == sf::Keyboard::Q) {
+        Engine::ChangeScene(rtsMenuScene);
     }
     if (event.type == sf::Event::KeyPressed && event.key.code == sf::Keyboard::Space) {
         currentTile++;

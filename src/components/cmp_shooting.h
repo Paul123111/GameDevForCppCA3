@@ -3,6 +3,8 @@
 #include "ecm.h"
 #include "GenericObjectPool.h"
 
+// NOT derived from Drop-Pod
+
 struct BulletProperties {
     float speed;
     float damage;

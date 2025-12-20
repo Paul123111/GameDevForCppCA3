@@ -17,12 +17,14 @@ private:
     //void setTile(sf::Vector2i pos, bool active);
     void saveLevel();
     std::vector<Tile*> _tiles;
+    static std::string _file;
 public:
     void update(const double& dt) override;
     void render() override;
     void load() override;
     void pollInput(const sf::Event &event) override;
     void addTiles(std::vector<Tile*> tiles);
+    static void setFile(const std::string& file) { _file = file; }
 };
 
 #endif //CMAKESFMLPROJECT_LEVELEDITOR_H
