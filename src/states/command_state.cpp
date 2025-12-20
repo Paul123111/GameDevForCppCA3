@@ -20,13 +20,13 @@ const UnitState* CommandState::update(const double& dt, UnitComponent* unit) con
     } else {
         player->getLines()->clear();
     }
-    if (rand()%10 == 0 && unit->closestUnit() != nullptr ) {
+    if (rand()%(int)(10.f/90/dt+1) == 0 && unit->closestUnit() != nullptr ) {
         if (!player->isSelected()) {
             unit->getPath().clear();
             unit->getBody()->setCollision(true);
             return unit->stateMachine.attack;
         }
-        if (rand()%(unit->bullet.fireRate) == 0) {
+        if (rand()%(int)((float)unit->bullet.fireRate/2/90/dt+1) == 0) {
             unit->fire(*(unit->closestUnit()));
         }
     }

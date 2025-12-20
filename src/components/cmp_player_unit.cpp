@@ -19,12 +19,12 @@ void PlayerUnitComponent::command(const sf::Vector2i &point) {
         _body->setCollision(false);
         sf::Vector2i pos = TileGraph::coordToIndex(getParent()->getPosition(), 25);
         setPath(nearestChunk(sf::Vector2i(getParent()->getPosition())), false, 1, 40);
-        if (_path.empty() || TileGraph::ManhattanDistance(pos.x, pos.y, point.x, point.y) < 25) {
+        if (_path.empty() || TileGraph::ManhattanDistance(pos.x, pos.y, point.x, point.y) < 17) {
             _path.clear();
-            setPath(point, false, 1, 60);
+            setPath(point, false, 1, 90);
         } else {
             appendPath(nearestChunk(point*25), true, 5, 60);
-            appendPath(point, false, 1, 40);
+            appendPath(point, false, 1, 30);
         }
         stateMachine.current = _commandState;
     }
