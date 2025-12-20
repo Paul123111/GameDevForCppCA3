@@ -47,6 +47,7 @@ void RtsGameScene::load() {
     std::unique_ptr<Tile> bottomRightCorner = std::make_unique<Tile>('h', sf::Vector2i(80, 64), Tile::WALL);
 
     std::unique_ptr<Tile> skeleton = std::make_unique<Tile>('S', sf::Vector2i(16, 16), Tile::EMPTY);
+    std::unique_ptr<Tile> bigSkeleton = std::make_unique<Tile>('L', sf::Vector2i(16, 16), Tile::EMPTY);
     std::unique_ptr<Tile> vampire = std::make_unique<Tile>('V', sf::Vector2i(16, 16), Tile::EMPTY);
     std::unique_ptr<Tile> priest = std::make_unique<Tile>('P', sf::Vector2i(16, 16), Tile::EMPTY);
     std::unique_ptr<Tile> knight = std::make_unique<Tile>('K', sf::Vector2i(16, 16), Tile::EMPTY);
@@ -58,9 +59,9 @@ void RtsGameScene::load() {
     ls::addTiles({topWall.get(), leftWall.get(), rightWall.get(),
     bottomWall.get(), wall.get(), topLeftCorner.get(), topRightCorner.get(),
     bottomRightCorner.get(), bottomLeftCorner.get(), empty.get(), skeleton.get(),
-    vampire.get(), priest.get(), knight.get()});
+    vampire.get(), priest.get(), knight.get(), bigSkeleton.get()});
 
-    ls::loadLevelFile("res/levels/bigbattle.txt", 25.f);
+    ls::loadLevelFile("res/levels/bigskeleton.txt", 25.f);
 
     _bullets = std::make_shared<GenericObjectPool<Bullet>>(40);
 
@@ -108,12 +109,13 @@ void RtsGameScene::load() {
     UnitStateMachine knightsm = {still, still,melee, still};
     UnitStateMachine skeletonsm = {explore, explore,melee, explore};
     UnitStateMachine vampiresm = {wander, wander, ranged, wander};
+    UnitStateMachine bigSkeletonsm = {wander, wander, melee, wander};
 
     UnitProperties priestProp{100.f, 300.f, 100.f, 14.f, true, priestsm, {0, 48, 16, 16}};
     UnitProperties knightProp{200.f, 400.f, 150.f, 14.f, true, knightsm, {0, 64, 16, 16}};
     UnitProperties vampireProp{75.f, 400.f, 75.f, 14.f, false, vampiresm, {0, 16, 16, 16}};
     UnitProperties skeletonProp{150.f, 500.f, 125.f,  14.f,false, skeletonsm, {0, 0, 16, 16}};
-    UnitProperties bigSkeletonProp{100.f, 400.f, 100.f,  20.f,false, skeletonsm, {0, 0, 16, 16}};
+    UnitProperties bigSkeletonProp{500.f, 800.f, 200.f,  20.f,false, skeletonsm, {0, 0, 16, 16}};
 
     BulletProperties priestBullet{300.f, 10.f, sf::Color(0, 0, 100), sf::Color::Cyan,
         2.f, 5.f, 20, true, 0.5f, true};
@@ -123,28 +125,22 @@ void RtsGameScene::load() {
         2.f, 5.f, 20, true, 0.5f, false};
     BulletProperties skeletonBullet{50.f, 10.f, sf::Color::Transparent, sf::Color::Red,
     3.f, 25.f, 5, true, 0.2f, false};
+    BulletProperties bigSkeletonBullet{50.f, 30.f, sf::Color::Transparent, sf::Color::Red,
+    5.f, 40.f, 5, true, 0.2f, false};
 
+    // adding units
     for (int i = 0; i < ls::getAllTiles().size(); i++) {
-        if (ls::getAllTiles()[i]->getName() == 'P') {
-            addUnit(priestProp, priestBullet, sf::Vector2f(i%ls::getWidth()*ls::getTileSize(), i/ls::getWidth()*ls::getTileSize()));
-        }
-    }
-
-    for (int i = 0; i < ls::getAllTiles().size(); i++) {
-        if (ls::getAllTiles()[i]->getName() == 'K') {
-            addUnit(knightProp, knightBullet, sf::Vector2f(i%ls::getWidth()*ls::getTileSize(), i/ls::getWidth()*ls::getTileSize()));
-        }
-    }
-
-    for (int i = 0; i < ls::getAllTiles().size(); i++) {
-        if (ls::getAllTiles()[i]->getName() == 'S') {
-            addUnit(skeletonProp, skeletonBullet, sf::Vector2f(i%ls::getWidth()*ls::getTileSize(), i/ls::getWidth()*ls::getTileSize()));
-        }
-    }
-
-    for (int i = 0; i < ls::getAllTiles().size(); i++) {
-        if (ls::getAllTiles()[i]->getName() == 'V') {
-            addUnit(vampireProp, vampireBullet, sf::Vector2f(i%ls::getWidth()*ls::getTileSize(), i/ls::getWidth()*ls::getTileSize()));
+        switch (ls::getAllTiles()[i]->getName()) {
+            case 'P': addUnit(priestProp, priestBullet, sf::Vector2f(i%ls::getWidth()*ls::getTileSize(),
+                i/ls::getWidth()*ls::getTileSize())); break;
+            case 'K': addUnit(knightProp, knightBullet, sf::Vector2f(i%ls::getWidth()*ls::getTileSize(),
+                i/ls::getWidth()*ls::getTileSize())); break;
+            case 'S': addUnit(skeletonProp, skeletonBullet, sf::Vector2f(i%ls::getWidth()*ls::getTileSize(),
+                i/ls::getWidth()*ls::getTileSize())); break;
+            case 'V': addUnit(vampireProp, vampireBullet, sf::Vector2f(i%ls::getWidth()*ls::getTileSize(),
+                i/ls::getWidth()*ls::getTileSize())); break;
+            case 'L': addUnit(bigSkeletonProp, bigSkeletonBullet, sf::Vector2f(i%ls::getWidth()*ls::getTileSize(),
+                i/ls::getWidth()*ls::getTileSize())); break;
         }
     }
 

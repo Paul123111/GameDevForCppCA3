@@ -21,6 +21,7 @@ std::unique_ptr<Tile> bottomLeftCorner = std::make_unique<Tile>('g', sf::Vector2
 std::unique_ptr<Tile> bottomRightCorner = std::make_unique<Tile>('h', sf::Vector2i(80, 64), Tile::WALL);
 
 std::unique_ptr<Tile> skeleton = std::make_unique<Tile>('S', sf::Vector2i(96, 0), Tile::EMPTY);
+std::unique_ptr<Tile> bigSkeleton = std::make_unique<Tile>('L', sf::Vector2i(160-32, 0), Tile::EMPTY);
 std::unique_ptr<Tile> vampire = std::make_unique<Tile>('V', sf::Vector2i(112, 0), Tile::EMPTY);
 std::unique_ptr<Tile> priest = std::make_unique<Tile>('P', sf::Vector2i(96, 16), Tile::EMPTY);
 std::unique_ptr<Tile> knight = std::make_unique<Tile>('K', sf::Vector2i(112, 16), Tile::EMPTY);
@@ -48,11 +49,11 @@ void LevelEditorScene::load() {
     ls::addTiles({topWall.get(), leftWall.get(), rightWall.get(),
         bottomWall.get(), wall.get(), topLeftCorner.get(), topRightCorner.get(),
         bottomRightCorner.get(), bottomLeftCorner.get(), empty.get(), skeleton.get(),
-        vampire.get(), priest.get(), knight.get()});
+        vampire.get(), priest.get(), knight.get(), bigSkeleton.get()});
     addTiles({topWall.get(), leftWall.get(), rightWall.get(),
         bottomWall.get(), wall.get(), topLeftCorner.get(), topRightCorner.get(),
         bottomRightCorner.get(), bottomLeftCorner.get(), skeleton.get(),
-        vampire.get(), priest.get(), knight.get()});
+        vampire.get(), priest.get(), knight.get(), bigSkeleton.get()});
     ls::loadLevelFile("res/levels/newlevel.txt", 25.f);
 }
 
@@ -77,13 +78,23 @@ void LevelEditorScene::update(const double& dt) {
 }
 
 void LevelEditorScene::pollInput(const sf::Event &event) {
-    if (sf::Keyboard::isKeyPressed(sf::Keyboard::P)) {
+    if (event.type == sf::Event::KeyPressed && event.key.code == sf::Keyboard::P) {
         saveLevel();
     }
     if (event.type == sf::Event::KeyPressed && event.key.code == sf::Keyboard::Space) {
         currentTile++;
         if (currentTile >= _tiles.size()) {
             currentTile = 0;
+        }
+        currentSprite.setTexture(*tileset2);
+        sf::Vector2i topleft(_tiles[currentTile]->topleft);
+        currentSprite.setTextureRect({topleft.x, topleft.y, 16, 16});
+        currentSprite.setScale(4, 4);
+    }
+    if (event.type == sf::Event::KeyPressed && event.key.code == sf::Keyboard::Z) {
+        currentTile--;
+        if (currentTile < 0) {
+            currentTile = _tiles.size()-1;
         }
         currentSprite.setTexture(*tileset2);
         sf::Vector2i topleft(_tiles[currentTile]->topleft);
