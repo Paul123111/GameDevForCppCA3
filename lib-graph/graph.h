@@ -11,12 +11,9 @@
 // it assumes every node can only be connected to the
 // 4 nodes directly adjacent to it (not diagonal)
 
-// a node is an int
-// int stores data as bytes
-
-// byte 1 - x position
-// byte 2 - y position
-// byte 3 - adjacency matrix
+// a node is an 8-bit int
+// int stores data as bits
+// first 4 bits are adjacency matrix
 
 // createNode creates an unconnected node at (x,y)
 // connectNodes takes a node coordinate and
