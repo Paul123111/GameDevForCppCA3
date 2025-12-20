@@ -35,6 +35,12 @@ std::unique_ptr<UnitState> ranged = std::make_unique<RangedAttackState>();
 std::unique_ptr<UnitState> explore = std::make_unique<ExploreState>();
 std::unique_ptr<UnitState> command = std::make_unique<CommandState>();
 
+std::shared_ptr<sf::SoundBuffer> hurt = Resources::get<sf::SoundBuffer>("hurt.wav");
+std::shared_ptr<sf::SoundBuffer> death = Resources::get<sf::SoundBuffer>("death.wav");
+std::shared_ptr<sf::Sound> hurtSound = std::make_shared<sf::Sound>(*hurt);
+std::shared_ptr<sf::Sound> deathSound = std::make_shared<sf::Sound>(*death);
+
+
 void RtsGameScene::load() {
     auto characters = Resources::get<sf::Texture>("Dungeon_Character_2.png");
     auto tileset = Resources::get<sf::Texture>("Dungeon_Tileset.png");
@@ -347,6 +353,9 @@ void RtsGameScene::addUnit(const UnitProperties& prop, const BulletProperties& b
 
     auto b = pl->addComponent<AnimationComponent>();
     b->setAnimation(4, 0.5f, animations, prop.textureRect);
+
+    pl->addComponent<AudioComponent>(hurtSound, 30);
+    pl->addComponent<AudioComponent>(deathSound, 100);
 
     if (prop.isPlayer) {
         auto c = pl->addComponent<PlayerUnitComponent>(std::make_shared<TileGraph>(_nodes),
