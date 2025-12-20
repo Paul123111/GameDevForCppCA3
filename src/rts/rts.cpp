@@ -1,6 +1,7 @@
 #include "rts.h"
 
 #include "levelSystem.h"
+#include "menuScene.h"
 #include "system_resources.h"
 #include "../../engine/engine.h"
 #include "../../engine/system_renderer.h"
@@ -213,6 +214,10 @@ void RtsGameScene::respawn() {
 }
 
 void RtsGameScene::pollInput(const sf::Event& event) {
+    if (event.type == sf::Event::KeyPressed && event.key.code == sf::Keyboard::Q) {
+        Engine::ChangeScene(rtsMenuScene);
+    }
+
     // Source - https://stackoverflow.com/a - for mouse click detection
     // Posted by Nazzel, modified by community. See post 'Timeline' for change history
     // Retrieved 2025-12-15, License - CC BY-SA 4.0
