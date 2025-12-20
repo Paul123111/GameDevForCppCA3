@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.21)
-project(CMakeSFMLProject LANGUAGES CXX)
+project(AwayFromTheGrave LANGUAGES CXX)
 
 include(FetchContent)
 FetchContent_Declare(SFML
@@ -86,7 +86,7 @@ set_target_properties(lib_pool PROPERTIES LINKER_LANGUAGE CXX)
 target_include_directories(lib_pool INTERFACE "${CMAKE_SOURCE_DIR}/lib_pool" )
 target_link_libraries(lib_pool PRIVATE sfml-graphics sfml-window sfml-system)
 
-add_executable(CMakeSFMLProject src/main.cpp
+add_executable(AwayFromTheGrave src/main.cpp
         src/eng/entity.cpp
         src/eng/entity.h
         src/eng/cmp_sprite.cpp
@@ -121,11 +121,11 @@ add_executable(CMakeSFMLProject src/main.cpp
         src/rts/menuScene.cpp
         src/rts/menuScene.h
 )
-target_link_libraries(CMakeSFMLProject PRIVATE sfml-graphics sfml-audio lib_tile_level_loader lib_ecm lib_engine lib_graph lib_ai Box2D lib_pool ${NLOHMANN_JSON_TARGET_NAME})
-target_compile_features(CMakeSFMLProject PRIVATE cxx_std_17)
+target_link_libraries(AwayFromTheGrave PRIVATE sfml-graphics sfml-audio lib_tile_level_loader lib_ecm lib_engine lib_graph lib_ai Box2D lib_pool ${NLOHMANN_JSON_TARGET_NAME})
+target_compile_features(AwayFromTheGrave PRIVATE cxx_std_17)
 if (WIN32 AND BUILD_SHARED_LIBS)
-    add_custom_command(TARGET CMakeSFMLProject POST_BUILD
-        COMMAND ${CMAKE_COMMAND} -E copy $<TARGET_RUNTIME_DLLS:CMakeSFMLProject> $<TARGET_FILE_DIR:CMakeSFMLProject> COMMAND_EXPAND_LISTS)
+    add_custom_command(TARGET AwayFromTheGrave POST_BUILD
+        COMMAND ${CMAKE_COMMAND} -E copy $<TARGET_RUNTIME_DLLS:AwayFromTheGrave> $<TARGET_FILE_DIR:AwayFromTheGrave> COMMAND_EXPAND_LISTS)
 endif()
 
 ## add resources dir
@@ -134,6 +134,6 @@ add_custom_target(copy_resources ALL COMMAND ${CMAKE_COMMAND}
         "${PROJECT_SOURCE_DIR}/res"
         ${PROJECT_BINARY_DIR}/res
 )
-add_dependencies(CMakeSFMLProject copy_resources)
+add_dependencies(AwayFromTheGrave copy_resources)
 
-install(TARGETS CMakeSFMLProject)
+install(TARGETS AwayFromTheGrave)
