@@ -32,8 +32,8 @@
       "b": 255,
       "a": 255
     },
-    "outlineThickness": 2,
-    "size": 5,
+    "outlineThickness": 4,
+    "size": 8,
     "fireRate": 20,
     "isActive": true,
     "lifetime": 0.8,
