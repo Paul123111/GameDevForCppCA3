@@ -9,6 +9,8 @@
 #include "../states/unit_state.h"
 #include <single_include/nlohmann/json.hpp>
 
+#include "../eng/cmp_audio.h"
+
 using json = nlohmann::json;
 
 void UnitComponent::goToPoint(const sf::Vector2i& point, const double& dt) {
@@ -131,10 +133,11 @@ void UnitComponent::updateHitbox() {
             continue;
         if (_hitbox.intersects(b.getHitbox()) && b.properties.isPlayer != _player) {
             b.returnToPool();
-            _health -= 10.f;
+            _health -= b.properties.damage;
         }
     }
     if (_health < 0) {
+        _parent->GetCompatibleComponent<AudioComponent>()[1]->play();
         _parent->setPosition({-1000.f, -1000.f});
         _parent->setAlive(false);
     }
@@ -169,7 +172,8 @@ UnitProperties UnitComponent::parseUnitJson(const std::string& path, const std::
         sm.idle,
         sm.attack,
         sm.current,
-        textureRect
+        textureRect,
+        data["hurtAudio"]
     };
 
     return props;
