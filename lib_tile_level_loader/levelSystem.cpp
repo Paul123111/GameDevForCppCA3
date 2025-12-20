@@ -14,7 +14,7 @@ Vector2f LevelSystem::_offset(0.0f, 0.0f);
 float LevelSystem::_tileSize(100.f);
 vector<std::unique_ptr<Sprite>> LevelSystem::_sprites;
 
-vector<Tile*> LevelSystem::tileset;
+vector<Tile*> tileset;
 VertexArray LevelSystem::_texturePositions;
 Texture LevelSystem::_texture;
 

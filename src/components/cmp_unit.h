@@ -17,7 +17,7 @@ struct UnitStateMachine {
     UnitState* const initial;
     UnitState* const idle;
     UnitState* const attack;
-    const UnitState *current;
+    const UnitState* current;
 };
 
 struct UnitProperties {
@@ -39,6 +39,7 @@ public:
     void appendPath(const sf::Vector2i& point, const bool& chunk, const int& scale);
     std::shared_ptr<sf::Vector2f> closestUnit() const;
     sf::Vector2i nearestChunk(sf::Vector2i pos);
+    void movement(const float& dt);
 
     // constructors and component
     explicit UnitComponent(Entity* p, const std::shared_ptr<TileGraph>& graph, const std::shared_ptr<TileGraph>& chunk,

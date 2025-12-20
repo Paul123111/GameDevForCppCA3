@@ -5,10 +5,10 @@
   "size": 14,
   "isPlayer": false,
   "stateMachine": {
-    "initial": "explore",
-    "idle": "explore",
+    "initial": "wander",
+    "idle": "wander",
     "attack": "melee",
-    "current": "explore"
+    "current": "wander"
   },
   "textureRect": {
     "left": 0,
