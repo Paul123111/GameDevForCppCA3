@@ -1,100 +1,50 @@
-bwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwd
-b                                                                                                  d
-b                                                                                                  d
-b  P                                                                                               d
-b   P                                                                                              d
-b   P                                                                                              d
-b   P                                                                                              d
-b  P                                                                                               d
-b                                                                                                  d
-bcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccf            d
-bwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwdb            d
-b                                                                                    db            d
-b                                                                                    db            d
-b                                        w                                           db            d
-b                                                                                    db            d
-b                                                                                    db            d
-b                                                                                    db            d
-b                                                                                    db            d
-b                                                                                    db            d
-b         eccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccf           db            d
-b         dbwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwdb           db            d
-b         db                                                            db           db            d
-b         db                                                            db           db            d
-b         db                                                            db           db            d
-b         db                                                            db           db            d
-b         db                                                            db           db            d
-b         db                                                            db           db            d
-b         db                                                            db           db            d
-b         db        ecccccccccccccccccccccccccccccccccccccccccccf       db           db            d
-b         db        dbwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwb       db           db            d
-b         db        db                                         db       db           db            d
-b         db        db                                         db       db           db            d
-b         db        db                                         db       db           db            d
-b         db        db                                         db       db           db            d
-b         db        db     eccccccccccccccccccccccccccccccf    db       db           db            d
-b         db        db     dbwwwwwwwwwwwwwwwwwwwwwwwwwwwwwb    db       db           db            d
-b         db        db     db                            db    db       db           db            d
-b         db        db     db                            db    db       db           db            d
-b         db        db     db                            db    db       db           db            d
-b         db        db     db                            db    db       db           db            d
-b         db        db     db                            db    db       db           db            d
-b         db        db     db                            db    db       db           db            d
-b         db        db     db                            db    db       db           db            d
-b         db        db     db                            db    db       db           db            d
-b         db        db     db                            db    db       db           db            d
-b         db        db     db                            db    db       db           db            d
-b         db        db     db                            db    db       db           db            d
-b         db        db     db       ecccccccccf          db    db       db           db            d
-b         db        db     db       dbwwwwwwwww          db    db       db           db            d
-b         db        db     db       db                   db    db       db           db            d
-b         db        db     db       db                   db    db       db           db            d
-b         db        db     db       db                   db    db       db           db            d
-b         db        db     db       db                   db    db       db           db            d
-b         db        db     db       db   L               db    db       db           db            d
-b         db        db     db       db                   db    db       db           db            d
-b         db        db     db       db                   db    db       db           db            d
-b         db        db     db       db                   db    db       db           db            d
-b         db        db     db       db                   db    db       db           db            d
-b         db        db     db       db    L              db    db       db           db            d
-b         db        db     db       db                   db    db       db           db            d
-b         db        db     db       db                   db    db       db           db            d
-b         db        db     db       db                   db    db       db           db            d
-b         db        db     db       dgccccccccccccccccccchb    db       db           db            d
-b         db        db     db       wwwwwwwwwwwwwwwwwwwwwww    db       db           db            d
-b         db        db     db                                  db       db           db            d
-b         db        db     db                                  db       db           db            d
-b         db        db     db                                  db       db           db            d
-b         db        db     db                                  db       db           db            d
-b         db        db     db                                  db       db           db            d
-b         db        db     db                                  db       db           db            d
-b         db        db     dgcccccccccccccccccccccccccccccccccchb       db           db            d
-b         db        db     wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww       db           db            d
-b         db        db                                                  db           db            d
-b         db        db                                                  db           db            d
-b         db        db                                                  db           db            d
-b         db        db                                                  db           db            d
-b         db        db                                                  db           db            d
-b         db        db                                                  db           db            d
-b         db        dgcccccccccccccccccccccccccccccccccccccccccccccccccchb           db            d
-b         db        wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww           db            d
-b         db                                                                         db            d
-b         db                                                                         db            d
-b         db                                                                         db            d
-b         db                                                                         db            d
-b         db                                                                         db            d
-b         db                                                                         db            d
-b         db                                                                         db            d
-b         db                                                                         db            d
-b         db                                                                         db            d
-b         dgccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccchb            d
-b         wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww            d
-b                                                                                                  d
-b                                                                                                  d
-b                                                                                                  d
-b                                                                                                  d
-b                                                                                                  d
-b                                        L                                                         d
-b                                                                                                  d
-b                                                                                                  d
-gcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccch
+bwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwd
+b                                                d
+b                                                d
+b                                                d
+b                                                d
+b                                                d
+b                                                d
+b                                                d
+b       PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP          d
+b       KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK          d
+b                                                d
+b                                                d
+b                                                d
+b                                                d
+b                                                d
+b                                                d
+b                                                d
+b                                                d
+b                                                d
+b                                                d
+b                                                d
+b                                                d
+b       ecccccccccf    eccccccccccf              d
+b       dbwwwwwwwww    wwwwwwwwwwdb              d
+b       db                       db              d
+b       db           SSSS        db              d
+b       db  SSSS     S  SSSSSSSS db              d
+b       db SS   SSSSS    SS    S db              d
+b       db S  SSSSSSS   SSS    S db              d
+b       db S  S SS SSS  SS   SSS db              d
+b       db S  SS SS SSSSS SSSS   db              d
+b       db S   SSSSSSSSSSSS S    db              d
+b       db SS    SSS S   SSSS    db              d
+b       db  SSS     SS           db              d
+b       db    SSSSSSS            db              d
+b       db                       db              d
+b       db                       db              d
+b       dbVVVVV                  db              d
+b       db     VVVVVVVVVVVVVVVVV db              d
+b       dgccccccccccccccccccccccchb              d
+b       wwwwwwwwwwwwwwwwwwwwwwwwwww              d
+b                                                d
+b                                                d
+b                                                d
+b                                                d
+b                                                d
+b                                                d
+b                                                d
+b                                                d
+gcccccccccccccccccccccccccccccccccccccccccccccccch

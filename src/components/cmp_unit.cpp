@@ -135,6 +135,7 @@ void UnitComponent::updateHitbox() {
         if (_hitbox.intersects(b.getHitbox()) && b.properties.isPlayer != _player) {
             b.returnToPool();
             _health -= b.properties.damage;
+            _parent->GetCompatibleComponent<AudioComponent>()[0]->play();
         }
     }
     if (_health < 0) {
@@ -173,8 +174,7 @@ UnitProperties UnitComponent::parseUnitJson(const std::string& path, const std::
         sm.idle,
         sm.attack,
         sm.current,
-        textureRect,
-        data["hurtAudio"]
+        textureRect
     };
 
     return props;

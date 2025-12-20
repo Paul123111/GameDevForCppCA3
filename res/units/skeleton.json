@@ -16,7 +16,6 @@
     "width": 16,
     "height": 16
   },
-  "hurtAudio": "hurt.wav",
   "bulletProperties": {
     "speed": 50.0,
     "damage": 10,
