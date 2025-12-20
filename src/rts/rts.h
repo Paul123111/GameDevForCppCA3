@@ -9,7 +9,6 @@
 
 struct UnitProperties;
 extern std::shared_ptr<Scene> rtsGameScene;
-extern std::shared_ptr<Scene> rtsMenuScene;
 
 class RtsGameScene : public Scene {
 private:
@@ -23,6 +22,8 @@ private:
     TileGraph _chunks;
     std::shared_ptr<GenericObjectPool<Bullet>> _bullets;
 
+    static std::string _file;
+
     void respawn();
     void addUnit(const UnitProperties &prop, const BulletProperties &bProp, const sf::Vector2f &pos);
     void selectUnits();
@@ -34,6 +35,7 @@ public:
     void render() override;
     void load() override;
     void pollInput(const sf::Event &event) override;
+    static void setFile(const std::string& file) { _file = file; }
     // virtual void unload() override;
 };
 
