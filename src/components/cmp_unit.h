@@ -30,7 +30,7 @@ struct UnitProperties {
     sf::IntRect textureRect;
 };
 
-class UnitComponent : public PhysicsComponent {
+class UnitComponent : public Component {
 public:
     // movement and pathfinding
     void goToPoint(const sf::Vector2i& point, const double& dt);
@@ -53,6 +53,7 @@ public:
     std::shared_ptr<GenericObjectPool<Bullet>> getBulletPool() { return _bullets; }
     std::deque<sf::Vector2i> getPath() { return _path; }
     UnitStateMachine stateMachine;
+    std::shared_ptr<PhysicsComponent> getBody() { return _body; }
 
     // attacks
     void fire(const sf::Vector2f& targetPos);
@@ -66,6 +67,7 @@ protected:
     std::shared_ptr<TileGraph> _chunk;
     std::shared_ptr<GenericObjectPool<Bullet>> _bullets;
     const std::vector<std::shared_ptr<Entity>>* _units;
+    std::shared_ptr<PhysicsComponent> _body;
 
     std::deque<sf::Vector2i> _path;
     sf::FloatRect _hitbox;

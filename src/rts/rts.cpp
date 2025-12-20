@@ -364,6 +364,8 @@ void RtsGameScene::addUnit(const UnitProperties& prop, const BulletProperties& b
     pl->addComponent<AudioComponent>(hurtSound, 30);
     pl->addComponent<AudioComponent>(deathSound, 100);
 
+    pl->addComponent<PhysicsComponent>(true, sf::Vector2f(prop.size, prop.size));
+
     if (prop.isPlayer) {
         auto c = pl->addComponent<PlayerUnitComponent>(std::make_shared<TileGraph>(_nodes),
             std::make_shared<TileGraph>(_chunks), &_enemyUnits, prop, bProp, command.get());
@@ -376,7 +378,7 @@ void RtsGameScene::addUnit(const UnitProperties& prop, const BulletProperties& b
         c->setBulletPool(_bullets);
         _enemyUnits.push_back(pl);
     }
-    pl->GetCompatibleComponent<UnitComponent>()[0]->teleport(pos);
+    pl->GetCompatibleComponent<PhysicsComponent>()[0]->teleport(pos);
 
     _ents.list.push_back(pl);
 }

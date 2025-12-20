@@ -8,7 +8,7 @@ const UnitState* CommandState::update(const double& dt, UnitComponent* unit) con
     auto* player = dynamic_cast<PlayerUnitComponent*>(unit);
     // reached destination
     if (unit->getPath().empty()) {
-        unit->setCollision(true);
+        unit->getBody()->setCollision(true);
         return unit->stateMachine.idle;
     }
     // create line
@@ -23,7 +23,7 @@ const UnitState* CommandState::update(const double& dt, UnitComponent* unit) con
     if (rand()%10 == 0 && unit->closestUnit() != nullptr ) {
         if (!player->isSelected()) {
             unit->getPath().clear();
-            unit->setCollision(true);
+            unit->getBody()->setCollision(true);
             return unit->stateMachine.attack;
         }
         if (rand()%(unit->bullet.fireRate) == 0) {

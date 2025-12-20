@@ -16,7 +16,7 @@ PlayerUnitComponent::PlayerUnitComponent(Entity* p, const std::shared_ptr<TileGr
 void PlayerUnitComponent::command(const sf::Vector2i &point) {
     if (_selected && _parent->isAlive()) {
         _path.clear();
-        setCollision(false);
+        _body->setCollision(false);
         sf::Vector2i pos = TileGraph::coordToIndex(getParent()->getPosition(), 25);
         setPath(nearestChunk(sf::Vector2i(getParent()->getPosition())), false, 1, 40);
         if (_path.empty() || TileGraph::ManhattanDistance(pos.x, pos.y, point.x, point.y) < 25) {

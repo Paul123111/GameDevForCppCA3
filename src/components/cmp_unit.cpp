@@ -18,7 +18,7 @@ void UnitComponent::goToPoint(const sf::Vector2i& point, const double& dt) {
     dir.x /= length(dir);
     dir.y /= length(dir);
     sf::Vector2f step = _speed * dir;
-    setVelocity(step);
+    _body->setVelocity(step);
 }
 
 void UnitComponent::setPath(const sf::Vector2i& point, const bool& chunk, const int& scale, const int& depth) {
@@ -64,8 +64,8 @@ void UnitComponent::appendPath(const sf::Vector2i &point, const bool& chunk, con
 }
 
 void UnitComponent::update(const float &dt) {
-    PhysicsComponent::update(dt);
-    _parent->setPosition(Physics::bv2_to_sv2(_body->GetTransform().p));
+    // PhysicsComponent::update(dt);
+    _parent->setPosition(Physics::bv2_to_sv2(_body->getFixture()->GetBody()->GetTransform().p));
     movement(dt);
     stateMachine.current = stateMachine.current->update(dt, this);
     updateHitbox();
@@ -76,10 +76,7 @@ void UnitComponent::movement(const float& dt) {
         sf::Vector2i point = _path.back()*25+sf::Vector2i(12, 12);
         goToPoint(point, dt);
         if (std::abs(point.x-_parent->getPosition().x) > 30.f || std::abs(point.y-_parent->getPosition().y) > 30.f) {
-            if (!getTouching().empty()) {
-                // setPath(_path.back() + sf::Vector2i(rand()%5-2, rand()%5-2), false, 1);
-                //goToPoint(point, dt);
-            }
+
         } else {
             _path.pop_back();
             if (!_path.empty()) {
@@ -88,18 +85,19 @@ void UnitComponent::movement(const float& dt) {
             }
         }
     } else {
-        setVelocity({0, 0});
+        _body->setVelocity({0, 0});
     }
 }
 
 
 UnitComponent::UnitComponent(Entity* p, const std::shared_ptr<TileGraph>& graph, const std::shared_ptr<TileGraph>& chunk,
     const std::vector<std::shared_ptr<Entity>>* units, const UnitProperties& prop, const BulletProperties& bProp)
-    : PhysicsComponent(p, true, {prop.size, prop.size}), _graph(graph), _chunk(chunk),
+    : Component(p), _graph(graph), _chunk(chunk),
     _speed(prop.speed), _range(prop.range), _health(prop.health), stateMachine(prop.stateMachine),
     _hitbox({0, 0, prop.size, prop.size}), bullet(bProp) {
-    setFriction(100.f);
-    setMass(1.f);
+    _body = _parent->GetCompatibleComponent<PhysicsComponent>()[0];
+    _body->setFriction(100.f);
+    _body->setMass(1.f);
     _units = units;
 }
 
