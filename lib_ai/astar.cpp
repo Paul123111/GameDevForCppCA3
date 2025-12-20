@@ -3,7 +3,8 @@
 #include <deque>
 #include <cfloat>
 
-std::deque<sf::Vector2i> AStar::FindPath(const TileGraph &graph, const sf::Vector2i& start, const sf::Vector2i& goal, const int& distance) {
+std::deque<sf::Vector2i> AStar::FindPath(const TileGraph &graph, const sf::Vector2i& start, const sf::Vector2i& goal,
+    const int& distance, const int& max_depth) {
     std::map<sf::Vector2i, sf::Vector2i> cameFrom;
     std::deque<sf::Vector2i> open;
     std::deque<sf::Vector2i> closed;
@@ -18,14 +19,17 @@ std::deque<sf::Vector2i> AStar::FindPath(const TileGraph &graph, const sf::Vecto
     const int w = graph.getWidth();
     // std::cout << "GOAL" << goal << ": ";
 
+    int depthCount = 0;
+
     open.push_back(start);
-    while (!open.empty() && open.size() < 30) {
+    while (!open.empty() && depthCount < max_depth) {
         sf::Vector2i current = open.front();
         for (sf::Vector2i c : open) {
             if (fScore[c] < fScore[current]) {
                 current = c;
             }
         }
+        depthCount++;
         // std::cout << "CURRENT" << current << fScore[current] << ": ";
 
         if (current == goal) {
@@ -64,7 +68,7 @@ std::deque<sf::Vector2i> AStar::FindPath(const TileGraph &graph, const sf::Vecto
         }
     }
     // empty queue
-    //std::cout << ": path failed" << std::endl;
+    // std::cout << ": path failed" << std::endl;
     return path;
 }
 

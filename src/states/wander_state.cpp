@@ -6,7 +6,7 @@ const UnitState* WanderState::update(const double &dt, UnitComponent* unit) cons
     if (rand()%400 == 0 && unit->getPath().empty()) {
         sf::Vector2i newPos = sf::Vector2i(unit->getParent()->getPosition())/25+sf::Vector2i(rand()%5-2, rand()%5-2);
         unit->getPath().clear();
-        unit->setPath(sf::Vector2i(newPos), false, 1);
+        unit->setPath(sf::Vector2i(newPos), false, 1, 10);
     }
     if (rand()%10 == 0 && unit->closestUnit() != nullptr) {
         unit->getPath().clear();
@@ -28,9 +28,9 @@ const UnitState* ExploreState::update(const double &dt, UnitComponent* unit) con
     sf::Vector2i newPos = sf::Vector2i(unit->getParent()->getPosition())/25+sf::Vector2i(rand()%21-10, rand()%21-10);
     if (rand()%400 == 0 && unit->getPath().empty()) {
         unit->getPath().clear();
-        unit->setPath(unit->nearestChunk(sf::Vector2i(unit->getParent()->getPosition())), false, 1);
-        unit->appendPath(unit->nearestChunk(newPos*25), true, 5);
-        unit->appendPath(newPos, false, 1);
+        unit->setPath(unit->nearestChunk(sf::Vector2i(unit->getParent()->getPosition())), false, 1, 10);
+        unit->appendPath(unit->nearestChunk(newPos*25), true, 5, 10);
+        unit->appendPath(newPos, false, 1, 20);
     }
     if (rand()%10 == 0 && unit->closestUnit() != nullptr) {
         unit->getPath().clear();
