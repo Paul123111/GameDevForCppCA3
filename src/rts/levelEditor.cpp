@@ -54,7 +54,7 @@ void LevelEditorScene::load() {
         bottomWall.get(), wall.get(), topLeftCorner.get(), topRightCorner.get(),
         bottomRightCorner.get(), bottomLeftCorner.get(), skeleton.get(),
         vampire.get(), priest.get(), knight.get(), bigSkeleton.get()});
-    ls::loadLevelFile("res/levels/newlevel.txt", 25.f);
+    ls::loadLevelFile("res/levels/mediumlevel.txt", 25.f);
 }
 
 void LevelEditorScene::render() {
@@ -125,9 +125,9 @@ void LevelEditorScene::camera(const double &dt) {
 
 void LevelEditorScene::saveLevel() {
     std::ofstream myfile;
-    myfile.open ("level.txt");
+    myfile.open ("res/levels/customlevel.txt");
     myfile.close();
-    myfile.open ("level.txt", std::ios::out | std::ios::app);
+    myfile.open ("res/levels/customlevel.txt", std::ios::out | std::ios::app);
     for (int i = 0; i < ls::getAllTiles().size(); i++) {
         myfile << ls::getAllTiles()[i]->getName();
         if ((i+1)%ls::getWidth() == 0) {
@@ -141,8 +141,10 @@ void LevelEditorScene::saveLevel() {
 
 void LevelEditorScene::placeTile(Tile* tile) {
     sf::Vector2i pos = Engine::GetMousePosition()/static_cast<int>(ls::getTileSize());
-    ls::placeTile(pos.x + (pos.y*ls::getWidth()), tile);
-    ls::createVertices();
+    if (pos.x + (pos.y*ls::getWidth()) < ls::getAllTiles().size() && pos.x + (pos.y*ls::getWidth()) >= 0) {
+        ls::placeTile(pos.x + (pos.y*ls::getWidth()), tile);
+        ls::createVertices();
+    }
 }
 
 void LevelEditorScene::addTiles(std::vector<Tile*> tiles) {

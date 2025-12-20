@@ -18,5 +18,5 @@ int main()
 {
     sf::Vector2i resolution = sf::Vector2i(1280, 720);
     // Load();
-    Engine::Start(resolution.x, resolution.y, "Simple RTS", rtsGameScene);
+    Engine::Start(resolution.x, resolution.y, "Simple RTS", levelEditorScene);
 }
