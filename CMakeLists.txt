@@ -56,7 +56,7 @@ add_library(lib_engine STATIC ${SOURCE_FILES}
         engine/system_resources.cpp
         engine/system_resources.h)
 target_include_directories(lib_engine INTERFACE "${CMAKE_SOURCE_DIR}/engine" PUBLIC SYSTEM ${B2D_INCS})
-target_link_libraries(lib_engine PRIVATE lib_maths lib_ecm sfml-graphics Box2D)
+target_link_libraries(lib_engine PRIVATE lib_maths lib_ecm sfml-graphics sfml-audio Box2D)
 
 # graph lib
 file(GLOB_RECURSE SOURCE_FILES lib_graph/*.cpp lib_graph/*.h)
@@ -120,8 +120,10 @@ add_executable(CMakeSFMLProject src/main.cpp
         src/states/command_state.cpp
         src/states/command_state.h
         src/components/cmp_shooting.cpp
-        src/components/cmp_shooting.h)
-target_link_libraries(CMakeSFMLProject PRIVATE sfml-graphics lib_tile_level_loader lib_ecm lib_engine lib_graph lib_ai Box2D lib_pool ${NLOHMANN_JSON_TARGET_NAME})
+        src/components/cmp_shooting.h
+        src/eng/cmp_audio.cpp
+        src/eng/cmp_audio.h)
+target_link_libraries(CMakeSFMLProject PRIVATE sfml-graphics sfml-audio lib_tile_level_loader lib_ecm lib_engine lib_graph lib_ai Box2D lib_pool ${NLOHMANN_JSON_TARGET_NAME})
 target_compile_features(CMakeSFMLProject PRIVATE cxx_std_17)
 if (WIN32 AND BUILD_SHARED_LIBS)
     add_custom_command(TARGET CMakeSFMLProject POST_BUILD
