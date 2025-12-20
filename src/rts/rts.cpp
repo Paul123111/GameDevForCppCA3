@@ -61,7 +61,7 @@ void RtsGameScene::load() {
     bottomRightCorner.get(), bottomLeftCorner.get(), empty.get(), skeleton.get(),
     vampire.get(), priest.get(), knight.get(), bigSkeleton.get()});
 
-    ls::loadLevelFile("res/levels/bigskeleton.txt", 25.f);
+    ls::loadLevelFile("res/levels/bigbattle.txt", 25.f);
 
     _bullets = std::make_shared<GenericObjectPool<Bullet>>(40);
 
@@ -105,17 +105,21 @@ void RtsGameScene::load() {
     UnitState* ranged = new RangedAttackState();
     UnitState* explore = new ExploreState();
 
-    UnitStateMachine priestsm = {wander, wander, ranged, wander};
-    UnitStateMachine knightsm = {still, still,melee, still};
-    UnitStateMachine skeletonsm = {explore, explore,melee, explore};
-    UnitStateMachine vampiresm = {wander, wander, ranged, wander};
-    UnitStateMachine bigSkeletonsm = {wander, wander, melee, wander};
+    std::function<UnitState*(std::string)> smFunc = [&](std::string s) {
+        if (s == "wander") {return wander;}
+        if (s == "still") {return still;}
+        if (s == "melee") {return melee;}
+        if (s == "ranged") {return ranged;}
+        if (s == "explore") {return explore;}
+        if (s == "command") {return command;}
+        throw std::string("could not find state: " + s);
+    };
 
-    UnitProperties priestProp{100.f, 300.f, 100.f, 14.f, true, priestsm, {0, 48, 16, 16}};
-    UnitProperties knightProp{200.f, 400.f, 150.f, 14.f, true, knightsm, {0, 64, 16, 16}};
-    UnitProperties vampireProp{75.f, 400.f, 75.f, 14.f, false, vampiresm, {0, 16, 16, 16}};
-    UnitProperties skeletonProp{150.f, 500.f, 125.f,  14.f,false, skeletonsm, {0, 0, 16, 16}};
-    UnitProperties bigSkeletonProp{500.f, 800.f, 200.f,  20.f,false, skeletonsm, {0, 0, 16, 16}};
+    UnitProperties priestProp = UnitComponent::parseUnitJson("res/units/priest.json", smFunc);
+    UnitProperties knightProp = UnitComponent::parseUnitJson("res/units/knight.json", smFunc);
+    UnitProperties vampireProp = UnitComponent::parseUnitJson("res/units/vampire.json", smFunc);
+    UnitProperties skeletonProp = UnitComponent::parseUnitJson("res/units/skeleton.json", smFunc);
+    UnitProperties bigSkeletonProp = UnitComponent::parseUnitJson("res/units/bigskeleton.json", smFunc);
 
     BulletProperties priestBullet{300.f, 10.f, sf::Color(0, 0, 100), sf::Color::Cyan,
         2.f, 5.f, 20, true, 0.5f, true};
@@ -357,3 +361,4 @@ void RtsGameScene::addUnit(const UnitProperties& prop, const BulletProperties& b
 
     _ents.list.push_back(pl);
 }
+

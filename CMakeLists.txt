@@ -19,6 +19,11 @@ include_directories("lib/b2d/Box2D/")
 set(B2D_INCS "lib/b2d/Box2D/")
 link_directories("${CMAKE_BINARY_DIR}/lib/sfml/lib")
 
+# JSON library
+add_subdirectory("json")
+include_directories("json")
+#set(NLOHMANN_JSON_BUILD_MODULES "json")
+
 ## Tile loader lib
 file(GLOB_RECURSE SOURCE_FILES lib_tile_level_loader/*.cpp lib_tile_level_loader/*.h)
 add_library(lib_tile_level_loader STATIC ${SOURCE_FILES}
@@ -95,17 +100,6 @@ add_executable(CMakeSFMLProject src/main.cpp
         src/pacman/pacman.h
         src/eng/cmp_sprite.cpp
         src/eng/cmp_sprite.h
-        src/eng/cmp_actor_movement.cpp
-        src/eng/cmp_actor_movement.h
-        src/eng/cmp_actor_movement.h
-        src/eng/cmp_player_movement.cpp
-        src/eng/cmp_player_movement.h
-        src/eng/cmp_enemy_ai.cpp
-        src/eng/cmp_enemy_ai.h
-        src/eng/cmp_enemy_ai.h
-        src/eng/cmp_pickup.cpp
-        src/eng/cmp_pickup.h
-        src/eng/cmp_pickup.h
         src/rts/rts.cpp
         src/rts/rts.h
         src/components/selection_box.cpp
@@ -127,7 +121,7 @@ add_executable(CMakeSFMLProject src/main.cpp
         src/states/command_state.h
         src/components/cmp_shooting.cpp
         src/components/cmp_shooting.h)
-target_link_libraries(CMakeSFMLProject PRIVATE sfml-graphics lib_tile_level_loader lib_ecm lib_engine lib_graph lib_ai Box2D lib_pool)
+target_link_libraries(CMakeSFMLProject PRIVATE sfml-graphics lib_tile_level_loader lib_ecm lib_engine lib_graph lib_ai Box2D lib_pool ${NLOHMANN_JSON_TARGET_NAME})
 target_compile_features(CMakeSFMLProject PRIVATE cxx_std_17)
 if (WIN32 AND BUILD_SHARED_LIBS)
     add_custom_command(TARGET CMakeSFMLProject POST_BUILD
