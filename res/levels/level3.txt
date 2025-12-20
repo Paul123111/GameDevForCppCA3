@@ -1,11 +1,11 @@
 bwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwd
 b                                                                                                  d
 b                                                          S                          V            d
-b  P   K                                 S                                                         d
-b   P   K                                               S                    S                     d
-b   P   K                                                                                          d
-b   P   K                                      S            S                                      d
-b  P   K                            S                                                              d
+b  PP  K   PP  K  K                      S                                                         d
+b   PP  K   PP  K K                                     S                    S                     d
+b   PP  K   PP  K K                                                                                d
+b   PP  K   PP  K K                            S            S                                      d
+b  PP  K   PP  K  K                 S                                                              d
 b                                                                                                  d
 bcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccf         V  d
 bwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwdb            d
@@ -51,7 +51,7 @@ b         db        db     db   S   db                   db    db       db      
 b         db        db     db       db                   db    db       db           db            d
 b         db   S    db     db       db                   db    db       db           db       S    d
 b         db        db     db       db                   db    db       db           db            d
-b         db        db   V db       db   L               db    db       db           db            d
+b         db        db   V db       db                   db    db       db           db            d
 b         db        db     db       db                   db    db       db           db            d
 b         db        db     db       db                   db    db       db           db            d
 b         db        db     db       db                   db    db     V db       S   db            d
@@ -94,7 +94,7 @@ b                                                                               
 b    V                                            S                                                d
 b                                                                       S                          d
 b                                                                                        S         d
-b       V                                L                  S                                      d
+b       V                                S                  S                                      d
 b                                                                                                  d
 b                                                                                                  d
 gcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccch

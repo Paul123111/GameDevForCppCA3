@@ -30,7 +30,9 @@ shared_ptr<Entity> btnEditorLarge;
 shared_ptr<Entity> btnEditorContinue;
 
 shared_ptr<Entity> btnStartCustom;
-shared_ptr<Entity> btnStart;
+shared_ptr<Entity> btnStart1;
+shared_ptr<Entity> btnStart2;
+shared_ptr<Entity> btnStart3;
 
 // Sprite background;
 
@@ -80,13 +82,23 @@ void MenuScene::load() {
     auto button5 = btnEditorLarge->addComponent<Button>(btn5Pos, "Editor(large)", sf::Color::White, sf::Color::Green, sf::Color::Red);
     _ents.list.push_back(btnEditorLarge);
 
-    btnStart = make_shared<Entity>();
-    auto btn3Pos = Vector2f(menuView.getSize().x / 3.0f, menuView.getSize().y / 3.f);
-    auto button3 = btnStart->addComponent<Button>(btn3Pos, "Play", sf::Color::White, sf::Color::Green, sf::Color::Red);
-    _ents.list.push_back(btnStart);
+    btnStart1 = make_shared<Entity>();
+    auto btn3Pos = Vector2f(menuView.getSize().x*1.f / 5.0f, menuView.getSize().y / 3.f);
+    auto button3 = btnStart1->addComponent<Button>(btn3Pos, "Level 1", sf::Color::White, sf::Color::Green, sf::Color::Red);
+    _ents.list.push_back(btnStart1);
+
+    btnStart2 = make_shared<Entity>();
+    auto btn8Pos = Vector2f(menuView.getSize().x*2.f / 5.0f, menuView.getSize().y / 3.f);
+    auto button8 = btnStart2->addComponent<Button>(btn8Pos, "Level 2", sf::Color::White, sf::Color::Green, sf::Color::Red);
+    _ents.list.push_back(btnStart2);
+
+    btnStart3 = make_shared<Entity>();
+    auto btn9Pos = Vector2f(menuView.getSize().x*3.f / 5.0f, menuView.getSize().y / 3.f);
+    auto button9 = btnStart3->addComponent<Button>(btn9Pos, "Level 3", sf::Color::White, sf::Color::Green, sf::Color::Red);
+    _ents.list.push_back(btnStart3);
 
     btnStartCustom = make_shared<Entity>();
-    auto btn6Pos = Vector2f(menuView.getSize().x *2 / 3.0f, menuView.getSize().y / 3.f);
+    auto btn6Pos = Vector2f(menuView.getSize().x *4 / 5.0f, menuView.getSize().y / 3.f);
     auto button6 = btnStartCustom->addComponent<Button>(btn6Pos, "Play(Custom)", sf::Color::White, sf::Color::Green, sf::Color::Red);
     _ents.list.push_back(btnStartCustom);
 
@@ -110,42 +122,54 @@ void MenuScene::load() {
 }
 
 void MenuScene::update(const double& dt) {
-    if (btnStart->GetCompatibleComponent<Button>()[0]->isPressed())
+    if (btnStart1->GetCompatibleComponent<Button>()[0]->isPressed())
     {
-        RtsGameScene::setFile("res/levels/customlevel2.txt");
+        ls::clearTiles();
+        RtsGameScene::setFile("res/levels/level1.txt");
         Engine::ChangeScene(rtsGameScene);
-        // ls::clearTiles();
+    }
+    else if (btnStart2->GetCompatibleComponent<Button>()[0]->isPressed())
+    {
+        ls::clearTiles();
+        RtsGameScene::setFile("res/levels/level2.txt");
+        Engine::ChangeScene(rtsGameScene);
+    }
+    else if (btnStart3->GetCompatibleComponent<Button>()[0]->isPressed())
+    {
+        ls::clearTiles();
+        RtsGameScene::setFile("res/levels/level3.txt");
+        Engine::ChangeScene(rtsGameScene);
     }
     else if (btnStartCustom->GetCompatibleComponent<Button>()[0]->isPressed())
     {
+        ls::clearTiles();
         RtsGameScene::setFile("res/levels/customlevel.txt");
         Engine::ChangeScene(rtsGameScene);
-        ls::clearTiles();
 
     }
     else if (btnEditorSmall->GetCompatibleComponent<Button>()[0]->isPressed())
     {
+        ls::clearTiles();
         LevelEditorScene::setFile("res/levels/smalllevel.txt");
         Engine::ChangeScene(levelEditorScene);
-        // ls::clearTiles();
     }
     else if (btnEditorMedium->GetCompatibleComponent<Button>()[0]->isPressed())
     {
+        ls::clearTiles();
         LevelEditorScene::setFile("res/levels/mediumlevel.txt");
         Engine::ChangeScene(levelEditorScene);
-        // ls::clearTiles();
     }
     else if (btnEditorLarge->GetCompatibleComponent<Button>()[0]->isPressed())
     {
+        ls::clearTiles();
         LevelEditorScene::setFile("res/levels/largelevel.txt");
         Engine::ChangeScene(levelEditorScene);
-        ls::clearTiles();
     }
     else if (btnEditorContinue->GetCompatibleComponent<Button>()[0]->isPressed())
     {
+        ls::clearTiles();
         LevelEditorScene::setFile("res/levels/customlevel.txt");
         Engine::ChangeScene(levelEditorScene);
-        ls::clearTiles();
     }
     else if (btnExit->GetCompatibleComponent<Button>()[0]->isPressed())
     {

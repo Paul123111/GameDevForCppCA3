@@ -19,7 +19,7 @@
 #define SELECT_CAP 20
 
 std::shared_ptr<Scene> rtsGameScene = std::make_shared<RtsGameScene>();
-std::string RtsGameScene::_file = "res/levels/bigbattle.txt";
+std::string RtsGameScene::_file = "res/levels/level2.txt";
 
 constexpr sf::Keyboard::Key cameraControls[4] = {
     sf::Keyboard::W, // Player Up
@@ -241,9 +241,9 @@ void RtsGameScene::respawn() {
 }
 
 void RtsGameScene::pollInput(const sf::Event& event) {
-    // if (event.type == sf::Event::KeyPressed && event.key.code == sf::Keyboard::Q) {
-    //     Engine::ChangeScene(rtsMenuScene);
-    // }
+    if (event.type == sf::Event::KeyPressed && event.key.code == sf::Keyboard::Q) {
+        Engine::ChangeScene(rtsMenuScene);
+    }
 
     // Source - https://stackoverflow.com/a - for mouse click detection
     // Posted by Nazzel, modified by community. See post 'Timeline' for change history
