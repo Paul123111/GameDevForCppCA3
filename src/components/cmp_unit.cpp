@@ -70,7 +70,13 @@ void UnitComponent::appendPath(const sf::Vector2i &point, const bool& chunk, con
 void UnitComponent::update(const float &dt) {
     PhysicsComponent::update(dt);
     _parent->setPosition(Physics::bv2_to_sv2(_body->GetTransform().p));
-    if (!_path.empty()) {
+    movement(dt);
+    stateMachine.current = stateMachine.current->update(dt, this);
+    updateHitbox();
+}
+
+void UnitComponent::movement(const float& dt) {
+        if (!_path.empty()) {
         sf::Vector2i point = _path.back()*25+sf::Vector2i(12, 12);
         goToPoint(point, dt);
         if (std::abs(point.x-_parent->getPosition().x) > 30.f || std::abs(point.y-_parent->getPosition().y) > 30.f) {
@@ -88,9 +94,8 @@ void UnitComponent::update(const float &dt) {
     } else {
         setVelocity({0, 0});
     }
-    stateMachine.current = stateMachine.current->update(dt, this);
-    updateHitbox();
 }
+
 
 UnitComponent::UnitComponent(Entity* p, const std::shared_ptr<TileGraph>& graph, const std::shared_ptr<TileGraph>& chunk,
     const std::vector<std::shared_ptr<Entity>>* units, const UnitProperties& prop, const BulletProperties& bProp)

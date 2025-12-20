@@ -1,0 +1,100 @@
+bwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwd
+b                                                                                                  d
+b                                                          S                          V            d
+b  P   K                                 S                                                         d
+b   P   K                                               S                    S                     d
+b   P   K                                                                                          d
+b   P   K                                      S            S                                      d
+b  P   K                            S                                                              d
+b                                                                                                  d
+bcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccf         V  d
+bwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwdb            d
+b                                                                                    db            d
+b                                                                                    db            d
+b                              S         w                   S      S                db            d
+b                S                         S     SS                                  db            d
+b     S                                                          S         S         db            d
+b                                                                                    db            d
+b                                                                                    db            d
+b                                                                                    db            d
+b         eccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccf           db            d
+b         dbwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwdb           db            d
+b         db                                                            db           db            d
+b         db                                       S                    db           db            d
+b   S     db                                                   S        db    S      db            d
+b         db       S              S  S                                  db           db            d
+b         db                                                            db           db            d
+b         db                                                            db           db            d
+b         db                                                            db           db            d
+b         db        ecccccccccccccccccccccccccccccccccccccccccccf       db           db            d
+b         db   S    dbwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwb       db           db        S   d
+b         db        db                                         db       db           db            d
+b         db        db             V             VV            db       db           db            d
+b    S    db        db                                         db       db       S   db            d
+b         db        db                                         db       db           db            d
+b         db        db  V  eccccccccccccccccccccccccccccccf    db       db           db            d
+b         db        db     dbwwwwwwwwwwwwwwwwwwwwwwwwwwwwwb    db       db           db            d
+b         db        db     db                            db    db       db      S    db            d
+b         db        db     db                            db    db   V   db           db            d
+b         db        db     db                            db    db       db           db   S        d
+b         db    S   db     db                            db    db       db     S     db            d
+b         db        db     db                            db  S db       db           db            d
+b  S      db        db     db                            db    db       db           db            d
+b         db        db     db                            db    db       db    S      db            d
+b         db        db     db                            db    db       db           db            d
+b         db        db V   db                            db    db       db           db            d
+b         db        db     db                            db    db       db           db            d
+b    S    db        db     db                            db    db       db           db            d
+b         db        db     db       ecccccccccf          db    db       db           db            d
+b         db        db     db       dbwwwwwwwww          db    db       db           db            d
+b         db        db     db   S   db                   db    db       db           db            d
+b         db        db     db       db                   db    db       db           db            d
+b         db   S    db     db       db                   db    db       db           db       S    d
+b         db        db     db       db                   db    db       db           db            d
+b         db        db   V db       db   L               db    db       db           db            d
+b         db        db     db       db                   db    db       db           db            d
+b         db        db     db       db                   db    db       db           db            d
+b         db        db     db       db                   db    db     V db       S   db            d
+b   S     db        db     db       db                   db    db       db           db            d
+b         db        db     db       db    L              db    db       db           db            d
+b         db        db     db       db                   db    db       db           db            d
+b         db    S   db     db       db                   db    db       db           db            d
+b         db        db     db       db                   db    db       db           db            d
+b         db        db     db       dgccccccccccccccccccchb    db       db           db    S       d
+b         db        db     db       wwwwwwwwwwwwwwwwwwwwwww    db       db           db            d
+b         db        db V   db                                  db       db           db            d
+b         db        db     db                                  db       db           db            d
+b         db        db     db                                  db       db    S      db            d
+b         db        db     db               S                  db       db           db            d
+b         db        db     db                                  db       db           db            d
+b         db        db     db                                  db  V    db           db            d
+b      S  db        db     dgcccccccccccccccccccccccccccccccccchb       db           db            d
+b         db        db     wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww       db           db            d
+b         db        db                                                  db           db            d
+b         db        db                                                  db           db       S    d
+b         db        db    V                                             db           db            d
+b         db        db                                                  db        S  db            d
+b         db        db                    V            V                db           db            d
+b         db        db                                                  db           db            d
+b         db        dgcccccccccccccccccccccccccccccccccccccccccccccccccchb           db            d
+b         db        wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww           db            d
+b         db                                                                         db            d
+b   S     db      S                                                                  db            d
+b         db                                                                         db            d
+b         db                                                                  S      db    S       d
+b         db                                                 S   S                   db            d
+b         db           S                S   S                                        db            d
+b         db                                                                         db       S    d
+b         db                            S                                            db            d
+b         db                                                                         db            d
+b         dgccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccchb            d
+b         wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww            d
+b                                                                                                  d
+b                                                                                                  d
+b    V                                            S                                                d
+b                                                                       S                          d
+b                                                                                        S         d
+b       V                                L                  S                                      d
+b                                                                                                  d
+b                                                                                                  d
+gcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccch

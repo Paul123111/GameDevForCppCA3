@@ -18,6 +18,7 @@ private:
     int _selectedCount = 0;
     bool _clickLock = false;
     int _cameraSpeed = 200;
+    float _winWait = 3.f;
     TileGraph _nodes;
     TileGraph _chunks;
     std::shared_ptr<GenericObjectPool<Bullet>> _bullets;

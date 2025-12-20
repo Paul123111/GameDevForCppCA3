@@ -3,8 +3,8 @@
 #include "attack_state.h"
 
 const UnitState* WanderState::update(const double &dt, UnitComponent* unit) const {
-    sf::Vector2i newPos = sf::Vector2i(unit->getParent()->getPosition())/25+sf::Vector2i(rand()%5-2, rand()%5-2);
     if (rand()%400 == 0 && unit->getPath().empty()) {
+        sf::Vector2i newPos = sf::Vector2i(unit->getParent()->getPosition())/25+sf::Vector2i(rand()%5-2, rand()%5-2);
         unit->getPath().clear();
         unit->setPath(sf::Vector2i(newPos), false, 1);
     }
@@ -23,6 +23,7 @@ const UnitState* StillState::update(const double &dt, UnitComponent* unit) const
     return this;
 }
 
+// currently bugged - TODO fix - wander works better for the levels right now, so I'll leave this
 const UnitState* ExploreState::update(const double &dt, UnitComponent* unit) const {
     sf::Vector2i newPos = sf::Vector2i(unit->getParent()->getPosition())/25+sf::Vector2i(rand()%21-10, rand()%21-10);
     if (rand()%400 == 0 && unit->getPath().empty()) {

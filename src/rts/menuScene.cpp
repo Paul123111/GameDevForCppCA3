@@ -112,9 +112,9 @@ void MenuScene::load() {
 void MenuScene::update(const double& dt) {
     if (btnStart->GetCompatibleComponent<Button>()[0]->isPressed())
     {
-        RtsGameScene::setFile("res/levels/bigbattle.txt");
+        RtsGameScene::setFile("res/levels/customlevel2.txt");
         Engine::ChangeScene(rtsGameScene);
-        ls::clearTiles();
+        // ls::clearTiles();
     }
     else if (btnStartCustom->GetCompatibleComponent<Button>()[0]->isPressed())
     {
@@ -127,13 +127,13 @@ void MenuScene::update(const double& dt) {
     {
         LevelEditorScene::setFile("res/levels/smalllevel.txt");
         Engine::ChangeScene(levelEditorScene);
-        ls::clearTiles();
+        // ls::clearTiles();
     }
     else if (btnEditorMedium->GetCompatibleComponent<Button>()[0]->isPressed())
     {
         LevelEditorScene::setFile("res/levels/mediumlevel.txt");
         Engine::ChangeScene(levelEditorScene);
-        ls::clearTiles();
+        // ls::clearTiles();
     }
     else if (btnEditorLarge->GetCompatibleComponent<Button>()[0]->isPressed())
     {

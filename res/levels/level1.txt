@@ -1,0 +1,50 @@
+bwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwd
+b                                                d
+b                                                d
+b    P                                           d
+b                                    S           d
+b      P                                         d
+gf                                 S             d
+ib   P     eccccccccf                            d
+igf      echiiiiiiiigcf              S           d
+iigcccccchiiiiiiiiiiiigccccccf                   d
+iiiiiiiiiiiiiiiiiiiiiiiiiiiiib                   d
+iiiiiiiiiiiiiiiiiiiiiiiiiiiiib                   d
+iiiiiiiiiiiiiiiiiiiiibwwwwwwww                   d
+iiiiiiiiiiiibwwwwwwwww                           d
+iiiiiibwwwwww                                  ech
+iiiiibw                                      echii
+iiibww                                     echiiii
+bwww                                     echiiiiii
+b                                    eccchiiiiiiii
+b                                  echiiiiiiiiiiii
+b                                 ehiiiiiiiiiiiiii
+b                         eccccccchiiiiiiiiiiiiiii
+b                         diiiiiiiiiiiiiiiiiiiiiii
+b                         diiiiiiiiiiiiiiiiiiiiiii
+b                         wdiiiiiiiiiiiiiiiiiiiiii
+b                          wwwdiiiiiiiiiiiiiiiiiii
+b                             wwdiiiiiiiiiiiiiiiii
+b        K                      wwwwdiiiiiiiiiiiii
+b                                   wwwwdiiiiiiiii
+gf    K                                 wwdiiiiiii
+ib                                        wwwwdiii
+ib                                            wwwd
+ib                                               d
+ib                                               d
+ib                                               d
+igf                                              d
+iigf                                             d
+iiib                                             d
+iiiif                                            d
+iiiigcf                                 S        d
+iiiiiigf                                         d
+iiiiiiigf                              S S       d
+iiiiiiiib                                        d
+iiiiiiiigf                            S S        d
+iiiiiiiiig                                       d
+iiiiiiiiigcf                           S         d
+iiiiiiiiiiigf                                    d
+iiiiiiiiiiiiif                                   d
+iiiiiiiiiiiiigcf                                 d
+iiiiiiiiiiiiiiigccccccccccccccccccccccccccccccccch
