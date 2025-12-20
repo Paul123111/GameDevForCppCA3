@@ -3,12 +3,12 @@
 #include "attack_state.h"
 
 const UnitState* WanderState::update(const double &dt, UnitComponent* unit) const {
-    if (rand()%400 == 0 && unit->getPath().empty()) {
+    if (rand()%(int)(400.f/90/dt+1) == 0 && unit->getPath().empty()) {
         sf::Vector2i newPos = sf::Vector2i(unit->getParent()->getPosition())/25+sf::Vector2i(rand()%5-2, rand()%5-2);
         unit->getPath().clear();
         unit->setPath(sf::Vector2i(newPos), false, 1, 10);
     }
-    if (rand()%10 == 0 && unit->closestUnit() != nullptr) {
+    if (rand()%(int)(10.f/90/dt+1) == 0 && unit->closestUnit() != nullptr) {
         unit->getPath().clear();
         return unit->stateMachine.attack;
     }
@@ -16,7 +16,7 @@ const UnitState* WanderState::update(const double &dt, UnitComponent* unit) cons
 }
 
 const UnitState* StillState::update(const double &dt, UnitComponent* unit) const {
-    if (rand()%10 == 0 && unit->closestUnit() != nullptr) {
+    if (rand()%(int)(10.f/90/dt+1) == 0 && unit->closestUnit() != nullptr) {
         unit->getPath().clear();
         return unit->stateMachine.attack;
     }
