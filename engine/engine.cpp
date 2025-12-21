@@ -12,6 +12,7 @@ sf::RenderWindow* Engine::_window = nullptr;
 sf::View Engine::_view;
 sf::Color Engine::_backgroundColor = sf::Color::Black;
 sf::FloatRect Engine::_cameraBounds;
+bool Engine::fullscreen = false;
 
 void Engine::Update(sf::RenderWindow& window) {
     // Reset clock, recalculate deltatime
@@ -40,6 +41,14 @@ void Engine::Start(unsigned int width, unsigned int height,
         while (_window->pollEvent(event)) {
             if (event.type == sf::Event::Closed) {
                 _window->close();
+            }
+            if (event.type == sf::Event::KeyPressed && event.key.code == sf::Keyboard::M) {
+                fullscreen = !fullscreen;
+                if (fullscreen) {
+                    _window->create(sf::VideoMode::getDesktopMode(), gameName, sf::Style::Fullscreen);
+                } else {
+                    _window->create(sf::VideoMode(width, height), gameName);
+                }
             }
             _activeScene->pollInput(event);
         }

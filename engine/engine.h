@@ -31,6 +31,8 @@ private:
     static sf::View _view;
     static sf::Color _backgroundColor;
     static sf::FloatRect _cameraBounds;
+
+    static bool fullscreen;
 };
 
 
