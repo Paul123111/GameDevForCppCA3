@@ -2,6 +2,8 @@
 
 #include "attack_state.h"
 
+// rand()%(int)(400.f/90/dt+1) == 0 scales with framerate
+
 const UnitState* WanderState::update(const double &dt, UnitComponent* unit) const {
     if (rand()%(int)(400.f/90/dt+1) == 0 && unit->getPath().empty()) {
         sf::Vector2i newPos = sf::Vector2i(unit->getParent()->getPosition())/25+sf::Vector2i(rand()%5-2, rand()%5-2);
