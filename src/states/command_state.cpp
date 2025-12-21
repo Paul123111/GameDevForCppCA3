@@ -4,6 +4,8 @@
 #include "wander_state.h"
 #include "../eng/cmp_sprite.h"
 
+// rand()%(int)(400.f/90/dt+1) == 0 scales with framerate
+
 const UnitState* CommandState::update(const double& dt, UnitComponent* unit) const {
     auto* player = dynamic_cast<PlayerUnitComponent*>(unit);
     // reached destination

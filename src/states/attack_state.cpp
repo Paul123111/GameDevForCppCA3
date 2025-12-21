@@ -3,6 +3,8 @@
 #include "wander_state.h"
 #include "../eng/cmp_audio.h"
 
+// rand()%(int)(400.f/90/dt+1) == 0 scales with framerate
+
 const UnitState* RangedAttackState::update(const double &dt, UnitComponent *unit) const {
     if (rand()%(int)(10.f/90/dt+1) == 0) return this; // run every few frames
     if (unit->closestUnit() != nullptr) {
