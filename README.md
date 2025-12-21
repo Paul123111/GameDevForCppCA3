@@ -32,7 +32,7 @@ Defeat every enemy in each level before losing your own units!
 | ESC | Close Game |
 | Q | Exit to menu |
 
-### Gameplay: 
+### Level Editor: 
 | Input | Action |
 |-----|---|
 | W / A / S / D | Move camera (up/left/down/right) |
