@@ -1,5 +1,7 @@
 # Away from the Grave
 
+![gameplay picture](docs/gif/RTSGameplay1.gif)
+
 ## Introduction
 Away from the Grave is a single-player top-down real-time-strategy set in the catacombs. 
 Players control an army of priests and knights sent down to quell the undead rebellion in the 
@@ -7,7 +9,7 @@ catacombs.
 
 There are a few pre-made levels, as well as a level editor where the player can 
 create and save their own custom level. The game has a focus on cleverly commanding 
-units, as well as watching large waves of humans and undead battle against each other. 
+units, as well as watching large waves of humans and undead battle against each other.
 
 ## Platform and Build System
 • Target Platform: Windows (64-bit) 
